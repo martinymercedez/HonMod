@@ -40,6 +40,14 @@
       "asset": "Nyxarion-Nemesis-Magebane.honmod",
       "sha256": "2341b378a95f0e200ab448d9e69e7d9fff7ce5bb6c60e119923aa7defd9e08dc",
       "size": 27539963
+    },
+    "garp": {
+      "name": "Garp (Behemoth)",
+      "version": "1.0.0",
+      "releaseTag": "garp-1.0.0",
+      "asset": "Garp-Behemoth.honmod",
+      "sha256": "86f7eceb16a98534812238136d28429abb15b1f6ef5e2e9ca3c6c113ec4a4f9c",
+      "size": 17727215
     }
   }
 }

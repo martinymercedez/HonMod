@@ -17,6 +17,8 @@
 | ม็อด | ฮีโร่ | ไฟล์ |
 |---|---|---|
 | Anya | Scout | `Anya-Scount.honmod` |
+| Garp | Behemoth | `Garp-Behemoth.honmod` |
 | Law | Chronos | `Chonos-pack.honmod` |
+| Nyxarion Nemesis | Magebane | `Nyxarion-Nemesis-Magebane.honmod` |
 | Silver-Haired Exorcist | Sir Benzington | `Silver-Haired-Exorcist-Sir-Benzington.honmod` |
 | Usopp | Forsaken Archer | `Usopp-Forsaken-Archer.honmod` |

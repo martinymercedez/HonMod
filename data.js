@@ -12,6 +12,8 @@ const GAMES={
 const TYPES={hero:'เปลี่ยนตัวละคร',thai:'ภาษาไทย',ui:'หน้าจอเกม',sound:'เสียง',other:'อื่น ๆ'};
 // id = ชื่อรูปใน art/ (และ id ใน mods.json สำหรับ Heroes of Newerth), tag/file = Release กับชื่อไฟล์, c/d/t = สีพื้น/สีเข้ม/สีตัวอักษร
 const MODS=[
+{id:'garp',game:'hon',type:'hero',series:'One Piece',name:'Monkey D. Garp',for:'Behemoth',tag:'garp-1.0.0',file:'Garp-Behemoth.honmod',version:'1.0.0',date:'2026-12-27',c:'#d92b2b',d:'#1b1226',t:'#fff',say:'วีรบุรุษแห่งกองทัพเรือกับหมัดเคลือบฮาคิ สายฟ้าแดงดำทุกสกิล พร้อมเสียงพูดและเสียงหัวเราะ',
+ skills:[['Blue Hole','ทุบพื้นจนกำแพงหินผุดขึ้นมาขวางทาง'],['หมัดฮาคิ','เคลือบหมัดด้วยฮาคิสีดำ แล้วต่อยแรงขึ้น'],['ฮาคิราชัน','สายฟ้าแดงฟาดรอบตัวเมื่อใช้สกิล'],['Galaxy Impact','กระโดดต่อยพื้น กางโดมกาแล็กซี']]},
 {id:'nyxarion',game:'hon',type:'hero',series:'อื่น ๆ',name:'Nyxarion Nemesis',for:'Magebane',tag:'nyxarion-1.0.1',file:'Nyxarion-Nemesis-Magebane.honmod',version:'1.0.1',date:'2026-12-27',c:'#7a3fe0',d:'#140a26',t:'#fff',say:'อัศวินเกราะหนามแห่งสุริยคราสกับเคียวยักษ์ พูดภาษาไทยเสียงทุ้มเกรี้ยวกราด',
  skills:[['เผามานา','รอยเคียวไขว้ ดูดวิญญาณกลับมาหาตัว'],['จมสู่เงา','จมลงพื้น แล้วโผล่ขึ้นกลางหนาม'],['มงกุฎหนาม','หนามเงาหมุนล้อมรอบตัว'],['สุริยคราส','เคียวยักษ์ฟาดลงใต้ดวงอาทิตย์ดำ']]},
 {id:'anya',game:'hon',type:'hero',series:'SPY×FAMILY',name:'Anya Forger',for:'Scout',tag:'anya-1.1.1',file:'Anya-Scount.honmod',version:'1.1.1',date:'2026-12-27',c:'#f7b3c2',d:'#8c2347',t:'#2b0d18',say:'เด็กน้อยจอมป่วนกับปืนของเล่นและลูกอม ท่าเดิน วิ่ง ตี และสกิลทำใหม่ทั้งหมด',
