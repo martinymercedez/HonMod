@@ -20,18 +20,3 @@
 | Law | Chronos | `Chonos-pack.honmod` |
 | Silver-Haired Exorcist | Sir Benzington | `Silver-Haired-Exorcist-Sir-Benzington.honmod` |
 | Usopp | Forsaken Archer | `Usopp-Forsaken-Archer.honmod` |
-
-## เครดิต
-
-โมเดลทั้งหมดใช้ตามสัญญาอนุญาต [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) และมีการแก้ไขให้เข้ากับเกม เช่น ใส่หรือปรับกระดูก ปรับขนาด และแก้รูปทรงบางส่วน
-
-- Anya: "[Anya Forger (SPY x FAMILY)](https://sketchfab.com/3d-models/anya-forger-spy-x-family-a00408ce59324b2dbda2b45357e51b6e)" โดย [tonyhoni](https://sketchfab.com/tonyhoni)
-- Law: "[one piece bounty rush law (wano)](https://sketchfab.com/3d-models/one-piece-bounty-rush-law-wano-849f443931814c53844cc21dfe00b06c)" โดย [primalfrom12](https://sketchfab.com/primalfrom12)
-- Silver-Haired Exorcist: "[Silver-Haired Exorcist - Image to 3D - Snapshapy](https://sketchfab.com/3d-models/silver-haired-exorcist-image-to-3d-snapshapy-f2f61139e56c43d586f5d4b7a06ba925)" โดย [Tessa Okafor](https://sketchfab.com/tessaokafor)
-- Usopp: "[one piece fighting path Usopp (Onigashima)](https://sketchfab.com/3d-models/one-piece-fighting-path-usopp-onigashima-fbe7c8c39ea24c1f95df2e57e22c289b)" โดย [emperor_prime](https://sketchfab.com/primalfrom12)
-
-เสียงพูดของ Silver-Haired Exorcist: VOICEVOX:冥鳴ひまり
-
----
-
-ม็อดแฟนเมด แจกฟรี ไม่เกี่ยวข้องกับผู้พัฒนาเกมหรือเจ้าของผลงานต้นฉบับ
