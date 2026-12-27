@@ -12,6 +12,8 @@ const GAMES={
 const TYPES={hero:'เปลี่ยนตัวละคร',thai:'ภาษาไทย',ui:'หน้าจอเกม',sound:'เสียง',other:'อื่น ๆ'};
 // id = ชื่อรูปใน art/ (และ id ใน mods.json สำหรับ Heroes of Newerth), tag/file = Release กับชื่อไฟล์, c/d/t = สีพื้น/สีเข้ม/สีตัวอักษร
 const MODS=[
+{id:'nyxarion',game:'hon',type:'hero',series:'อื่น ๆ',name:'Nyxarion Nemesis',for:'Magebane',tag:'nyxarion-1.0.0',file:'Nyxarion-Nemesis-Magebane.honmod',version:'1.0.0',date:'2026-12-27',c:'#7a3fe0',d:'#140a26',t:'#fff',say:'อัศวินเกราะหนามแห่งสุริยคราสกับเคียวยักษ์ พูดภาษาไทยเสียงทุ้มเกรี้ยวกราด',
+ skills:[['เผามานา','รอยเคียวไขว้ ดูดวิญญาณกลับมาหาตัว'],['จมสู่เงา','จมลงพื้น แล้วโผล่ขึ้นกลางหนาม'],['มงกุฎหนาม','หนามเงาหมุนล้อมรอบตัว'],['สุริยคราส','เคียวยักษ์ฟาดลงใต้ดวงอาทิตย์ดำ']]},
 {id:'anya',game:'hon',type:'hero',series:'SPY×FAMILY',name:'Anya Forger',for:'Scout',tag:'v1.1',file:'Anya-Scount.honmod',version:'1.1',date:'2026-12-27',c:'#f7b3c2',d:'#8c2347',t:'#2b0d18',say:'เด็กน้อยจอมป่วนกับปืนของเล่นและลูกอม ท่าเดิน วิ่ง ตี และสกิลทำใหม่ทั้งหมด',
  skills:[['หายตัว','ระเบิดควันสีชมพู แล้วย่องหายไป'],['ตาสอดแนม','ปักอมยิ้มยักษ์ไว้เฝ้าแทน'],['ปลดอาวุธ','เอฟเฟกต์การ์ตูนสีชมพูตอนโดน'],['ยิงไกล','เล็งด้วยปืนของเล่น แล้วยิงลูกอมใส่']]},
 {id:'law',game:'hon',type:'hero',series:'One Piece',name:'Trafalgar Law',for:'Chronos',tag:'v1.1',file:'Chonos-pack.honmod',version:'1.1',date:'2026-12-27',c:'#7fd0dc',d:'#0d4a5c',t:'#06242d',say:'หมอแห่งความตายชุดวาโนะ พร้อมดาบยาวและเสียงพูดของตัวเอง',

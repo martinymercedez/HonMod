@@ -32,6 +32,14 @@
       "asset": "Usopp-Forsaken-Archer.honmod",
       "sha256": "cfb6375ad93fb92d83e9d5fd94e3e9e60d457a509354bd0c8d87e7495ab87b0d",
       "size": 24225720
+    },
+    "nyxarion": {
+      "name": "Nyxarion Nemesis (Magebane)",
+      "version": "1.0.0",
+      "releaseTag": "nyxarion-1.0.0",
+      "asset": "Nyxarion-Nemesis-Magebane.honmod",
+      "sha256": "ce4ee579febabc71c344834eb7dc3338f79836d04566dd5f3c54683feaf85a2e",
+      "size": 27512538
     }
   }
 }
