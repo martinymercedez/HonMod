@@ -3,11 +3,35 @@
   "mods": {
     "silver-haired-exorcist": {
       "name": "Silver-Haired Exorcist (Sir Benzington)",
-      "version": "2026.1227.1057",
-      "releaseTag": "silver-haired-exorcist-2026.1227.1057",
+      "version": "1.1",
+      "releaseTag": "v1.1",
       "asset": "Silver-Haired-Exorcist-Sir-Benzington.honmod",
-      "sha256": "4fa70c26fa8a9f3e4e795e485f542dcb5b47effaa5487ebe634ba788b120f2a9",
-      "size": 18686622
+      "sha256": "8b4f4fbe2be4239d038510211ce0cac10f7c1e8602a6b99ad92f72b030bd4440",
+      "size": 18686615
+    },
+    "anya": {
+      "name": "Anya (Scout)",
+      "version": "1.1",
+      "releaseTag": "v1.1",
+      "asset": "Anya-Scount.honmod",
+      "sha256": "ddb82ca8bc7c36886fe1c7042c1f03687a581e511b7f6f29fa66bd61d86a2815",
+      "size": 7877956
+    },
+    "law": {
+      "name": "Law (Chronos)",
+      "version": "1.1",
+      "releaseTag": "v1.1",
+      "asset": "Chonos-pack.honmod",
+      "sha256": "b401e3073492dfa8bfc319dfe5a1939e0236a08e6a7bb90485d5ac7bafe009a7",
+      "size": 29621893
+    },
+    "usopp": {
+      "name": "Usopp (Forsaken Archer)",
+      "version": "1.1",
+      "releaseTag": "v1.1",
+      "asset": "Usopp-Forsaken-Archer.honmod",
+      "sha256": "cfb6375ad93fb92d83e9d5fd94e3e9e60d457a509354bd0c8d87e7495ab87b0d",
+      "size": 24225720
     }
   }
 }
