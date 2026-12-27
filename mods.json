@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mods": {
+    "silver-haired-exorcist": {
+      "name": "Silver-Haired Exorcist (Sir Benzington)",
+      "version": "2026.1227.1057",
+      "releaseTag": "silver-haired-exorcist-2026.1227.1057",
+      "asset": "Silver-Haired-Exorcist-Sir-Benzington.honmod",
+      "sha256": "4fa70c26fa8a9f3e4e795e485f542dcb5b47effaa5487ebe634ba788b120f2a9",
+      "size": 18686622
+    }
+  }
+}
