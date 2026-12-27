@@ -5,6 +5,7 @@
 <title>J3RRYx Mods</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="ม็อดเกมแจกฟรีโดย J3RRYx">
+<meta name="theme-color" content="#0f0d12">
 <meta property="og:title" content="J3RRYx Mods">
 <meta property="og:description" content="ม็อดเกมแจกฟรีโดย J3RRYx">
 <meta property="og:image" content="https://martinymercedez.github.io/HonMod/art/law.webp">
@@ -12,100 +13,208 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--ink:#1b1420;--paper:#fff}
+@property --c{syntax:'<color>';inherits:true;initial-value:#7a3fe0}
+@property --d{syntax:'<color>';inherits:true;initial-value:#140a26}
+:root{color-scheme:dark;--bg:#0f0d12;--up:#1a171f;--line:#37323f;--soft:#b9b2c4;--ease:cubic-bezier(.2,.8,.2,1);--pad:max(5vw,16px)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Anuphan,"Leelawadee UI",Tahoma,sans-serif;overflow-x:clip}
-h1,h2,h3,.btn,nav{font-family:"Chakra Petch",Anuphan,"Leelawadee UI",sans-serif}
-h1,h2,h3,p{margin:0}
-h1{font-size:clamp(32px,4.4vw,52px);line-height:1.12;font-weight:700;max-width:19em;text-wrap:balance}
-h2{font-size:clamp(32px,4.4vw,52px);line-height:1.08;font-weight:700}
+html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:#fff;font:17px/1.65 Anuphan,"Leelawadee UI",Tahoma,sans-serif;overflow-x:clip;transition:--c .6s,--d .6s}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3,.name,.b,nav,.logo,.tabs button,summary,.steps b,.sk b{font-family:"Chakra Petch",Anuphan,"Leelawadee UI",sans-serif}
+h2{font-size:clamp(30px,3.4vw,44px);line-height:1.3;font-weight:700}
 img{max-width:100%;display:block}
 a{color:inherit}
-:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
-.in{max-width:1240px;margin:auto}
-header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;padding:0 max(5vw,16px)}
-header b{font:700 20px "Chakra Petch",sans-serif}
-nav{display:flex;gap:20px;font-weight:600;font-size:16px}
-nav a{text-decoration:none;min-height:52px;display:flex;align-items:center}
-nav a:hover{text-decoration:underline;text-underline-offset:6px}
-.top{padding:clamp(24px,3.4vw,44px) max(5vw,16px) 0}
-.top .in{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
-.find{flex:0 1 420px}
-label{font-size:15px;display:block}
-input,select{display:block;font:inherit;color:inherit;background:#fff;border:2px solid var(--ink);border-radius:8px;min-height:48px;padding:0 14px;width:100%}
-.lib{padding:24px max(5vw,16px) clamp(36px,5vw,72px)}
-.tabs{display:flex;flex-wrap:wrap;gap:0 28px;border-bottom:2px solid var(--ink)}
-button{font:inherit;color:inherit;cursor:pointer}
-.tabs button{background:none;border:0;border-bottom:6px solid transparent;padding:0;min-height:52px;font:600 19px "Chakra Petch",Anuphan,sans-serif}
-.tabs button[aria-pressed=true]{border-color:#e0486c}
-.tune{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between;margin:18px 0 28px}
-.chips,.sel{display:flex;flex-wrap:wrap;gap:10px}
-.sel label{width:170px}
-.chips button{background:none;border:2px solid var(--ink);border-radius:8px;min-height:48px;padding:0 16px}
-.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
-.group{margin:0 0 40px}.group h2{font-size:28px;margin-bottom:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
-.card{background:var(--d);color:#fff;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
-.pic{display:block;background:var(--c);height:340px;overflow:hidden;padding-top:14px}
-.pic img{width:100%;height:100%;object-fit:contain;object-position:bottom;transition:transform .35s}
-.pic:hover img{transform:scale(1.04)}
-.pic .wide{object-fit:cover;object-position:46% bottom}
-.txt{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
-.txt h3{font-size:21px;line-height:1.25}.txt h3 a{text-decoration:none}.txt h3 a:hover{text-decoration:underline}
-.txt p{font-size:15px;line-height:1.45}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:12px}
-.acts a{flex:1 1 104px;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:8px;border:2px solid #fff;font-weight:600;text-decoration:none;font-size:16px}
-.acts a:first-child{background:#fff;color:var(--d)}
-.acts a:hover{background:var(--c);border-color:var(--c);color:var(--t)}
-.none button{background:var(--ink);color:#fff;border:0;border-radius:8px;min-height:48px;padding:0 20px;margin-top:12px}
-.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;margin-bottom:12px}
+button,input,select{font:inherit;color:inherit}
+button,summary,select{cursor:pointer}
 [hidden]{display:none!important}
-.mod{background:var(--c);color:var(--t)}
-.mod .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:center}
-.art img{margin:auto;max-height:640px;width:100%;object-fit:contain}
-.sub{font-size:18px;margin-top:6px}
-.say{margin-top:16px;max-width:56ch}
-.sk{list-style:none;margin:24px 0;padding:0;display:grid;gap:12px}
-.sk li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}
-.sk img{width:64px;height:64px;border-radius:8px}
-.sk b{font-family:"Chakra Petch",Anuphan,sans-serif;font-size:18px;display:block;line-height:1.3}
-.get{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
-.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;background:var(--d);color:#fff;font-weight:700;font-size:19px;border-radius:8px;text-decoration:none}
-.btn:hover{background:#000}
-.dark{background:var(--ink);color:#fff}
-.how{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);margin-top:36px;align-items:start}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:22px;counter-reset:n}
-.steps li{counter-increment:n;position:relative;padding-left:56px;min-height:56px}
-.steps li::before{content:counter(n);font:700 44px/1 "Chakra Petch",sans-serif;color:#ff9db2;position:absolute;left:0;top:0}
-figure{margin:0}figure img{border-radius:8px;height:auto}figcaption{font-size:15px;margin:8px 0 24px}
-.light{background:#ff9db2;color:var(--ink)}.light:hover{background:#fff}
-.steps b,.qa b{font-family:"Chakra Petch",Anuphan,sans-serif;font-size:20px;display:block;line-height:1.35;margin-bottom:4px}
-.up{margin-top:20px;font-size:18px;max-width:64ch}
-.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(24px,5vw,72px);margin-top:28px}
-footer{background:var(--ink);color:#fff;padding:28px max(5vw,16px)}
-footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+::selection{background:var(--c);color:var(--t)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.in{max-width:1360px;margin:auto}
+.band{padding:clamp(48px,6vw,96px) var(--pad)}
+
+/* header */
+header{position:sticky;top:0;z-index:9;display:flex;align-items:center;justify-content:space-between;gap:0 24px;padding:0 var(--pad);background:rgb(15 13 18/.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-weight:700;font-size:21px;text-decoration:none;min-height:64px;display:flex;align-items:center;gap:12px}
+.logo i{width:12px;height:24px;background:var(--c);transform:skewX(-14deg);transition:transform .4s var(--ease)}
+.logo:hover i{transform:skewX(-14deg) scaleY(1.35)}
+nav{display:flex;gap:clamp(16px,2.4vw,34px);font-weight:600;font-size:16px}
+nav a{position:relative;text-decoration:none;min-height:64px;display:flex;align-items:center;color:var(--soft);transition:color .2s}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:14px;height:3px;background:var(--c);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+nav a:hover,nav a.on{color:#fff}
+nav a:hover::after,nav a.on::after{transform:none;transform-origin:left}
+
+/* buttons: one family for the whole site */
+.b{--bg1:var(--c);--fg:var(--t);--bg2:#fff;--fg2:#141017;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border:0;border-radius:10px;background:var(--bg1);color:var(--fg);font-weight:700;font-size:18px;line-height:1.3;text-decoration:none;text-align:center;transition:color .25s,transform .25s var(--ease),box-shadow .25s,border-color .25s;-webkit-tap-highlight-color:transparent}
+.b::before{content:"";position:absolute;inset:-1px -20%;z-index:-1;background:var(--bg2);transform:translateX(-101%) skewX(-18deg);transition:transform .45s var(--ease)}
+.b svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.b:active{transform:scale(.96)!important;transition-duration:.08s}
+.b.line{--bg1:transparent;--fg:#fff;box-shadow:inset 0 0 0 2px rgb(255 255 255/.55)}
+.b.line:hover{box-shadow:inset 0 0 0 2px #fff}
+.b.sm{min-height:46px;padding:0 12px;font-size:16px;gap:8px}
+.b.sm svg{width:17px;height:17px}
+.rip{position:absolute;z-index:-1;width:20px;height:20px;margin:-10px;border-radius:50%;background:currentColor;opacity:.35;pointer-events:none;animation:rip .6s ease-out forwards}
+.b.ok .arw{animation:none}
+.b.ok .tick{stroke-dasharray:24;animation:tick .4s ease-out both}
+@media(hover:hover){
+ .b:hover{color:var(--fg2);transform:translateY(-3px);box-shadow:0 10px 22px rgb(0 0 0/.35)}
+ .b.line:hover{box-shadow:inset 0 0 0 2px #fff,0 10px 22px rgb(0 0 0/.35)}
+ .b:hover::before{transform:translateX(0) skewX(-18deg)}
+ .b:hover .arw{animation:drop .7s var(--ease) infinite}
+ .b:hover .go{transform:translateX(5px)}
+}
+.go{transition:transform .3s var(--ease)}
+
+/* stage */
+.stage{position:relative;overflow:hidden;background:var(--d);transition:background .1s}
+.stage .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center;padding:clamp(28px,3vw,48px) 0;min-height:min(690px,calc(100vh - 64px))}
+.stage{padding:0 var(--pad)}
+.slab{position:absolute;inset:0 0 0 50%;background:var(--c);clip-path:polygon(22% 0,100% 0,100% 100%,0 100%)}
+.slab img{width:100%;height:100%;object-fit:cover}
+/* reaches the window edge, so the figure stands in the middle of the coloured side */
+.fig{position:relative;height:clamp(420px,62vh,640px);margin-right:calc((min(1360px,100vw - 2*var(--pad)) - 100vw)/2)}
+.fig img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 22px rgb(0 0 0/.45))}
+.name{font-weight:700;font-size:clamp(40px,5.4vw,82px);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+.sub{font-size:18px;margin-top:12px;color:rgb(255 255 255/.86)}
+.say{font-size:19px;margin-top:14px;max-width:46ch}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center}
+.facts{margin-top:14px;font-size:16px;color:rgb(255 255 255/.86)}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-bottom:10px;font-weight:600;text-decoration:none}
+.back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
+.back:hover svg{transform:translateX(-6px)}
+.back:hover{text-decoration:underline;text-underline-offset:6px}
+.sk{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px}
+.sk li{display:grid;grid-template-columns:60px minmax(0,1fr);gap:14px;align-items:center;line-height:1.45}
+.sk img{width:60px;height:60px;border-radius:10px;transition:transform .35s var(--ease)}
+.sk li:hover img{transform:scale(1.14) rotate(-4deg)}
+.sk b{display:block;font-size:18px}
+.play .slab{animation:slab .7s var(--ease) both}
+.play .fig img{animation:fig .8s .08s var(--ease) both}
+.play .copy>*{animation:up .55s var(--ease) both}
+.play .copy>:nth-child(2){animation-delay:.06s}.play .copy>:nth-child(3){animation-delay:.12s}.play .copy>:nth-child(n+4){animation-delay:.18s}
+
+/* character picker */
+.pick{background:var(--bg);border-bottom:1px solid var(--line);padding:0 var(--pad)}
+.pick .in{display:flex;overflow-x:auto;scrollbar-width:none}
+.pick button{position:relative;flex:1 0 190px;display:flex;align-items:center;gap:12px;min-height:84px;padding:12px 14px;border:0;background:none;text-align:left;font-weight:600;font-size:16px;line-height:1.35;color:var(--soft);transition:color .2s,background .2s}
+.pick img{width:52px;height:52px;flex:none;border-radius:10px;transition:transform .35s var(--ease)}
+.pick button::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.pick button:hover,.pick button[aria-pressed=true]{color:#fff;background:var(--up)}
+.pick button:hover img,.pick button[aria-pressed=true] img{transform:scale(1.08)}
+.pick button[aria-pressed=true]::before{transform:none}
+.pick button:active img{transform:scale(.92)}
+.pick :focus-visible{outline-offset:-4px}
+
+/* library */
+.head{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+.head p{color:var(--soft)}
+.find{position:relative;flex:0 1 420px}
+.find svg{position:absolute;left:16px;top:16px;width:20px;height:20px;fill:none;stroke:var(--soft);stroke-width:2.4;stroke-linecap:round;pointer-events:none}
+input,select{display:block;width:100%;min-height:52px;background:var(--up);border:2px solid var(--line);border-radius:10px;padding:0 14px;transition:border-color .2s,background .2s}
+.find input{padding-left:48px}
+input::placeholder{color:var(--soft);opacity:1}
+input:hover,select:hover{border-color:#6d6578}
+input:focus,select:focus{outline:0;border-color:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:0 30px;margin-top:30px;border-bottom:1px solid var(--line)}
+.tabs button{position:relative;background:none;border:0;padding:0;min-height:54px;font-weight:600;font-size:18px;color:var(--soft);transition:color .2s}
+.tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:4px;background:var(--c);transform:scaleX(0);transition:transform .35s var(--ease)}
+.tabs button:hover,.tabs button[aria-pressed=true]{color:#fff}
+.tabs button[aria-pressed=true]::after{transform:none}
+.tabs button:hover:not([aria-pressed=true])::after{transform:scaleX(.4)}
+.tune{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin:22px 0 28px}
+.chips,.sel{display:flex;flex-wrap:wrap;gap:10px}
+.sel select{width:180px}
+.chips button{background:var(--up);border:2px solid var(--line);border-radius:10px;min-height:50px;padding:0 18px;transition:transform .25s var(--ease),background .2s,color .2s,border-color .2s}
+.chips button:hover{border-color:#fff;transform:translateY(-2px)}
+.chips button:active{transform:scale(.95)}
+.chips button[aria-pressed=true]{background:#fff;border-color:#fff;color:#141017;font-weight:600}
+.group+.group{margin-top:48px}.group h3.g{font-size:26px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(224px,1fr));gap:22px 20px}
+.card{position:relative;background:var(--d);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:inset 0 0 0 1px rgb(255 255 255/.1);transition:transform .4s var(--ease),box-shadow .4s}
+.pic{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:var(--c)}
+.pic img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.pic::after{content:"";position:absolute;inset:0 -60%;background:linear-gradient(105deg,transparent 44%,rgb(255 255 255/.38) 50%,transparent 56%);transform:translateX(-60%);pointer-events:none}
+.txt{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.txt h3{font-size:20px;line-height:1.35}.txt h3 a{text-decoration:none}
+.txt p{font-size:15px;line-height:1.6;color:rgb(255 255 255/.86)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;padding-top:14px}
+.acts .b{padding:0 4px;font-size:15px}
+@media(hover:hover){
+ .card:hover,.card:focus-within{transform:translateY(-8px);box-shadow:inset 0 0 0 1px rgb(255 255 255/.1),0 0 0 3px var(--c),0 24px 36px rgb(0 0 0/.5)}
+ .card:hover .pic img{transform:scale(1.07)}
+ .card:hover .pic::after{transform:translateX(60%);transition:transform .9s var(--ease)}
+}
+.first .card{animation:up .6s var(--ease) backwards;animation-delay:calc(var(--i)*70ms)}
+.none{padding:40px 0}.none .b{margin-top:16px}
+
+/* install */
+.inst{background:var(--up)}
+.up{margin-top:14px;max-width:64ch;color:#dcd6e4}
+.up .b{margin-top:8px}
+.how{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);margin-top:44px;align-items:start}
+.steps{list-style:none;margin:0;padding:0;counter-reset:n}
+.steps li{counter-increment:n;position:relative;padding:0 0 30px 72px;color:#dcd6e4}
+.steps li::before{content:counter(n);position:absolute;left:0;top:0;width:46px;height:46px;display:grid;place-items:center;border-radius:10px;background:var(--c);color:var(--t);font:700 22px/1 "Chakra Petch",sans-serif;transition:transform .35s var(--ease)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:22px;top:56px;bottom:10px;width:2px;background:var(--line)}
+.steps li:hover::before{transform:scale(1.12) rotate(-6deg)}
+.steps b{display:block;font-size:20px;line-height:1.4;color:#fff}
+figure{position:sticky;top:96px}
+figure img{border-radius:12px;height:auto;border:1px solid var(--line)}
+figcaption{font-size:15px;margin:10px 0 24px;color:var(--soft)}
+
+/* help */
+.help{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px clamp(28px,5vw,80px)}
+details{border-bottom:1px solid var(--line);interpolate-size:allow-keywords}
+summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:70px;font-weight:600;font-size:20px;line-height:1.4;transition:padding .3s var(--ease)}
+summary::-webkit-details-marker{display:none}
+summary:hover{padding-left:10px}
+summary svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;transition:transform .35s var(--ease)}
+details[open] summary svg{transform:rotate(135deg)}
+details p{padding:0 40px 24px 0;color:#dcd6e4;max-width:64ch}
+details::details-content{height:0;overflow:clip;transition:height .35s var(--ease),content-visibility .35s allow-discrete}
+details[open]::details-content{height:auto}
+footer{border-top:1px solid var(--line);padding:26px var(--pad)}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;align-items:center;color:var(--soft)}
 footer a{min-height:44px;display:inline-flex;align-items:center}
-@media(max-width:820px){.mod .in{grid-template-columns:minmax(0,1fr)}.art img{max-height:420px}.how{grid-template-columns:minmax(0,1fr)}.qa{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){header{padding-top:8px}nav{width:100%;gap:18px}nav a{min-height:44px}.find{flex-basis:100%}.sel,.sel label{width:100%}.sel{flex-wrap:nowrap}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pic{height:210px}.txt{padding:10px 12px 12px}.txt h3{font-size:18px}.acts a{flex-basis:100%}.btn{width:100%;justify-content:center}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pic img{transition:none}}
+
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+@keyframes slab{from{clip-path:polygon(122% 0,100% 0,100% 100%,100% 100%)}}
+@keyframes fig{from{opacity:0;transform:translateX(90px) scale(.94)}}
+@keyframes drop{0%{transform:translateY(-3px)}55%{transform:translateY(3px)}100%{transform:translateY(-3px)}}
+@keyframes rip{to{transform:scale(26);opacity:0}}
+@keyframes tick{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+@supports(animation-timeline:view()){.steps li,details{animation:up linear backwards;animation-timeline:view();animation-range:entry 0% entry 90%}}
+
+@media(max-width:900px){
+ .stage .in{grid-template-columns:minmax(0,1fr);gap:18px;padding:16px 0 32px;min-height:0}
+ .fig{order:-1;margin-right:0;height:min(48vh,400px)}
+ .slab{inset:0 0 auto 0;height:calc(min(48vh,400px) + 4px);clip-path:polygon(0 0,100% 0,100% 82%,0 100%)}
+ .how,.help{grid-template-columns:minmax(0,1fr)}figure{position:static}
+}
+@media(max-width:560px){
+ .logo{font-size:18px;gap:8px}nav{gap:14px;font-size:15px}
+ .row .b{flex:1 1 100%}.find{flex-basis:100%}.sel{width:100%;flex-wrap:nowrap}.sel select{width:100%}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.txt{padding:10px 10px 12px}.txt h3{font-size:17px}.acts{grid-template-columns:1fr;gap:8px}
+ .pick button{flex-basis:168px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><b>J3RRYx Mods</b><nav><a href="#mods">ม็อด</a><a href="#install">วิธีติดตั้ง</a><a href="#help">แก้ปัญหา</a></nav></header>
+<header><a class="logo" href="#"><i></i>J3RRYx Mods</a><nav><a href="#mods">ม็อด</a><a href="#install">วิธีติดตั้ง</a><a href="#help">แก้ปัญหา</a></nav></header>
 <main>
 <div id="home">
-<div class="top"><div class="in"><h1>ม็อดเกมแจกฟรี</h1><label class="find">ค้นหาม็อด<input id="q" type="search" placeholder="ชื่อตัวละคร ฮีโร่ หรือเกม" autocomplete="off"></label></div></div>
-<section class="lib" id="mods" aria-label="ม็อดทั้งหมด"><div class="in">
+<div id="stage"></div>
+<div class="pick"><div class="in" id="pick" role="group" aria-label="เลือกตัวละคร"></div></div>
+<section class="band" id="mods" aria-label="ม็อดทั้งหมด"><div class="in">
+<div class="head"><div><h2>ม็อดเกมแจกฟรี</h2><p id="sum"></p></div><label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 18a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15ZM16 16l5 5"/></svg><input id="q" type="search" aria-label="ค้นหาม็อด" placeholder="ค้นหาตัวละคร ฮีโร่ หรือเกม" autocomplete="off"></label></div>
 <div class="tabs" id="games" role="group" aria-label="เกม"></div>
-<div class="tune"><div class="chips" id="types" role="group" aria-label="ประเภท"></div><div class="sel"><label>เรื่อง<select id="series"></select></label><label>เรียงตาม<select id="sort"><option value="new">ใหม่ล่าสุด</option><option value="top">โหลดมากสุด</option><option value="name">ชื่อ</option></select></label></div></div>
-<div id="list" aria-live="polite"></div></div></section>
+<div class="tune"><div class="chips" id="types" role="group" aria-label="ประเภท"></div><div class="sel"><select id="series" aria-label="เรื่อง"></select><select id="sort" aria-label="เรียงตาม"><option value="new">ใหม่ล่าสุด</option><option value="top">โหลดมากสุด</option><option value="name">เรียงตามชื่อ</option></select></div></div>
+<div id="list" class="first" aria-live="polite"></div></div></section>
 </div>
 <div id="one" hidden></div>
 <div id="guide"></div>
 </main>
-<footer><div class="in"><span>ม็อดโดย J3RRYx แจกฟรี</span></div></footer>
+<footer><div class="in"><span>ม็อดโดย J3RRYx แจกฟรี</span><a href="#">กลับขึ้นบน</a></div></footer>
 <script src="data.js"></script>
 <script>
 {
@@ -115,51 +224,78 @@ const uniq=(l,k)=>[...new Set(l.map(m=>m[k]))];
 const inf=m=>info[m.id]||{};
 const url=m=>inf(m).url||m.url||`https://github.com/${REPO}/releases/download/${encodeURIComponent(m.tag)}/${encodeURIComponent(m.file)}`;
 const css=m=>`style="--c:${m.c};--d:${m.d};--t:${m.t}"`;
-const facts=m=>['เวอร์ชัน '+(inf(m).v||m.version),inf(m).n>0&&'โหลด '+inf(m).n.toLocaleString('th-TH')+' ครั้ง'].filter(Boolean).map(esc).join(' · ');
+const facts=m=>['เวอร์ชัน '+(inf(m).v||m.version).replace(/^(\d+\.\d+)$/,'$1.0'),inf(m).n>0&&'โหลด\u00a0'+inf(m).n.toLocaleString('th-TH')+'\u00a0ครั้ง'].filter(Boolean).map(esc).join(' · ');
 const day=m=>new Date(inf(m).date||m.date).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});
-const card=m=>`<article class="card" ${css(m)}><a class="pic" href="#${m.id}" tabindex="-1" aria-hidden="true"><img loading="lazy" ${m.wide?'class="wide"':''} src="art/${m.id}.webp" alt=""></a><div class="txt"><h3><a href="#${m.id}">${m.name}</a></h3><p>${m.for?'แทน '+m.for:TYPES[m.type]}</p><p>${facts(m)}</p><div class="acts"><a href="${url(m)}" aria-label="โหลด ${m.name}">โหลด</a><a href="#${m.id}" aria-label="รายละเอียด ${m.name}">รายละเอียด</a></div></div></article>`;
+const svg=(d,c)=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path class="${c}" d="${d}"/></svg>`;
+const DOWN=`<svg viewBox="0 0 24 24" aria-hidden="true"><path class="arw" d="M12 3v12M6.5 10 12 15.5 17.5 10"/><path d="M4 20.5h16"/></svg>`,GO=svg('M5 12h14M13 6l6 6-6 6','go'),PLUS=svg('M12 4v16M4 12h16','');
+const get=(m,t,c='')=>`<a class="b ${c}" data-get href="${url(m)}" aria-label="โหลด ${m.name}">${DOWN}<span>${t}</span></a>`;
+const card=(m,i)=>`<article class="card" style="--c:${m.c};--d:${m.d};--t:${m.t};--i:${i}"><a class="pic" href="#${m.id}" tabindex="-1" aria-hidden="true"><img loading="lazy" src="art/${m.id}-card.webp" alt=""></a><div class="txt"><h3><a href="#${m.id}">${m.name}</a></h3><p>${m.for?'แทน '+m.for:TYPES[m.type]}</p><p>${facts(m)}</p><div class="acts">${get(m,'โหลด','sm')}<a class="b line sm" href="#${m.id}" aria-label="รายละเอียด ${m.name}">รายละเอียด</a></div></div></article>`;
+const paint=m=>{for(const k of 'cdt')document.body.style.setProperty('--'+k,m[k])};
+// the big picture on the front page (full = the mod's own page)
+const stage=(m,full,play)=>`<section class="stage ${play?'play':''}" ${css(m)}><div class="slab"><img src="art/${m.id}-bg.webp" alt=""></div><div class="in"><div class="copy">${full?`<a class="back" href="#mods">${svg('M19 12H5M11 6l-6 6 6 6','')}ม็อดทั้งหมด</a>`:''}<h1 class="name">${m.name}</h1><p class="sub">${GAMES[m.game].name}${m.for?' · แทนฮีโร่ '+m.for:''}${m.series&&m.series!=='อื่น ๆ'?' · '+m.series:''}</p><p class="say">${m.say}</p>${full&&m.skills?`<ul class="sk">${m.skills.map((s,i)=>`<li><img src="art/${m.id}-${K[i].toLowerCase()}.webp" alt=""><span><b>${K[i]} ${s[0]}</b>${s[1]}</span></li>`).join('')}</ul>`:''}<div class="row">${get(m,'โหลดม็อดนี้')}${full?'<a class="b line" href="#install">วิธีติดตั้ง</a>':`<a class="b line" href="#${m.id}">ดูสกิลทั้งหมด${GO}</a>`}</div><p class="facts">${facts(m)} · อัปเดต ${day(m)}</p></div><div class="fig"><img src="art/${m.id}.webp" alt="${m.name}"></div></div></section>`;
+let star=MODS[0].id;
+function show(play){
+ const m=MODS.find(x=>x.id===star);paint(m);$('#stage').innerHTML=stage(m,0,play);
+ if(!$('#pick').children.length)$('#pick').innerHTML=MODS.slice(0,7).map(x=>`<button type="button" data-star="${x.id}" ${css(x)}><img src="art/${x.id}-icon.webp" alt=""><span>${x.name}</span></button>`).join('');
+ for(const b of $('#pick').children)b.setAttribute('aria-pressed',b.dataset.star===star);
+}
 const btn=(k,v,t,n)=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${st[k]===v}">${t} ${n}</button>`;
 const order={new:(a,b)=>new Date(inf(b).date||b.date)-new Date(inf(a).date||a.date),top:(a,b)=>(inf(b).n||0)-(inf(a).n||0),name:(a,b)=>a.name.localeCompare(b.name,'th')};
 function home(){
+ const all=MODS.reduce((a,m)=>a+(inf(m).n||0),0);$('#sum').textContent=MODS.length+' ม็อด'+(all?' · โหลดไปแล้ว '+all.toLocaleString('th-TH')+' ครั้ง':'');
  const inGame=MODS.filter(m=>!st.game||m.game===st.game),inType=inGame.filter(m=>!st.type||m.type===st.type),n=(l,k,v)=>l.filter(m=>m[k]===v).length;
  $('#games').innerHTML=btn('game','','ทุกเกม',MODS.length)+uniq(MODS,'game').map(g=>btn('game',g,GAMES[g].name,n(MODS,'game',g))).join('');
  $('#types').innerHTML=btn('type','','ทุกประเภท',inGame.length)+Object.keys(TYPES).filter(t=>n(inGame,'type',t)).map(t=>btn('type',t,TYPES[t],n(inGame,'type',t))).join('');
  $('#series').innerHTML='<option value="">ทุกเรื่อง</option>'+uniq(inType,'series').filter(Boolean).map(x=>`<option ${x===st.series?'selected':''}>${x}</option>`).join('');
  const words=st.q.toLowerCase().split(/\s+/).filter(Boolean);
  const l=inType.filter(m=>(!st.series||m.series===st.series)&&words.every(w=>[m.name,m.for,m.series,GAMES[m.game].name,TYPES[m.type],m.say].join(' ').toLowerCase().includes(w))).sort(order[st.sort]);
- $('#list').innerHTML=l.length?uniq(MODS,'game').filter(g=>n(l,'game',g)).map(g=>`<section class="group"><h2>${GAMES[g].name}</h2><div class="grid">${l.filter(m=>m.game===g).map(card).join('')}</div></section>`).join(''):'<div class="none"><p>ไม่เจอม็อดที่ค้นหา</p><button type="button" id="clear">ดูม็อดทั้งหมด</button></div>';
+ $('#list').innerHTML=l.length?uniq(MODS,'game').filter(g=>n(l,'game',g)).map((g,_,a)=>`<section class="group">${a.length>1?`<h3 class="g">${GAMES[g].name}</h3>`:''}<div class="grid">${l.filter(m=>m.game===g).map(card).join('')}</div></section>`).join(''):'<div class="none"><p>ไม่เจอม็อดที่ค้นหา</p><button class="b" type="button" id="clear">ดูม็อดทั้งหมด</button></div>';
 }
-function one(m){
+function one(m,play){
  const more=MODS.filter(x=>x!==m&&x.game===m.game).sort((a,b)=>(b.series===m.series)-(a.series===m.series)).slice(0,4);
- $('#one').innerHTML=`<section class="band mod" ${css(m)}><div class="in"><div class="art"><img src="art/${m.id}.webp" alt="${m.name}"></div><div><a class="back" href="#mods">กลับไปม็อดทั้งหมด</a><h1>${m.name}</h1><p class="sub">${GAMES[m.game].name}${m.for?' · แทนฮีโร่ '+m.for:''}${m.series&&m.series!=='อื่น ๆ'?' · '+m.series:''}</p><p class="say">${m.say}</p>${m.skills?`<ul class="sk">${m.skills.map((s,i)=>`<li><img src="art/${m.id}-${K[i].toLowerCase()}.webp" alt=""><span><b>${K[i]} ${s[0]}</b>${s[1]}</span></li>`).join('')}</ul>`:'<br>'}<div class="get"><a class="btn" href="${url(m)}">โหลด ${m.name}</a><span>${facts(m)}<br>อัปเดต ${day(m)}</span></div></div></div></section>${more.length?`<section class="band"><div class="in group"><h2>ม็อดอื่นในเกมนี้</h2><div class="grid">${more.map(card).join('')}</div></div></section>`:''}`;
+ paint(m);$('#one').innerHTML=stage(m,1,play)+(more.length?`<section class="band"><div class="in group"><h2>ม็อดอื่นในเกมนี้</h2><br><div class="grid">${more.map(card).join('')}</div></div></section>`:'');
 }
 let gg='';
 function guide(g){
  const G=GAMES[g],all=uniq(MODS,'game'),pick=all.length>1&&!cur();
- $('#guide').innerHTML=`<section class="band dark" id="install"><div class="in"><h2>วิธีติดตั้ง</h2>${pick?`<p class="up"><label class="find">เลือกเกม<select id="which" style="color:var(--ink);max-width:420px">${all.map(x=>`<option value="${x}" ${x===g?'selected':''}>${GAMES[x].name}</option>`).join('')}</select></label></p>`:`<p class="up">สำหรับ ${G.name}</p>`}${G.need?`<p class="up">${G.need}</p>`:''}${G.tool?`<p class="up"><a class="btn light" href="${G.tool.url}" target="_blank" rel="noopener">${G.tool.text}</a></p>`:''}<div class="how"><ol class="steps">${G.steps.map(s=>`<li><b>${s[0]}</b>${s[1]}</li>`).join('')}</ol>${G.pics?`<figure>${G.pics.map(p=>`<img loading="lazy" src="art/${p[0]}.webp" width="${p[1]}" height="${p[2]}" alt=""><figcaption>${p[3]}</figcaption>`).join('')}</figure>`:''}</div>${G.update?`<p class="up">${G.update}</p>`:''}</div></section>${G.help?`<section class="band" id="help"><div class="in"><h2>แก้ปัญหา</h2><div class="qa">${G.help.map(h=>`<div><b>${h[0]}</b>${h[1]}</div>`).join('')}</div></div></section>`:''}`;
+ $('#guide').innerHTML=`<section class="band inst" id="install"><div class="in"><h2>วิธีติดตั้ง</h2>${pick?`<p class="up"><label>เลือกเกม<select id="which" style="max-width:420px">${all.map(x=>`<option value="${x}" ${x===g?'selected':''}>${GAMES[x].name}</option>`).join('')}</select></label></p>`:`<p class="up">สำหรับ ${G.name}</p>`}${G.need?`<p class="up">${G.need}</p>`:''}${G.tool?`<p class="up"><a class="b" href="${G.tool.url}" target="_blank" rel="noopener">${G.tool.text}${GO}</a></p>`:''}<div class="how"><ol class="steps">${G.steps.map(s=>`<li><b>${s[0]}</b>${s[1]}</li>`).join('')}</ol>${G.pics?`<figure>${G.pics.map(p=>`<img loading="lazy" src="art/${p[0]}.webp" width="${p[1]}" height="${p[2]}" alt=""><figcaption>${p[3]}</figcaption>`).join('')}</figure>`:''}</div>${G.update?`<p class="up">${G.update}</p>`:''}</div></section>${G.help?`<section class="band" id="help"><div class="in help"><h2>แก้ปัญหา</h2><div>${G.help.map((h,i)=>`<details ${i?'':'open'}><summary>${h[0]}${PLUS}</summary><p>${h[1]}</p></details>`).join('')}</div></div></section>`:''}`;
 }
 const cur=()=>MODS.find(m=>'#'+m.id===decodeURIComponent(location.hash));
-let was,at=0;
+let was,at=0,first=true;
+// keep the word ม็อด in one piece at a line end
+for(const G of Object.values(GAMES)){const nb=t=>t&&t.replaceAll('ม็อด','ม็\u2060อด');G.need=nb(G.need);G.update=nb(G.update);G.help=G.help&&G.help.map(h=>h.map(nb))}
 function route(){
  const m=cur(),h=location.hash;
- if(m){if(!was)at=py;one(m)}else home();
+ if(m){star=m.id;if(!was)at=py;one(m,1)}else if(was!==undefined||first){show(1);home()}
  $('#home').hidden=!!m;$('#one').hidden=!m;
  // install and help keep the game of the mod that was open
- if(m)gg=m.game;guide(gg||MODS[0].game);
+ if(m)gg=m.game;if(m||was||first)guide(gg||MODS[0].game);
  document.title=m?m.name+' - J3RRYx Mods':'J3RRYx Mods';
  if(m)scrollTo({top:0,behavior:'instant'});
- else if(was&&(h===''||h==='#mods'))scrollTo({top:at,behavior:'instant'});
+ else if(!was&&!h){if(!first)scrollTo({top:0})}
+ else if(was&&(h===''||h==='#mods')&&at>200)scrollTo({top:at,behavior:'instant'});
  else if(h){const e=document.getElementById(h.slice(1));if(e)e.scrollIntoView()}
- was=m;
+ was=m;first=false;
 }
 let py=0;addEventListener('scroll',()=>{if(!cur())py=scrollY},{passive:true});
 addEventListener('hashchange',()=>route());
 document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');
  if(b){const {k,v}=b.dataset;st[k]=v;if(k==='game'){st.type='';if(v){gg=v;guide(v)}}st.series='';home();$(`[data-k="${k}"][data-v="${v}"]`).focus()}
  else if(e.target.id==='clear'){Object.assign(st,{game:'',type:'',series:'',q:''});$('#q').value='';home();$('#q').focus()}});
+setTimeout(()=>$('#list').classList.remove('first'),1600);
 $('#q').addEventListener('input',e=>{st.q=e.target.value;home()});
 document.addEventListener('change',e=>{const i=e.target.id;if(i==='series'||i==='sort'){st[i]=e.target.value;home()}if(i==='which'){gg=e.target.value;guide(gg);$('#which').focus()}});
-const draw=()=>{const m=cur();m?one(m):home()};
+const draw=()=>{const m=cur();if(m)one(m);else{show();home()}};
+document.addEventListener('click',e=>{
+ const s=e.target.closest('[data-star]');
+ if(s&&s.dataset.star!==star){star=s.dataset.star;show(1);s.scrollIntoView({block:'nearest',inline:'center'})}
+ const g=e.target.closest('[data-get]');
+ if(g&&!g.classList.contains('ok')){const h=g.innerHTML;g.classList.add('ok');g.innerHTML=svg('M4 12.5 10 18 20 6.5','tick')+'<span>'+(g.classList.contains('sm')?'เริ่มแล้ว':'เริ่มโหลดแล้ว')+'</span>';setTimeout(()=>{g.classList.remove('ok');g.innerHTML=h},2600)}
+});
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.b');if(!b)return;const q=b.getBoundingClientRect(),i=document.createElement('i');i.className='rip';i.style.left=e.clientX-q.left+'px';i.style.top=e.clientY-q.top+'px';b.append(i);setTimeout(()=>i.remove(),650)});
+// light up the menu item of the part on screen
+const spy=()=>{let on='';for(const id of ['mods','install','help']){const e=document.getElementById(id);if(e&&e.offsetParent&&e.getBoundingClientRect().top<innerHeight*.4)on=id}document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+on))};
+addEventListener('scroll',spy,{passive:true});
 route();
 // Heroes of Newerth: version and file come from mods.json, the list Newerth Forge reads
 fetch('mods.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{for(const m of MODS){const x=m.game==='hon'&&j.mods[m.id];if(x)Object.assign(info[m.id]??={},{v:x.version,url:`https://github.com/${REPO}/releases/download/${encodeURIComponent(x.releaseTag)}/${encodeURIComponent(x.asset)}`})}draw()}).catch(()=>{});
