@@ -43,11 +43,11 @@
     },
     "garp": {
       "name": "Garp (Behemoth)",
-      "version": "1.0.0",
-      "releaseTag": "garp-1.0.0",
+      "version": "1.0.1",
+      "releaseTag": "garp-1.0.1",
       "asset": "Garp-Behemoth.honmod",
-      "sha256": "86f7eceb16a98534812238136d28429abb15b1f6ef5e2e9ca3c6c113ec4a4f9c",
-      "size": 17727215
+      "sha256": "262869f42e1990b199695a76964ff218c010d83bd622bbdf48dcc43c7bd62228",
+      "size": 17676155
     }
   }
 }
