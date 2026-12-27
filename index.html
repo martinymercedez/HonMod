@@ -2,11 +2,11 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<title>HonMod โดย J3RRYx</title>
+<title>J3RRYx Mods</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="ม็อดเปลี่ยนตัวละครสำหรับ Heroes of Newerth: Reborn โหลดฟรี อัปเดตผ่าน Newerth Forge">
-<meta property="og:title" content="HonMod โดย J3RRYx">
-<meta property="og:description" content="ม็อดเปลี่ยนตัวละครสำหรับ Heroes of Newerth: Reborn โหลดฟรี">
+<meta name="description" content="ม็อดเกมแจกฟรีโดย J3RRYx">
+<meta property="og:title" content="J3RRYx Mods">
+<meta property="og:description" content="ม็อดเกมแจกฟรีโดย J3RRYx">
 <meta property="og:image" content="https://martinymercedez.github.io/HonMod/art/law.webp">
 <link rel="icon" href="art/law-icon.webp">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Anuphan,"Leelawadee UI",Tahoma,sans-serif;overflow-x:clip}
-h1,h2,h3,.btn,nav,.name{font-family:"Chakra Petch",Anuphan,"Leelawadee UI",sans-serif}
+h1,h2,h3,.btn,nav{font-family:"Chakra Petch",Anuphan,"Leelawadee UI",sans-serif}
 h1,h2,h3,p{margin:0}
 h1{font-size:clamp(32px,4.4vw,52px);line-height:1.12;font-weight:700;max-width:19em;text-wrap:balance}
 h2{font-size:clamp(32px,4.4vw,52px);line-height:1.08;font-weight:700}
@@ -30,18 +30,40 @@ header b{font:700 20px "Chakra Petch",sans-serif}
 nav{display:flex;gap:20px;font-weight:600;font-size:16px}
 nav a{text-decoration:none;min-height:52px;display:flex;align-items:center}
 nav a:hover{text-decoration:underline;text-underline-offset:6px}
-.top{padding:clamp(24px,3.4vw,44px) max(5vw,16px) clamp(20px,2.6vw,34px)}
-.top p{margin-top:10px;max-width:60ch}
-.line{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.line a{position:relative;height:clamp(320px,60vh,620px);background:var(--c);color:var(--t);overflow:hidden;text-decoration:none}
-.line img{position:absolute;inset:16px 0 70px;width:100%;height:calc(100% - 86px);object-fit:contain;object-position:bottom;transition:transform .35s}
-.line a:hover img{transform:scale(1.04)}
-.line .wide{object-fit:cover;object-position:46% bottom}
-.name{position:absolute;left:0;right:0;bottom:0;background:var(--d);color:#fff;padding:10px 16px;font-weight:700;font-size:20px;line-height:1.2;height:70px;display:flex;flex-direction:column;justify-content:center}
-.name small{font:400 14px Anuphan,Tahoma,sans-serif}
+.top{padding:clamp(24px,3.4vw,44px) max(5vw,16px) 0}
+.top .in{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+.find{flex:0 1 420px}
+label{font-size:15px;display:block}
+input,select{display:block;font:inherit;color:inherit;background:#fff;border:2px solid var(--ink);border-radius:8px;min-height:48px;padding:0 14px;width:100%}
+.lib{padding:24px max(5vw,16px) clamp(36px,5vw,72px)}
+.tabs{display:flex;flex-wrap:wrap;gap:0 28px;border-bottom:2px solid var(--ink)}
+button{font:inherit;color:inherit;cursor:pointer}
+.tabs button{background:none;border:0;border-bottom:6px solid transparent;padding:0;min-height:52px;font:600 19px "Chakra Petch",Anuphan,sans-serif}
+.tabs button[aria-pressed=true]{border-color:#e0486c}
+.tune{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between;margin:18px 0 28px}
+.chips,.sel{display:flex;flex-wrap:wrap;gap:10px}
+.sel label{width:170px}
+.chips button{background:none;border:2px solid var(--ink);border-radius:8px;min-height:48px;padding:0 16px}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+.group{margin:0 0 40px}.group h2{font-size:28px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--d);color:#fff;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.pic{display:block;background:var(--c);height:340px;overflow:hidden;padding-top:14px}
+.pic img{width:100%;height:100%;object-fit:contain;object-position:bottom;transition:transform .35s}
+.pic:hover img{transform:scale(1.04)}
+.pic .wide{object-fit:cover;object-position:46% bottom}
+.txt{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.txt h3{font-size:21px;line-height:1.25}.txt h3 a{text-decoration:none}.txt h3 a:hover{text-decoration:underline}
+.txt p{font-size:15px;line-height:1.45}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:12px}
+.acts a{flex:1 1 104px;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:8px;border:2px solid #fff;font-weight:600;text-decoration:none;font-size:16px}
+.acts a:first-child{background:#fff;color:var(--d)}
+.acts a:hover{background:var(--c);border-color:var(--c);color:var(--t)}
+.none button{background:var(--ink);color:#fff;border:0;border-radius:8px;min-height:48px;padding:0 20px;margin-top:12px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;margin-bottom:12px}
+[hidden]{display:none!important}
 .mod{background:var(--c);color:var(--t)}
 .mod .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:center}
-.mod:nth-child(even) .art{order:2}
 .art img{margin:auto;max-height:640px;width:100%;object-fit:contain}
 .sub{font-size:18px;margin-top:6px}
 .say{margin-top:16px;max-width:56ch}
@@ -65,52 +87,83 @@ figure{margin:0}figure img{border-radius:8px;height:auto}figcaption{font-size:15
 footer{background:var(--ink);color:#fff;padding:28px max(5vw,16px)}
 footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 footer a{min-height:44px;display:inline-flex;align-items:center}
-@media(max-width:820px){.line{grid-template-columns:repeat(2,minmax(0,1fr))}.line a{height:300px}.mod .in{grid-template-columns:minmax(0,1fr)}.mod:nth-child(even) .art{order:0}.art img{max-height:420px}.how{grid-template-columns:minmax(0,1fr)}.qa{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){header{padding-top:8px}nav{width:100%;gap:18px}nav a{min-height:44px}.line a{height:250px}.name{font-size:17px;padding:8px 12px}.btn{width:100%;justify-content:center}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.line img{transition:none}}
+@media(max-width:820px){.mod .in{grid-template-columns:minmax(0,1fr)}.art img{max-height:420px}.how{grid-template-columns:minmax(0,1fr)}.qa{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){header{padding-top:8px}nav{width:100%;gap:18px}nav a{min-height:44px}.find{flex-basis:100%}.sel,.sel label{width:100%}.sel{flex-wrap:nowrap}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pic{height:210px}.txt{padding:10px 12px 12px}.txt h3{font-size:18px}.acts a{flex-basis:100%}.btn{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pic img{transition:none}}
 </style>
 </head>
 <body>
-<header><b>HonMod โดย J3RRYx</b><nav><a href="#mods">ม็อด</a><a href="#install">วิธีติดตั้ง</a><a href="#help">แก้ปัญหา</a></nav></header>
+<header><b>J3RRYx Mods</b><nav><a href="#mods">ม็อด</a><a href="#install">วิธีติดตั้ง</a><a href="#help">แก้ปัญหา</a></nav></header>
 <main>
-<div class="top"><div class="in"><h1>เปลี่ยนฮีโร่ใน Heroes of Newerth เป็นตัวละครที่ชอบ</h1><p>โมเดล ท่าทาง สกิล และเสียงใหม่ทั้งตัว โหลดฟรี ใส่ผ่าน Newerth Forge และเห็นเฉพาะเครื่องของคุณ</p></div></div>
-<div class="line" id="line"></div>
-<div id="mods"></div>
-<section class="band dark" id="install"><div class="in"><h2>วิธีติดตั้ง</h2>
-<p class="up">ต้องมีโปรแกรม HoN Reborn Mod Launcher (Newerth Forge) ก่อน เข้าเว็บแล้วกด Download Launcher ใช้ฟรี</p>
-<p class="up"><a class="btn light" href="https://kim22tv.blogspot.com" target="_blank" rel="noopener">โหลดโปรแกรมที่ kim22tv.blogspot.com</a></p>
-<div class="how"><ol class="steps"><li><b>เข้าหน้า Custom Mod</b>เปิดโปรแกรม แล้วกด Custom Mod (.honmod) ด้านบนซ้าย</li><li><b>กด + ADD .honmod</b>อยู่ที่แถบเมนูด้านขวา</li><li><b>เลือกไฟล์ที่โหลดมา</b>เลือกไฟล์ .honmod แล้วดูว่าสวิตช์ของม็อดเปิดอยู่</li><li><b>กด APPLY MODS</b>ปุ่มสีม่วงด้านขวาบน รอจนเสร็จ</li><li><b>กด PLAY (ANIME)</b>ปุ่มด้านล่างของโปรแกรม แล้วเข้าเล่นได้เลย</li></ol>
-<figure><img loading="lazy" src="art/forge.webp" width="620" height="223" alt="หน้า Custom Mod มีปุ่ม + ADD .honmod และ APPLY MODS ด้านขวาบน"><figcaption>หน้า Custom Mod ปุ่ม + ADD .honmod และ APPLY MODS อยู่ด้านขวาบน</figcaption><img loading="lazy" src="art/forge-play.webp" width="216" height="43" alt="ปุ่ม PLAY (ANIME)"><figcaption>ปุ่ม PLAY (ANIME) อยู่ด้านล่าง</figcaption></figure></div>
-<p class="up">มีรุ่นใหม่ไม่ต้องกลับมาโหลดที่นี่ กด CHECK UPDATES ในหน้า Custom Mod กดปุ่ม UPDATE <span style="white-space:nowrap">ที่ม็อด</span> แล้วกด APPLY MODS อีกครั้ง</p></div></section>
-<section class="band" id="help"><div class="in"><h2>แก้ปัญหา</h2><div class="qa">
-<div><b>เข้าเกมแล้วยังเป็นตัวเดิม</b>เช็กว่ากด APPLY MODS แล้ว เข้าเกมด้วยปุ่ม PLAY (ANIME) และเลือกสกินปกติของฮีโร่ ม็อดไม่เปลี่ยนสกินพิเศษ</div>
-<div><b>ภาพหรือสกิลเพี้ยน</b>ดูว่ามีม็อดอื่นของฮีโร่ตัวเดียวกันเปิดอยู่ไหม ให้เปิดทีละตัว แล้วกด APPLY MODS อีกครั้ง</div>
-<div><b>ไม่ขึ้นปุ่มอัปเดต</b>กด CHECK UPDATES ในโปรแกรม ถ้าเพิ่งมีรุ่นใหม่ ให้รอประมาณ 15 นาทีแล้วลองอีกครั้ง</div>
-<div><b>เพื่อนเห็นม็อดของเราไหม</b>ไม่เห็น แต่ละคนต้องใส่ม็อดในเครื่องตัวเอง</div>
-</div></div></section>
+<div id="home">
+<div class="top"><div class="in"><h1>ม็อดเกมแจกฟรี</h1><label class="find">ค้นหาม็อด<input id="q" type="search" placeholder="ชื่อตัวละคร ฮีโร่ หรือเกม" autocomplete="off"></label></div></div>
+<section class="lib" id="mods" aria-label="ม็อดทั้งหมด"><div class="in">
+<div class="tabs" id="games" role="group" aria-label="เกม"></div>
+<div class="tune"><div class="chips" id="types" role="group" aria-label="ประเภท"></div><div class="sel"><label>เรื่อง<select id="series"></select></label><label>เรียงตาม<select id="sort"><option value="new">ใหม่ล่าสุด</option><option value="top">โหลดมากสุด</option><option value="name">ชื่อ</option></select></label></div></div>
+<div id="list" aria-live="polite"></div></div></section>
+</div>
+<div id="one" hidden></div>
+<div id="guide"></div>
 </main>
-<footer><div class="in"><span>ม็อดโดย J3RRYx แจกฟรี</span><a href="https://github.com/martinymercedez/HonMod/releases">ไฟล์ทุกรุ่นบน GitHub</a></div></footer>
+<footer><div class="in"><span>ม็อดโดย J3RRYx แจกฟรี</span></div></footer>
+<script src="data.js"></script>
 <script>
 {
-const REPO='martinymercedez/HonMod';
-// one entry per mod; id = the id in mods.json, pictures = art/<id>.webp, art/<id>-q.webp ...
-const MODS=[
-{id:'anya',name:'Anya Forger',hero:'Scout',file:'Anya-Scount.honmod',c:'#f7b3c2',d:'#8c2347',t:'#2b0d18',say:'เด็กน้อยจอมป่วนกับปืนของเล่นและลูกอม ท่าเดิน วิ่ง ตี และสกิลทำใหม่ทั้งหมด',
- s:[['หายตัว','ระเบิดควันสีชมพู แล้วย่องหายไป'],['ตาสอดแนม','ปักอมยิ้มยักษ์ไว้เฝ้าแทน'],['ปลดอาวุธ','เอฟเฟกต์การ์ตูนสีชมพูตอนโดน'],['ยิงไกล','เล็งด้วยปืนของเล่น แล้วยิงลูกอมใส่']]},
-{id:'law',name:'Trafalgar Law',hero:'Chronos',file:'Chonos-pack.honmod',c:'#7fd0dc',d:'#0d4a5c',t:'#06242d',say:'หมอแห่งความตายชุดวาโนะ พร้อมดาบยาวและเสียงพูดของตัวเอง',
- s:[['Shambles','พุ่งไปพร้อมเส้นลมสีฟ้า'],['ย้อนเวลา','สายฟ้าแล่นรอบตัว'],['คำสาป','หัวใจในลูกบาศก์'],['Room','กางโดมใหญ่ มีสายฟ้าวิ่งบนผิว']]},
-{id:'usopp',name:'Usopp',hero:'Forsaken Archer',file:'Usopp-Forsaken-Archer.honmod',wide:1,c:'#f2c84b',d:'#2f5a1c',t:'#241c04',say:'พลซุ่มยิงกับหนังสติ๊กคู่ใจ ทุกสกิลเป็นพืชและเมล็ดสีเขียว',
- s:[['กับดักพืช','พืชสามมิติงอกขึ้นมางับ'],['ยิงกระจาย','เมล็ดแตกออกเป็นหลายนัด'],['ต้นไม้ช่วยยิง','ปลูกพืชที่ยิงศัตรูให้'],['ฝูงหมาป่าใบไม้','หมาป่าวิ่งนำ เถาวัลย์งอกตามทาง']]},
-{id:'silver-haired-exorcist',name:'Silver-Haired Exorcist',hero:'Sir Benzington',file:'Silver-Haired-Exorcist-Sir-Benzington.honmod',c:'#a3262a',d:'#2a0a0c',t:'#fff',say:'หมอผีผมเงินถือหอก ไฟแดงทองกับยันต์ไล่ผี พูดภาษาญี่ปุ่น',
- s:[['พุ่งแทง','ทิ้งไฟลุกไว้ตามทาง'],['ยันต์คุ้มกาย','ปลุกหอกด้วยเพลิงและยันต์'],['แทงทะลวง','รอยฟันเพลิงตอนโดน'],['ทัณฑ์สวรรค์','กระโดดหายไป แล้วตกลงมากระแทก']]}];
-const $=(q)=>document.querySelector(q),K='QWER';
-const link=(m)=>`https://github.com/${REPO}/releases/latest/download/${m.file}`;
-$('#line').innerHTML=MODS.map(m=>`<a href="#${m.id}" style="--c:${m.c};--d:${m.d};--t:${m.t}"><img ${m.wide?'class="wide"':''} src="art/${m.id}.webp" alt=""><span class="name">${m.name}<small>แทน ${m.hero}</small></span></a>`).join('');
-$('#mods').innerHTML=MODS.map(m=>`<section class="band mod" id="${m.id}" style="--c:${m.c};--d:${m.d};--t:${m.t}"><div class="in"><div class="art"><img loading="lazy" src="art/${m.id}.webp" alt="${m.name}"></div><div><h2>${m.name}</h2><p class="sub">แทนฮีโร่ ${m.hero}</p><p class="say">${m.say}</p><ul class="sk">${m.s.map((s,i)=>`<li><img loading="lazy" src="art/${m.id}-${K[i].toLowerCase()}.webp" alt=""><span><b>${K[i]} ${s[0]}</b>${s[1]}</span></li>`).join('')}</ul><div class="get"><a class="btn" data-get href="${link(m)}">โหลด ${m.name}</a><span data-info></span></div></div></div></section>`).join('');
-const info={};const show=(id)=>{const e=document.querySelector(`[id="${id}"] [data-info]`),i=info[id];if(e&&i)e.textContent=[i.v&&'เวอร์ชัน '+i.v,i.n>0&&'โหลดแล้ว '+i.n.toLocaleString('th-TH')+' ครั้ง'].filter(Boolean).join(' · ')};
-// version and exact file come from mods.json, the same list Newerth Forge reads
-fetch('mods.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{for(const m of MODS){const x=j.mods[m.id];if(!x)continue;(info[m.id]??={}).v=x.version;document.querySelector(`[id="${m.id}"] [data-get]`).href=`https://github.com/${REPO}/releases/download/${encodeURIComponent(x.releaseTag)}/${encodeURIComponent(x.asset)}`;show(m.id)}}).catch(()=>{});
-fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`).then(r=>r.ok?r.json():[]).then(l=>{for(const m of MODS){let n=0;for(const r of l)for(const a of r.assets)if(a.name===m.file)n+=a.download_count;(info[m.id]??={}).n=n;show(m.id)}}).catch(()=>{});
+const $=q=>document.querySelector(q),K='QWER',info={},st={game:'',type:'',series:'',sort:'new',q:''};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+const uniq=(l,k)=>[...new Set(l.map(m=>m[k]))];
+const inf=m=>info[m.id]||{};
+const url=m=>inf(m).url||m.url||`https://github.com/${REPO}/releases/download/${encodeURIComponent(m.tag)}/${encodeURIComponent(m.file)}`;
+const css=m=>`style="--c:${m.c};--d:${m.d};--t:${m.t}"`;
+const facts=m=>['เวอร์ชัน '+(inf(m).v||m.version),inf(m).n>0&&'โหลด '+inf(m).n.toLocaleString('th-TH')+' ครั้ง'].filter(Boolean).map(esc).join(' · ');
+const day=m=>new Date(inf(m).date||m.date).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});
+const card=m=>`<article class="card" ${css(m)}><a class="pic" href="#${m.id}" tabindex="-1" aria-hidden="true"><img loading="lazy" ${m.wide?'class="wide"':''} src="art/${m.id}.webp" alt=""></a><div class="txt"><h3><a href="#${m.id}">${m.name}</a></h3><p>${m.for?'แทน '+m.for:TYPES[m.type]}</p><p>${facts(m)}</p><div class="acts"><a href="${url(m)}" aria-label="โหลด ${m.name}">โหลด</a><a href="#${m.id}" aria-label="รายละเอียด ${m.name}">รายละเอียด</a></div></div></article>`;
+const btn=(k,v,t,n)=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${st[k]===v}">${t} ${n}</button>`;
+const order={new:(a,b)=>new Date(inf(b).date||b.date)-new Date(inf(a).date||a.date),top:(a,b)=>(inf(b).n||0)-(inf(a).n||0),name:(a,b)=>a.name.localeCompare(b.name,'th')};
+function home(){
+ const inGame=MODS.filter(m=>!st.game||m.game===st.game),inType=inGame.filter(m=>!st.type||m.type===st.type),n=(l,k,v)=>l.filter(m=>m[k]===v).length;
+ $('#games').innerHTML=btn('game','','ทุกเกม',MODS.length)+uniq(MODS,'game').map(g=>btn('game',g,GAMES[g].name,n(MODS,'game',g))).join('');
+ $('#types').innerHTML=btn('type','','ทุกประเภท',inGame.length)+Object.keys(TYPES).filter(t=>n(inGame,'type',t)).map(t=>btn('type',t,TYPES[t],n(inGame,'type',t))).join('');
+ $('#series').innerHTML='<option value="">ทุกเรื่อง</option>'+uniq(inType,'series').filter(Boolean).map(x=>`<option ${x===st.series?'selected':''}>${x}</option>`).join('');
+ const words=st.q.toLowerCase().split(/\s+/).filter(Boolean);
+ const l=inType.filter(m=>(!st.series||m.series===st.series)&&words.every(w=>[m.name,m.for,m.series,GAMES[m.game].name,TYPES[m.type],m.say].join(' ').toLowerCase().includes(w))).sort(order[st.sort]);
+ $('#list').innerHTML=l.length?uniq(MODS,'game').filter(g=>n(l,'game',g)).map(g=>`<section class="group"><h2>${GAMES[g].name}</h2><div class="grid">${l.filter(m=>m.game===g).map(card).join('')}</div></section>`).join(''):'<div class="none"><p>ไม่เจอม็อดที่ค้นหา</p><button type="button" id="clear">ดูม็อดทั้งหมด</button></div>';
+}
+function one(m){
+ const more=MODS.filter(x=>x!==m&&x.game===m.game).sort((a,b)=>(b.series===m.series)-(a.series===m.series)).slice(0,4);
+ $('#one').innerHTML=`<section class="band mod" ${css(m)}><div class="in"><div class="art"><img src="art/${m.id}.webp" alt="${m.name}"></div><div><a class="back" href="#mods">กลับไปม็อดทั้งหมด</a><h1>${m.name}</h1><p class="sub">${GAMES[m.game].name}${m.for?' · แทนฮีโร่ '+m.for:''}${m.series&&m.series!=='อื่น ๆ'?' · '+m.series:''}</p><p class="say">${m.say}</p>${m.skills?`<ul class="sk">${m.skills.map((s,i)=>`<li><img src="art/${m.id}-${K[i].toLowerCase()}.webp" alt=""><span><b>${K[i]} ${s[0]}</b>${s[1]}</span></li>`).join('')}</ul>`:'<br>'}<div class="get"><a class="btn" href="${url(m)}">โหลด ${m.name}</a><span>${facts(m)}<br>อัปเดต ${day(m)}</span></div></div></div></section>${more.length?`<section class="band"><div class="in group"><h2>ม็อดอื่นในเกมนี้</h2><div class="grid">${more.map(card).join('')}</div></div></section>`:''}`;
+}
+let gg='';
+function guide(g){
+ const G=GAMES[g],all=uniq(MODS,'game'),pick=all.length>1&&!cur();
+ $('#guide').innerHTML=`<section class="band dark" id="install"><div class="in"><h2>วิธีติดตั้ง</h2>${pick?`<p class="up"><label class="find">เลือกเกม<select id="which" style="color:var(--ink);max-width:420px">${all.map(x=>`<option value="${x}" ${x===g?'selected':''}>${GAMES[x].name}</option>`).join('')}</select></label></p>`:`<p class="up">สำหรับ ${G.name}</p>`}${G.need?`<p class="up">${G.need}</p>`:''}${G.tool?`<p class="up"><a class="btn light" href="${G.tool.url}" target="_blank" rel="noopener">${G.tool.text}</a></p>`:''}<div class="how"><ol class="steps">${G.steps.map(s=>`<li><b>${s[0]}</b>${s[1]}</li>`).join('')}</ol>${G.pics?`<figure>${G.pics.map(p=>`<img loading="lazy" src="art/${p[0]}.webp" width="${p[1]}" height="${p[2]}" alt=""><figcaption>${p[3]}</figcaption>`).join('')}</figure>`:''}</div>${G.update?`<p class="up">${G.update}</p>`:''}</div></section>${G.help?`<section class="band" id="help"><div class="in"><h2>แก้ปัญหา</h2><div class="qa">${G.help.map(h=>`<div><b>${h[0]}</b>${h[1]}</div>`).join('')}</div></div></section>`:''}`;
+}
+const cur=()=>MODS.find(m=>'#'+m.id===decodeURIComponent(location.hash));
+let was,at=0;
+function route(){
+ const m=cur(),h=location.hash;
+ if(m){if(!was)at=py;one(m)}else home();
+ $('#home').hidden=!!m;$('#one').hidden=!m;
+ // install and help keep the game of the mod that was open
+ if(m)gg=m.game;guide(gg||MODS[0].game);
+ document.title=m?m.name+' - J3RRYx Mods':'J3RRYx Mods';
+ if(m)scrollTo({top:0,behavior:'instant'});
+ else if(was&&(h===''||h==='#mods'))scrollTo({top:at,behavior:'instant'});
+ else if(h){const e=document.getElementById(h.slice(1));if(e)e.scrollIntoView()}
+ was=m;
+}
+let py=0;addEventListener('scroll',()=>{if(!cur())py=scrollY},{passive:true});
+addEventListener('hashchange',()=>route());
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');
+ if(b){const {k,v}=b.dataset;st[k]=v;if(k==='game'){st.type='';if(v){gg=v;guide(v)}}st.series='';home();$(`[data-k="${k}"][data-v="${v}"]`).focus()}
+ else if(e.target.id==='clear'){Object.assign(st,{game:'',type:'',series:'',q:''});$('#q').value='';home();$('#q').focus()}});
+$('#q').addEventListener('input',e=>{st.q=e.target.value;home()});
+document.addEventListener('change',e=>{const i=e.target.id;if(i==='series'||i==='sort'){st[i]=e.target.value;home()}if(i==='which'){gg=e.target.value;guide(gg);$('#which').focus()}});
+const draw=()=>{const m=cur();m?one(m):home()};
+route();
+// Heroes of Newerth: version and file come from mods.json, the list Newerth Forge reads
+fetch('mods.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{for(const m of MODS){const x=m.game==='hon'&&j.mods[m.id];if(x)Object.assign(info[m.id]??={},{v:x.version,url:`https://github.com/${REPO}/releases/download/${encodeURIComponent(x.releaseTag)}/${encodeURIComponent(x.asset)}`})}draw()}).catch(()=>{});
+fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`).then(r=>r.ok?r.json():[]).then(l=>{for(const m of MODS){let n=0,d='';for(const r of l)for(const a of r.assets)if(a.name===m.file){n+=a.download_count;if(a.created_at>d)d=a.created_at}if(d)Object.assign(info[m.id]??={},{n,date:d})}draw()}).catch(()=>{});
 }
 </script>
 </body>
