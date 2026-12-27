@@ -11,11 +11,11 @@
     },
     "anya": {
       "name": "Anya (Scout)",
-      "version": "1.1",
-      "releaseTag": "v1.1",
+      "version": "1.1.1",
+      "releaseTag": "anya-1.1.1",
       "asset": "Anya-Scount.honmod",
-      "sha256": "ddb82ca8bc7c36886fe1c7042c1f03687a581e511b7f6f29fa66bd61d86a2815",
-      "size": 7877956
+      "sha256": "e3b6a8e4dddaefb177dd06a4f7113ec11410efa8706017b76581004734c595ce",
+      "size": 7924192
     },
     "law": {
       "name": "Law (Chronos)",
@@ -35,11 +35,11 @@
     },
     "nyxarion": {
       "name": "Nyxarion Nemesis (Magebane)",
-      "version": "1.0.0",
-      "releaseTag": "nyxarion-1.0.0",
+      "version": "1.0.1",
+      "releaseTag": "nyxarion-1.0.1",
       "asset": "Nyxarion-Nemesis-Magebane.honmod",
-      "sha256": "ce4ee579febabc71c344834eb7dc3338f79836d04566dd5f3c54683feaf85a2e",
-      "size": 27512538
+      "sha256": "2341b378a95f0e200ab448d9e69e7d9fff7ce5bb6c60e119923aa7defd9e08dc",
+      "size": 27539963
     }
   }
 }
