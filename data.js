@@ -34,9 +34,10 @@ const MODS=[
 {id:'silver-haired-exorcist',game:'hon',type:'hero',series:'อื่น ๆ',name:'Silver-Haired Exorcist',for:'Sir Benzington',tag:'v1.1',file:'Silver-Haired-Exorcist-Sir-Benzington.honmod',version:'1.1.0',date:'2026-12-27',c:'#a3262a',d:'#2a0a0c',t:'#fff',say:'หมอผีผมเงินถือหอก ไฟแดงทองกับยันต์ไล่ผี พูดภาษาญี่ปุ่น',
  skills:[['พุ่งแทง','ทิ้งไฟลุกไว้ตามทาง'],['ยันต์คุ้มกาย','ปลุกหอกด้วยเพลิงและยันต์'],['แทงทะลวง','รอยฟันเพลิงตอนโดน'],['ทัณฑ์สวรรค์','กระโดดหายไป แล้วตกลงมากระแทก']]},
 ];
-// คิวตัวต่อไป เรียงจากบนลงล่าง: ทำเสร็จแล้วลบบรรทัดนั้นออก อยากสลับลำดับก็ย้ายบรรทัด (c = สีประจำตัว)
+// คิวตัวต่อไป เรียงจากบนลงล่าง: ทำเสร็จแล้วลบบรรทัดนั้นออก อยากสลับลำดับก็ย้ายบรรทัด (c = สีประจำตัว, doing:1 = ป้าย "กำลังทำ", ป้าย BETA ขึ้นเองถ้าชื่อตรงกับม็อดบนเว็บที่ยังเป็น beta)
 const QUEUE=[
-{name:'Portgas D. Ace',for:'Pyromancer',series:'One Piece',c:'#ff7a2e'},
+{name:'Portgas D. Ace',for:'Pyromancer',series:'One Piece',c:'#ff7a2e',doing:1},
+{name:'Vinsmoke Sanji',for:'Drunken Master',series:'One Piece',c:'#f4c93c',doing:1},
 {name:'Franky',for:'Lodestone',series:'One Piece',c:'#35c4d6'},
 {name:'Monkey D. Luffy',for:'Gauntlet',series:'One Piece',c:'#e23b36'},
 {name:'Brook',for:'Rhapsody',series:'One Piece',c:'#a57be8'},

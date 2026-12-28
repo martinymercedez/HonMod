@@ -160,6 +160,7 @@ input:focus,select:focus{outline:0;border-color:#fff}
 .q li{counter-increment:q;position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:4px 16px;align-items:center;min-height:72px;padding:12px 0;border-bottom:1px solid var(--line);transition:padding .3s var(--ease)}
 .q li::before{content:counter(q);font:700 30px/1 "Chakra Petch",sans-serif;color:var(--k)}
 .q b{display:block;font:600 21px/1.35 "Chakra Petch",Anuphan,sans-serif}
+.q b a{color:inherit;text-decoration:none}.q b a:hover{text-decoration:underline}.q .tag{font-style:normal;vertical-align:middle}
 .q span{color:var(--soft);font-size:16px}
 .q em{font-style:normal;font-weight:600;font-size:16px;color:#141017;background:var(--k);border-radius:8px;padding:5px 14px}
 .q li:first-child b{font-size:clamp(26px,2.6vw,34px)}
@@ -255,7 +256,7 @@ const paint=m=>{for(const k of 'cdt')document.body.style.setProperty('--'+k,m[k]
 // the big picture on the front page (full = the mod's own page)
 const stage=(m,full,play)=>`<section class="stage ${play?'play':''}" ${css(m)}><div class="slab"><img src="art/${m.id}-bg.webp" alt=""></div><div class="in"><div class="copy">${full?`<a class="back" href="#mods">${svg('M19 12H5M11 6l-6 6 6 6','')}ม็อดทั้งหมด</a>`:''}${m.beta?`<p class="beta"><b>BETA</b><span>${m.beta}</span></p>`:''}<h1 class="name">${m.name}</h1><p class="sub">${GAMES[m.game].name}${m.for?' · แทนฮีโร่ '+m.for:''}${m.series&&m.series!=='อื่น ๆ'?' · '+m.series:''}</p><p class="say">${m.say}</p>${full&&m.skills?`<ul class="sk">${m.skills.map((s,i)=>`<li><img src="art/${m.id}-${K[i].toLowerCase()}.webp" alt=""><span><b>${K[i]} ${s[0]}</b>${s[1]}</span></li>`).join('')}</ul>`:''}<div class="row">${get(m,m.beta?'โหลดรุ่น BETA':'โหลดม็อดนี้')}${full?'<a class="b line" href="#install">วิธีติดตั้ง</a>':`<a class="b line" href="#${m.id}">ดูสกิลทั้งหมด${GO}</a>`}</div><p class="facts">${facts(m)} · อัปเดต ${day(m)}</p></div><div class="fig"><img src="art/${m.id}.webp" alt="${m.name}"></div></div></section>`;
 // the characters that come next (data.js)
-if(typeof QUEUE!=='undefined'&&QUEUE.length){$('#queue').hidden=false;$('#next').innerHTML=QUEUE.map((x,i)=>`<li style="--k:${x.c}"><div><b>${x.name}</b><span>แทนฮีโร่ ${x.for}${x.series?' · '+x.series:''}</span></div>${i?'':'<em>ตัวต่อไป</em>'}</li>`).join('')}else $('nav a[href="#queue"]').remove();
+if(typeof QUEUE!=='undefined'&&QUEUE.length){$('#queue').hidden=false;$('#next').innerHTML=QUEUE.map((x,i)=>{const m=MODS.find(m=>m.name===x.name);return`<li style="--k:${x.c}"><div><b>${m?`<a href="#${m.id}">${x.name}</a>`:x.name}${m&&m.beta?' <i class="tag">BETA</i>':''}</b><span>แทนฮีโร่ ${x.for}${x.series?' · '+x.series:''}</span></div>${x.doing?'<em>กำลังทำ</em>':i?'':'<em>ตัวต่อไป</em>'}</li>`}).join('')}else $('nav a[href="#queue"]').remove();
 let star=MODS[0].id;
 function show(play){
  const m=MODS.find(x=>x.id===star);paint(m);$('#stage').innerHTML=stage(m,0,play);
