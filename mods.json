@@ -56,6 +56,14 @@
       "asset": "NicoRobin-Pharaoh.honmod",
       "sha256": "7e45b3719b1eb271eb09a66afc32484ccb358ba107df2ee0123fd47e27f4cf50",
       "size": 13873117
+    },
+    "marco": {
+      "name": "Marco (Amun-Ra)",
+      "version": "1.0.0",
+      "releaseTag": "marco-1.0.0",
+      "asset": "Marco-AmunRa.honmod",
+      "sha256": "a55909e870e2b830b516309f1f0dd0a8c2f336e13f3623f7109e065f1625812b",
+      "size": 25361431
     }
   }
 }

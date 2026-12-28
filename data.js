@@ -12,6 +12,8 @@ const GAMES={
 const TYPES={hero:'เปลี่ยนตัวละคร',thai:'ภาษาไทย',ui:'หน้าจอเกม',sound:'เสียง',other:'อื่น ๆ'};
 // id = ชื่อรูปใน art/ (และ id ใน mods.json สำหรับ Heroes of Newerth), tag/file = Release กับชื่อไฟล์, c/d/t = สีพื้น/สีเข้ม/สีตัวอักษร
 const MODS=[
+{id:'marco',game:'hon',type:'hero',series:'One Piece',name:'Marco',for:'Amun-Ra',tag:'marco-1.0.0',file:'Marco-AmunRa.honmod',version:'1.0.0',date:'2026-12-28',c:'#3fb8e8',d:'#0d2a4d',t:'#04202e',say:'นกฟีนิกซ์แห่งกลุ่มโจรสลัดหนวดขาว ปีกไฟสีฟ้าทองกระพือจริง ท่าและเอฟเฟกต์ทำใหม่ทุกสกิล',
+ skills:[['ฟีนิกซ์ดิ่งฟ้า','นกฟีนิกซ์พุ่งลงจากฟ้า ระเบิดเป็นไฟกับขนนก'],['ไฟวิ่ง','ไฟสีฟ้าวิ่งบนพื้นออกไป 8 ทาง'],['ปีกฟีนิกซ์','ปีกไฟกางอยู่ตลอด มีไฟลุกรอบตัว'],['เกิดใหม่','ล้มแล้วลุกจากกองไฟ พร้อมนกฟีนิกซ์พุ่งขึ้นฟ้า']]},
 {id:'robin',game:'hon',type:'hero',series:'One Piece',name:'Nico Robin',for:'Pharaoh',tag:'robin-1.0.0',file:'NicoRobin-Pharaoh.honmod',version:'1.0.0',date:'2026-12-28',c:'#e87fae',d:'#3a1230',t:'#2b0d1c',say:'นักโบราณคดีแห่งกลุ่มหมวกฟางกับพลังผลฮานะฮานะ แขนและกลีบดอกไม้ผุดขึ้นทุกสกิล พร้อมเสียงพูด',
  skills:[['Double Clutch','แขนผุดขึ้นรอบตัวและคว้าศัตรู'],['กำแพงมือ','มือผุดจากพื้นล้อมศัตรูไว้'],['ดอกไม้บาน','ปล่อยดอกไม้ออกไปบานที่จุดหมาย'],['ปีกแห่งมือ','แขนยืดไปจับเป้าหมาย แล้วบินตามไปด้วยปีก']]},
 {id:'garp',game:'hon',type:'hero',series:'One Piece',name:'Monkey D. Garp',for:'Behemoth',tag:'garp-1.0.1',file:'Garp-Behemoth.honmod',version:'1.0.1',date:'2026-12-27',c:'#d92b2b',d:'#1b1226',t:'#fff',say:'วีรบุรุษแห่งกองทัพเรือกับหมัดเคลือบฮาคิ สายฟ้าแดงดำทุกสกิล พร้อมเสียงพูดและเสียงหัวเราะ',
@@ -29,7 +31,6 @@ const MODS=[
 ];
 // คิวตัวต่อไป เรียงจากบนลงล่าง: ทำเสร็จแล้วลบบรรทัดนั้นออก อยากสลับลำดับก็ย้ายบรรทัด (c = สีประจำตัว)
 const QUEUE=[
-{name:'Marco',for:'Amun-Ra',series:'One Piece',c:'#3fb8e8'},
 {name:'Portgas D. Ace',for:'Pyromancer',series:'One Piece',c:'#ff7a2e'},
 {name:'Franky',for:'Lodestone',series:'One Piece',c:'#35c4d6'},
 {name:'Monkey D. Luffy',for:'Gauntlet',series:'One Piece',c:'#e23b36'},
