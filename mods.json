@@ -80,6 +80,14 @@
       "asset": "Ace-Pyromancer.honmod",
       "sha256": "3a4f4ff3de639dbc072b85d91f72f13a43084ee52819dbfdc153e41c44ba8258",
       "size": 7763196
+    },
+    "osskaroth": {
+      "name": "Osskaroth (Revenant)",
+      "version": "0.0.3",
+      "releaseTag": "osskaroth-0.0.3",
+      "asset": "Osskaroth-Revenant.honmod",
+      "sha256": "16259116ad230470a2f6624f9a80bfb40604cd887d69b8b85c2edf785bc47082",
+      "size": 23092007
     }
   }
 }
