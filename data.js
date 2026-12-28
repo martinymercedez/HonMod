@@ -13,7 +13,7 @@ const TYPES={hero:'เปลี่ยนตัวละคร',thai:'ภาษ�
 // beta = ข้อความใต้ป้าย BETA (ลบบรรทัดนี้ของม็อดออกเมื่อเป็นรุ่นเต็ม)
 // id = ชื่อรูปใน art/ (และ id ใน mods.json สำหรับ Heroes of Newerth), tag/file = Release กับชื่อไฟล์, c/d/t = สีพื้น/สีเข้ม/สีตัวอักษร
 const MODS=[
-{id:'osskaroth',game:'hon',type:'hero',series:'อื่น ๆ',name:'Osskaroth the Boneheap',for:'Revenant',tag:'osskaroth-0.0.4',file:'Osskaroth-Revenant.honmod',version:'0.0.4',date:'2026-12-29',c:'#35d873',d:'#06281a',t:'#03200f',
+{id:'osskaroth',game:'hon',type:'hero',series:'อื่น ๆ',name:'Osskaroth the Boneheap',for:'Revenant',tag:'osskaroth-0.0.5',file:'Osskaroth-Revenant.honmod',version:'0.0.5',date:'2026-12-29',c:'#35d873',d:'#06281a',t:'#03200f',
  beta:'รุ่นทดลอง ยังทำไม่เสร็จ เสียงยังเป็นของฮีโร่เดิม และอาจเจอจุดที่เพี้ยนได้',
  say:'ยักษ์กองกระดูกกับไฟวิญญาณสีเขียว ท่าต่อสู้และเอฟเฟกต์ทำใหม่ทุกสกิล',
  skills:[['สายฟ้าสีดำ','สายฟ้าดำผ่าลงตัวเขา แล้วผ่าลงศัตรูตอนตีโดน พื้นแตกเป็นรอยสายฟ้า'],['มือผีจากดิน','ทุบพื้น กางวงกระดูก แล้วมือผีผุดขึ้นมารอบตัว'],['ม่านวิญญาณ','กะโหลกผียักษ์งับครอบตัว แล้วหายไปในควันดำ'],['ไฟวิญญาณ','ยิ่งอัปสกิล ไฟยิ่งลุกทั่วตัว']]},
