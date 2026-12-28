@@ -92,6 +92,13 @@ nav a:hover::after,nav a.on::after{transform:none;transform-origin:left}
 .play .copy>*{animation:up .55s var(--ease) both}
 .play .copy>:nth-child(2){animation-delay:.06s}.play .copy>:nth-child(3){animation-delay:.12s}.play .copy>:nth-child(n+4){animation-delay:.18s}
 
+/* beta: a mod that is still being made (data.js: beta) */
+.tag{display:inline-block;font:700 14px/1 "Chakra Petch",sans-serif;letter-spacing:.06em;color:#141017;background:#ffd60a;border-radius:6px;padding:5px 8px}
+.beta{display:flex;align-items:center;gap:16px;width:fit-content;max-width:100%;margin-bottom:18px;padding:10px 18px 10px 10px;border-radius:12px;background:#ffd60a;color:#141017;font-weight:600;font-size:17px;line-height:1.45}
+.beta b{flex:none;font:700 clamp(28px,2.8vw,40px)/1 "Chakra Petch",sans-serif;letter-spacing:.04em;color:#ffd60a;background:#141017;border-radius:8px;padding:12px 14px}
+.pic .tag{position:absolute;z-index:1;left:12px;top:12px;font-size:22px;padding:9px 13px;border-radius:8px;box-shadow:0 4px 14px rgb(0 0 0/.45)}
+.pick .tag{display:table;margin-top:4px;font-size:13px;padding:4px 7px}
+
 /* character picker */
 .pick{background:var(--bg);border-bottom:1px solid var(--line);padding:0 var(--pad)}
 .pick .in{display:flex;overflow-x:auto;scrollbar-width:none}
@@ -238,21 +245,21 @@ const uniq=(l,k)=>[...new Set(l.map(m=>m[k]))];
 const inf=m=>info[m.id]||{};
 const url=m=>inf(m).url||m.url||`https://github.com/${REPO}/releases/download/${encodeURIComponent(m.tag)}/${encodeURIComponent(m.file)}`;
 const css=m=>`style="--c:${m.c};--d:${m.d};--t:${m.t}"`;
-const facts=m=>['เวอร์ชัน '+(inf(m).v||m.version).replace(/^(\d+\.\d+)$/,'$1.0'),inf(m).n>0&&'โหลด\u00a0'+inf(m).n.toLocaleString('th-TH')+'\u00a0ครั้ง'].filter(Boolean).map(esc).join(' · ');
+const facts=m=>['เวอร์ชัน '+(inf(m).v||m.version).replace(/^(\d+\.\d+)$/,'$1.0')+(m.beta?' BETA':''),inf(m).n>0&&'โหลด\u00a0'+inf(m).n.toLocaleString('th-TH')+'\u00a0ครั้ง'].filter(Boolean).map(esc).join(' · ');
 const day=m=>new Date(inf(m).date||m.date).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});
 const svg=(d,c)=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path class="${c}" d="${d}"/></svg>`;
 const DOWN=`<svg viewBox="0 0 24 24" aria-hidden="true"><path class="arw" d="M12 3v12M6.5 10 12 15.5 17.5 10"/><path d="M4 20.5h16"/></svg>`,GO=svg('M5 12h14M13 6l6 6-6 6','go'),PLUS=svg('M12 4v16M4 12h16','');
 const get=(m,t,c='')=>`<a class="b ${c}" data-get href="${url(m)}" aria-label="โหลด ${m.name}">${DOWN}<span>${t}</span></a>`;
-const card=(m,i)=>`<article class="card" style="--c:${m.c};--d:${m.d};--t:${m.t};--i:${i}"><a class="pic" href="#${m.id}" tabindex="-1" aria-hidden="true"><img loading="lazy" src="art/${m.id}-card.webp" alt=""></a><div class="txt"><h3><a href="#${m.id}">${m.name}</a></h3><p>${m.for?'แทน '+m.for:TYPES[m.type]}</p><p>${facts(m)}</p><div class="acts">${get(m,'โหลด','sm')}<a class="b line sm" href="#${m.id}" aria-label="รายละเอียด ${m.name}">รายละเอียด</a></div></div></article>`;
+const card=(m,i)=>`<article class="card" style="--c:${m.c};--d:${m.d};--t:${m.t};--i:${i}"><a class="pic" href="#${m.id}" tabindex="-1" aria-hidden="true"><img loading="lazy" src="art/${m.id}-card.webp" alt="">${m.beta?'<span class="tag">BETA</span>':''}</a><div class="txt"><h3><a href="#${m.id}">${m.name}</a></h3><p>${m.for?'แทน '+m.for:TYPES[m.type]}</p><p>${facts(m)}</p><div class="acts">${get(m,'โหลด','sm')}<a class="b line sm" href="#${m.id}" aria-label="รายละเอียด ${m.name}">รายละเอียด</a></div></div></article>`;
 const paint=m=>{for(const k of 'cdt')document.body.style.setProperty('--'+k,m[k])};
 // the big picture on the front page (full = the mod's own page)
-const stage=(m,full,play)=>`<section class="stage ${play?'play':''}" ${css(m)}><div class="slab"><img src="art/${m.id}-bg.webp" alt=""></div><div class="in"><div class="copy">${full?`<a class="back" href="#mods">${svg('M19 12H5M11 6l-6 6 6 6','')}ม็อดทั้งหมด</a>`:''}<h1 class="name">${m.name}</h1><p class="sub">${GAMES[m.game].name}${m.for?' · แทนฮีโร่ '+m.for:''}${m.series&&m.series!=='อื่น ๆ'?' · '+m.series:''}</p><p class="say">${m.say}</p>${full&&m.skills?`<ul class="sk">${m.skills.map((s,i)=>`<li><img src="art/${m.id}-${K[i].toLowerCase()}.webp" alt=""><span><b>${K[i]} ${s[0]}</b>${s[1]}</span></li>`).join('')}</ul>`:''}<div class="row">${get(m,'โหลดม็อดนี้')}${full?'<a class="b line" href="#install">วิธีติดตั้ง</a>':`<a class="b line" href="#${m.id}">ดูสกิลทั้งหมด${GO}</a>`}</div><p class="facts">${facts(m)} · อัปเดต ${day(m)}</p></div><div class="fig"><img src="art/${m.id}.webp" alt="${m.name}"></div></div></section>`;
+const stage=(m,full,play)=>`<section class="stage ${play?'play':''}" ${css(m)}><div class="slab"><img src="art/${m.id}-bg.webp" alt=""></div><div class="in"><div class="copy">${full?`<a class="back" href="#mods">${svg('M19 12H5M11 6l-6 6 6 6','')}ม็อดทั้งหมด</a>`:''}${m.beta?`<p class="beta"><b>BETA</b><span>${m.beta}</span></p>`:''}<h1 class="name">${m.name}</h1><p class="sub">${GAMES[m.game].name}${m.for?' · แทนฮีโร่ '+m.for:''}${m.series&&m.series!=='อื่น ๆ'?' · '+m.series:''}</p><p class="say">${m.say}</p>${full&&m.skills?`<ul class="sk">${m.skills.map((s,i)=>`<li><img src="art/${m.id}-${K[i].toLowerCase()}.webp" alt=""><span><b>${K[i]} ${s[0]}</b>${s[1]}</span></li>`).join('')}</ul>`:''}<div class="row">${get(m,m.beta?'โหลดรุ่น BETA':'โหลดม็อดนี้')}${full?'<a class="b line" href="#install">วิธีติดตั้ง</a>':`<a class="b line" href="#${m.id}">ดูสกิลทั้งหมด${GO}</a>`}</div><p class="facts">${facts(m)} · อัปเดต ${day(m)}</p></div><div class="fig"><img src="art/${m.id}.webp" alt="${m.name}"></div></div></section>`;
 // the characters that come next (data.js)
 if(typeof QUEUE!=='undefined'&&QUEUE.length){$('#queue').hidden=false;$('#next').innerHTML=QUEUE.map((x,i)=>`<li style="--k:${x.c}"><div><b>${x.name}</b><span>แทนฮีโร่ ${x.for}${x.series?' · '+x.series:''}</span></div>${i?'':'<em>ตัวต่อไป</em>'}</li>`).join('')}else $('nav a[href="#queue"]').remove();
 let star=MODS[0].id;
 function show(play){
  const m=MODS.find(x=>x.id===star);paint(m);$('#stage').innerHTML=stage(m,0,play);
- if(!$('#pick').children.length)$('#pick').innerHTML=MODS.slice(0,7).map(x=>`<button type="button" data-star="${x.id}" ${css(x)}><img src="art/${x.id}-icon.webp" alt=""><span>${x.name}</span></button>`).join('');
+ if(!$('#pick').children.length)$('#pick').innerHTML=MODS.slice(0,7).map(x=>`<button type="button" data-star="${x.id}" ${css(x)}><img src="art/${x.id}-icon.webp" alt=""><span>${x.name}${x.beta?'<i class="tag" style="font-style:normal">BETA</i>':''}</span></button>`).join('');
  for(const b of $('#pick').children)b.setAttribute('aria-pressed',b.dataset.star===star);
 }
 const btn=(k,v,t,n)=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${st[k]===v}">${t} ${n}</button>`;

@@ -16,6 +16,8 @@
 
 | ม็อด | ฮีโร่ | ไฟล์ |
 |---|---|---|
+| Sanji **(BETA)** | Drunken Master | `Sanji-DrunkenMaster.honmod` |
+| Marco | Amun-Ra | `Marco-AmunRa.honmod` |
 | Anya | Scout | `Anya-Scount.honmod` |
 | Nico Robin | Pharaoh | `NicoRobin-Pharaoh.honmod` |
 | Garp | Behemoth | `Garp-Behemoth.honmod` |
