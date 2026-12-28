@@ -72,6 +72,14 @@
       "asset": "Sanji-DrunkenMaster.honmod",
       "sha256": "9babf76e260ceefb3eb743892bced0eb1c19fe57768e34e2eca70abab4b7c2cb",
       "size": 12718293
+    },
+    "ace": {
+      "name": "Ace (Pyromancer)",
+      "version": "0.0.4",
+      "releaseTag": "ace-0.0.4",
+      "asset": "Ace-Pyromancer.honmod",
+      "sha256": "3a4f4ff3de639dbc072b85d91f72f13a43084ee52819dbfdc153e41c44ba8258",
+      "size": 7763196
     }
   }
 }
