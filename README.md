@@ -17,6 +17,7 @@
 | ม็อด | ฮีโร่ | ไฟล์ |
 |---|---|---|
 | Anya | Scout | `Anya-Scount.honmod` |
+| Nico Robin | Pharaoh | `NicoRobin-Pharaoh.honmod` |
 | Garp | Behemoth | `Garp-Behemoth.honmod` |
 | Law | Chronos | `Chonos-pack.honmod` |
 | Nyxarion Nemesis | Magebane | `Nyxarion-Nemesis-Magebane.honmod` |

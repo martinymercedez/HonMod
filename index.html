@@ -38,7 +38,7 @@ header{position:sticky;top:0;z-index:9;display:flex;align-items:center;justify-c
 .logo i{width:12px;height:24px;background:var(--c);transform:skewX(-14deg);transition:transform .4s var(--ease)}
 .logo:hover i{transform:skewX(-14deg) scaleY(1.35)}
 nav{display:flex;gap:clamp(16px,2.4vw,34px);font-weight:600;font-size:16px}
-nav a{position:relative;text-decoration:none;min-height:64px;display:flex;align-items:center;color:var(--soft);transition:color .2s}
+nav a{white-space:nowrap;position:relative;text-decoration:none;min-height:64px;display:flex;align-items:center;color:var(--soft);transition:color .2s}
 nav a::after{content:"";position:absolute;left:0;right:0;bottom:14px;height:3px;background:var(--c);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
 nav a:hover,nav a.on{color:#fff}
 nav a:hover::after,nav a.on::after{transform:none;transform-origin:left}
@@ -146,6 +146,19 @@ input:focus,select:focus{outline:0;border-color:#fff}
 .first .card{animation:up .6s var(--ease) backwards;animation-delay:calc(var(--i)*70ms)}
 .none{padding:40px 0}.none .b{margin-top:16px}
 
+/* queue */
+.queue{border-top:1px solid var(--line)}
+.queue .help p{color:var(--soft);margin-top:8px}
+.q{list-style:none;margin:0;padding:0;counter-reset:q}
+.q li{counter-increment:q;position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:4px 16px;align-items:center;min-height:72px;padding:12px 0;border-bottom:1px solid var(--line);transition:padding .3s var(--ease)}
+.q li::before{content:counter(q);font:700 30px/1 "Chakra Petch",sans-serif;color:var(--k)}
+.q b{display:block;font:600 21px/1.35 "Chakra Petch",Anuphan,sans-serif}
+.q span{color:var(--soft);font-size:16px}
+.q em{font-style:normal;font-weight:600;font-size:16px;color:#141017;background:var(--k);border-radius:8px;padding:5px 14px}
+.q li:first-child b{font-size:clamp(26px,2.6vw,34px)}
+.q li:first-child::before{font-size:44px}
+@media(hover:hover){.q li:hover{padding-left:10px}}
+
 /* install */
 .inst{background:var(--up)}
 .up{margin-top:14px;max-width:64ch;color:#dcd6e4}
@@ -191,7 +204,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
  .how,.help{grid-template-columns:minmax(0,1fr)}figure{position:static}
 }
 @media(max-width:560px){
- .logo{font-size:18px;gap:8px}nav{gap:14px;font-size:15px}
+ .logo{font-size:18px;gap:8px}nav{gap:14px;font-size:15px}.wide{display:none}
  .row .b{flex:1 1 100%}.find{flex-basis:100%}.sel{width:100%;flex-wrap:nowrap}.sel select{width:100%}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.txt{padding:10px 10px 12px}.txt h3{font-size:17px}.acts{grid-template-columns:1fr;gap:8px}
  .pick button{flex-basis:168px}
@@ -200,7 +213,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 </style>
 </head>
 <body>
-<header><a class="logo" href="#"><i></i>J3RRYx Mods</a><nav><a href="#mods">ม็อด</a><a href="#install">วิธีติดตั้ง</a><a href="#help">แก้ปัญหา</a></nav></header>
+<header><a class="logo" href="#"><i></i><span>J3RRYx<span class="wide"> Mods</span></span></a><nav><a href="#mods">ม็อด</a><a href="#queue">คิว</a><a href="#install">วิธีติดตั้ง</a><a href="#help">แก้ปัญหา</a></nav></header>
 <main>
 <div id="home">
 <div id="stage"></div>
@@ -210,6 +223,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 <div class="tabs" id="games" role="group" aria-label="เกม"></div>
 <div class="tune"><div class="chips" id="types" role="group" aria-label="ประเภท"></div><div class="sel"><select id="series" aria-label="เรื่อง"></select><select id="sort" aria-label="เรียงตาม"><option value="new">ใหม่ล่าสุด</option><option value="top">โหลดมากสุด</option><option value="name">เรียงตามชื่อ</option></select></div></div>
 <div id="list" class="first" aria-live="polite"></div></div></section>
+<section class="band queue" id="queue" hidden><div class="in help"><div><h2>คิวตัวต่อไป</h2><p>ตัวละครที่จะทำ เรียงตามลำดับ</p></div><ol class="q" id="next"></ol></div></section>
 </div>
 <div id="one" hidden></div>
 <div id="guide"></div>
@@ -233,6 +247,8 @@ const card=(m,i)=>`<article class="card" style="--c:${m.c};--d:${m.d};--t:${m.t}
 const paint=m=>{for(const k of 'cdt')document.body.style.setProperty('--'+k,m[k])};
 // the big picture on the front page (full = the mod's own page)
 const stage=(m,full,play)=>`<section class="stage ${play?'play':''}" ${css(m)}><div class="slab"><img src="art/${m.id}-bg.webp" alt=""></div><div class="in"><div class="copy">${full?`<a class="back" href="#mods">${svg('M19 12H5M11 6l-6 6 6 6','')}ม็อดทั้งหมด</a>`:''}<h1 class="name">${m.name}</h1><p class="sub">${GAMES[m.game].name}${m.for?' · แทนฮีโร่ '+m.for:''}${m.series&&m.series!=='อื่น ๆ'?' · '+m.series:''}</p><p class="say">${m.say}</p>${full&&m.skills?`<ul class="sk">${m.skills.map((s,i)=>`<li><img src="art/${m.id}-${K[i].toLowerCase()}.webp" alt=""><span><b>${K[i]} ${s[0]}</b>${s[1]}</span></li>`).join('')}</ul>`:''}<div class="row">${get(m,'โหลดม็อดนี้')}${full?'<a class="b line" href="#install">วิธีติดตั้ง</a>':`<a class="b line" href="#${m.id}">ดูสกิลทั้งหมด${GO}</a>`}</div><p class="facts">${facts(m)} · อัปเดต ${day(m)}</p></div><div class="fig"><img src="art/${m.id}.webp" alt="${m.name}"></div></div></section>`;
+// the characters that come next (data.js)
+if(typeof QUEUE!=='undefined'&&QUEUE.length){$('#queue').hidden=false;$('#next').innerHTML=QUEUE.map((x,i)=>`<li style="--k:${x.c}"><div><b>${x.name}</b><span>แทนฮีโร่ ${x.for}${x.series?' · '+x.series:''}</span></div>${i?'':'<em>ตัวต่อไป</em>'}</li>`).join('')}else $('nav a[href="#queue"]').remove();
 let star=MODS[0].id;
 function show(play){
  const m=MODS.find(x=>x.id===star);paint(m);$('#stage').innerHTML=stage(m,0,play);
@@ -294,7 +310,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.b');if(!b)return;const q=b.getBoundingClientRect(),i=document.createElement('i');i.className='rip';i.style.left=e.clientX-q.left+'px';i.style.top=e.clientY-q.top+'px';b.append(i);setTimeout(()=>i.remove(),650)});
 // light up the menu item of the part on screen
-const spy=()=>{let on='';for(const id of ['mods','install','help']){const e=document.getElementById(id);if(e&&e.offsetParent&&e.getBoundingClientRect().top<innerHeight*.4)on=id}document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+on))};
+const spy=()=>{let on='';for(const id of ['mods','queue','install','help']){const e=document.getElementById(id);if(e&&e.offsetParent&&e.getBoundingClientRect().top<innerHeight*.4)on=id}document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+on))};
 addEventListener('scroll',spy,{passive:true});
 route();
 // Heroes of Newerth: version and file come from mods.json, the list Newerth Forge reads

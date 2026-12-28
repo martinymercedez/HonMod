@@ -12,6 +12,8 @@ const GAMES={
 const TYPES={hero:'เปลี่ยนตัวละคร',thai:'ภาษาไทย',ui:'หน้าจอเกม',sound:'เสียง',other:'อื่น ๆ'};
 // id = ชื่อรูปใน art/ (และ id ใน mods.json สำหรับ Heroes of Newerth), tag/file = Release กับชื่อไฟล์, c/d/t = สีพื้น/สีเข้ม/สีตัวอักษร
 const MODS=[
+{id:'robin',game:'hon',type:'hero',series:'One Piece',name:'Nico Robin',for:'Pharaoh',tag:'robin-1.0.0',file:'NicoRobin-Pharaoh.honmod',version:'1.0.0',date:'2026-12-28',c:'#e87fae',d:'#3a1230',t:'#2b0d1c',say:'นักโบราณคดีแห่งกลุ่มหมวกฟางกับพลังผลฮานะฮานะ แขนและกลีบดอกไม้ผุดขึ้นทุกสกิล พร้อมเสียงพูด',
+ skills:[['Double Clutch','แขนผุดขึ้นรอบตัวและคว้าศัตรู'],['กำแพงมือ','มือผุดจากพื้นล้อมศัตรูไว้'],['ดอกไม้บาน','ปล่อยดอกไม้ออกไปบานที่จุดหมาย'],['ปีกแห่งมือ','แขนยืดไปจับเป้าหมาย แล้วบินตามไปด้วยปีก']]},
 {id:'garp',game:'hon',type:'hero',series:'One Piece',name:'Monkey D. Garp',for:'Behemoth',tag:'garp-1.0.1',file:'Garp-Behemoth.honmod',version:'1.0.1',date:'2026-12-27',c:'#d92b2b',d:'#1b1226',t:'#fff',say:'วีรบุรุษแห่งกองทัพเรือกับหมัดเคลือบฮาคิ สายฟ้าแดงดำทุกสกิล พร้อมเสียงพูดและเสียงหัวเราะ',
  skills:[['Blue Hole','ทุบพื้นจนกำแพงหินผุดขึ้นมาขวางทาง'],['หมัดฮาคิ','เคลือบหมัดด้วยฮาคิสีดำ แล้วต่อยแรงขึ้น'],['ฮาคิราชัน','สายฟ้าแดงฟาดรอบตัวเมื่อใช้สกิล'],['Galaxy Impact','กระโดดต่อยพื้น กางโดมกาแล็กซี']]},
 {id:'nyxarion',game:'hon',type:'hero',series:'อื่น ๆ',name:'Nyxarion Nemesis',for:'Magebane',tag:'nyxarion-1.0.1',file:'Nyxarion-Nemesis-Magebane.honmod',version:'1.0.1',date:'2026-12-27',c:'#7a3fe0',d:'#140a26',t:'#fff',say:'อัศวินเกราะหนามแห่งสุริยคราสกับเคียวยักษ์ พูดภาษาไทยเสียงทุ้มเกรี้ยวกราด',
@@ -24,4 +26,14 @@ const MODS=[
  skills:[['กับดักพืช','พืชสามมิติงอกขึ้นมางับ'],['ยิงกระจาย','เมล็ดแตกออกเป็นหลายนัด'],['ต้นไม้ช่วยยิง','ปลูกพืชที่ยิงศัตรูให้'],['ฝูงหมาป่าใบไม้','หมาป่าวิ่งนำ เถาวัลย์งอกตามทาง']]},
 {id:'silver-haired-exorcist',game:'hon',type:'hero',series:'อื่น ๆ',name:'Silver-Haired Exorcist',for:'Sir Benzington',tag:'v1.1',file:'Silver-Haired-Exorcist-Sir-Benzington.honmod',version:'1.1.0',date:'2026-12-27',c:'#a3262a',d:'#2a0a0c',t:'#fff',say:'หมอผีผมเงินถือหอก ไฟแดงทองกับยันต์ไล่ผี พูดภาษาญี่ปุ่น',
  skills:[['พุ่งแทง','ทิ้งไฟลุกไว้ตามทาง'],['ยันต์คุ้มกาย','ปลุกหอกด้วยเพลิงและยันต์'],['แทงทะลวง','รอยฟันเพลิงตอนโดน'],['ทัณฑ์สวรรค์','กระโดดหายไป แล้วตกลงมากระแทก']]},
+];
+// คิวตัวต่อไป เรียงจากบนลงล่าง: ทำเสร็จแล้วลบบรรทัดนั้นออก อยากสลับลำดับก็ย้ายบรรทัด (c = สีประจำตัว)
+const QUEUE=[
+{name:'Marco',for:'Amun-Ra',series:'One Piece',c:'#3fb8e8'},
+{name:'Portgas D. Ace',for:'Pyromancer',series:'One Piece',c:'#ff7a2e'},
+{name:'Franky',for:'Lodestone',series:'One Piece',c:'#35c4d6'},
+{name:'Monkey D. Luffy',for:'Gauntlet',series:'One Piece',c:'#e23b36'},
+{name:'Brook',for:'Rhapsody',series:'One Piece',c:'#a57be8'},
+{name:'Jinbe',for:'Kraken',series:'One Piece',c:'#4b86e6'},
+{name:'Sanji',for:'Drunken Master',series:'One Piece',c:'#f4c93c'},
 ];

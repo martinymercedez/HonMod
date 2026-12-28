@@ -48,6 +48,14 @@
       "asset": "Garp-Behemoth.honmod",
       "sha256": "262869f42e1990b199695a76964ff218c010d83bd622bbdf48dcc43c7bd62228",
       "size": 17676155
+    },
+    "robin": {
+      "name": "Nico Robin (Pharaoh)",
+      "version": "1.0.0",
+      "releaseTag": "robin-1.0.0",
+      "asset": "NicoRobin-Pharaoh.honmod",
+      "sha256": "7e45b3719b1eb271eb09a66afc32484ccb358ba107df2ee0123fd47e27f4cf50",
+      "size": 13873117
     }
   }
 }
