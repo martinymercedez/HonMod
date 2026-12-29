@@ -13,10 +13,9 @@ const TYPES={hero:'เปลี่ยนตัวละคร',thai:'ภาษ�
 // beta = ข้อความใต้ป้าย BETA (ลบบรรทัดนี้ของม็อดออกเมื่อเป็นรุ่นเต็ม)
 // id = ชื่อรูปใน art/ (และ id ใน mods.json สำหรับ Heroes of Newerth), tag/file = Release กับชื่อไฟล์, c/d/t = สีพื้น/สีเข้ม/สีตัวอักษร
 const MODS=[
-{id:'luffy',game:'hon',type:'hero',series:'One Piece',name:'Monkey D. Luffy',for:'Gauntlet',tag:'luffy-0.0.7',file:'Luffy-Gauntlet.honmod',version:'0.0.7',date:'2026-12-29',c:'#e23b36',d:'#3a0a12',t:'#2a0406',
- beta:'รุ่นทดลอง ยังทำไม่เสร็จ เสียงยังเป็นของฮีโร่เดิม และอาจเจอจุดที่เพี้ยนได้',
+{id:'luffy',game:'hon',type:'hero',series:'One Piece',name:'Monkey D. Luffy',for:'Gauntlet',tag:'luffy-1.0.2',file:'Luffy-Gauntlet.honmod',version:'1.0.2',date:'2026-12-29',c:'#e23b36',d:'#3a0a12',t:'#2a0406',
  say:'มี 3 ร่างในตัวเดียว ร่างปกติ เป็น Snakeman เมื่ออัป R ถึงขั้น 3 และเป็นเกียร์ 5 เมื่อมีคทาฟ้า',
- skills:[['หมัดฮาคิ','มือหุ้มฮาคิดำจนกว่าจะต่อย แล้วหมัดยักษ์พุ่งออกไปพร้อมสายฟ้าดำแดง'],['หมัดยางยืด','ยืดแขนต่อยไปไกล หมัดหุ้มฮาคิดำ'],['ฮาคิราชันย์','สายฟ้าดำแดงกับไอน้ำพุ่งที่หมัด ศัตรูที่โดนถูกวงฮาคิมืดครอบไว้'],['หมัดฮาคิติดไฟ','ต่อยด้วยหมัดฮาคิติดไฟ ร่างเกียร์ 5 เป็นหมัดยักษ์ตกลงมาจากฟ้า']]},
+ skills:[['หมัดฮาคิ','มือหุ้มฮาคิดำจนกว่าจะต่อย แล้วหมัดยักษ์พุ่งออกไปพร้อมไอน้ำ'],['หมัดยางยืด','ยืดแขนต่อยไปไกล หมัดหุ้มฮาคิดำ'],['ฮาคิราชันย์','สายฟ้าดำแดงกับไอน้ำพุ่งที่หมัด ศัตรูที่โดนถูกวงฮาคิมืดครอบไว้'],['หมัดฮาคิติดไฟ','ต่อยด้วยหมัดฮาคิติดไฟ ร่างเกียร์ 5 เป็นหมัดยักษ์ตกลงมาจากฟ้า']]},
 {id:'osskaroth',game:'hon',type:'hero',series:'อื่น ๆ',name:'Osskaroth the Boneheap',for:'Revenant',tag:'osskaroth-1.0.0',file:'Osskaroth-Revenant.honmod',version:'1.0.0',date:'2026-12-29',c:'#35d873',d:'#06281a',t:'#03200f',
  say:'ยักษ์กองกระดูกกับไฟวิญญาณสีเขียว ท่าต่อสู้และเอฟเฟกต์ทำใหม่ทุกสกิล',
  skills:[['สายฟ้าสีดำ','สายฟ้าดำผ่าลงตัวเขา แล้วผ่าลงศัตรูตอนตีโดน พื้นแตกเป็นรอยสายฟ้า'],['มือผีจากดิน','ทุบพื้น กางวงกระดูก แล้วมือผีผุดขึ้นมารอบตัว'],['ม่านวิญญาณ','กะโหลกผียักษ์งับครอบตัว แล้วหายไปในควันดำ'],['ไฟวิญญาณ','ยิ่งอัปสกิล ไฟยิ่งลุกทั่วตัว']]},
@@ -50,7 +49,6 @@ const QUEUE=[
 {name:'Portgas D. Ace',for:'Pyromancer',series:'One Piece',c:'#ff7a2e',doing:1},
 {name:'Vinsmoke Sanji',for:'Drunken Master',series:'One Piece',c:'#f4c93c',doing:1},
 {name:'Franky',for:'Lodestone',series:'One Piece',c:'#35c4d6'},
-{name:'Monkey D. Luffy',for:'Gauntlet',series:'One Piece',c:'#e23b36',doing:1},
 {name:'Brook',for:'Rhapsody',series:'One Piece',c:'#a57be8'},
 {name:'Jinbe',for:'Kraken',series:'One Piece',c:'#4b86e6'},
 ];
