@@ -88,6 +88,14 @@
       "asset": "Osskaroth-Revenant.honmod",
       "sha256": "96e6f443c08ca96a9aa4bff2f88936fd4e8a079dc34a89d39ce148c96beaa755",
       "size": 26733005
+    },
+    "luffy": {
+      "name": "Luffy (Gauntlet)",
+      "version": "0.0.7",
+      "releaseTag": "luffy-0.0.7",
+      "asset": "Luffy-Gauntlet.honmod",
+      "sha256": "cd49ab2b36bf0c548eacc68595bcc0bc21344598ea849f520f13f8f8b72c9393",
+      "size": 29359193
     }
   }
 }
