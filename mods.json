@@ -83,11 +83,11 @@
     },
     "osskaroth": {
       "name": "Osskaroth (Revenant)",
-      "version": "0.0.5",
-      "releaseTag": "osskaroth-0.0.5",
+      "version": "0.0.6",
+      "releaseTag": "osskaroth-0.0.6",
       "asset": "Osskaroth-Revenant.honmod",
-      "sha256": "7970977798e030212f0e94f12bccf9b49c6da5fac90f9679140854585173dbfb",
-      "size": 26395385
+      "sha256": "1335895967192f1b6e2fe1e5644fb316fc4320f2d18f8e8be455aeb8df1f0c45",
+      "size": 26733009
     }
   }
 }
