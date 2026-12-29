@@ -104,6 +104,14 @@
       "asset": "Franky-Lodestone.honmod",
       "sha256": "c05489870a4cd706abad9be07b1329ee901ae859049bf236c4ba4e8b316b8687",
       "size": 22151509
+    },
+    "brook": {
+      "name": "Brook (Ravenor)",
+      "version": "0.0.5",
+      "releaseTag": "brook-0.0.5",
+      "asset": "Brook-Ravenor.honmod",
+      "sha256": "957de64b0521694e575a92660717ba2e8e91d86cbd94659b6014e9bc665e9459",
+      "size": 42158441
     }
   }
 }

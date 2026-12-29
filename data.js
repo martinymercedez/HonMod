@@ -13,6 +13,10 @@ const TYPES={hero:'เปลี่ยนตัวละคร',thai:'ภาษ�
 // beta = ข้อความใต้ป้าย BETA (ลบบรรทัดนี้ของม็อดออกเมื่อเป็นรุ่นเต็ม)
 // id = ชื่อรูปใน art/ (และ id ใน mods.json สำหรับ Heroes of Newerth), tag/file = Release กับชื่อไฟล์, c/d/t = สีพื้น/สีเข้ม/สีตัวอักษร
 const MODS=[
+{id:'brook',game:'hon',type:'hero',series:'One Piece',name:'Brook',for:'Ravenor',tag:'brook-0.0.5',file:'Brook-Ravenor.honmod',version:'0.0.5',date:'2026-12-29',c:'#3fd69a',d:'#241040',t:'#04261a',
+ beta:'รุ่นทดลอง ยังทำไม่เสร็จ มีเอฟเฟกต์และไอคอนสกิลแล้ว ชื่อสกิลกับเสียงยังเป็นของฮีโร่เดิม และอาจเจอจุดที่เพี้ยนได้',
+ say:'มี 2 ร่างในตัวเดียว เริ่มด้วยนักดาบน้ำแข็ง แล้วเป็น Soul King เมื่ออัป R ขั้นแรก พร้อมเอฟเฟกต์สกิลชุดใหม่',
+ skills:[['Ball Lightning','ส่งวิญญาณพุ่งออกไป กดอีกครั้งแล้วร่างจะตามไปหาศัตรูที่โดน'],['Storm Blades','ชุบน้ำแข็งที่ดาบ ฟัน 2 ครั้งถัดไปแรงขึ้นและชิ่งใส่ศัตรูใกล้ๆ'],['Static Shock','ทุกการฟัน 2 ครั้ง เสียงเพลงจะดูดเลือดศัตรูกลับมาให้'],['Power Overwhelming','สะสมไฟวิญญาณเมื่อโจมตีโดนฮีโร่ ยิ่งสะสมมากยิ่งเร็วและแรง']]},
 {id:'franky',game:'hon',type:'hero',series:'One Piece',name:'Franky',for:'Lodestone',tag:'franky-0.0.5',file:'Franky-Lodestone.honmod',version:'0.0.5',date:'2026-12-29',c:'#35c4d6',d:'#3a1016',t:'#04222a',
  beta:'รุ่นทดลอง ยังทำไม่เสร็จ มีเอฟเฟกต์และไอคอนสกิลแล้ว ชื่อสกิลกับเสียงยังเป็นของฮีโร่เดิม และอาจเจอจุดที่เพี้ยนได้',
  say:'มี 3 ร่างในตัวเดียว เริ่มด้วยร่างก่อน 2 ปี เป็นร่าง BF-37 เมื่ออัป R ขั้นแรก และเป็นหุ่น General Franky เมื่อมีคทาฟ้า',
@@ -53,6 +57,6 @@ const QUEUE=[
 {name:'Portgas D. Ace',for:'Pyromancer',series:'One Piece',c:'#ff7a2e',doing:1},
 {name:'Vinsmoke Sanji',for:'Drunken Master',series:'One Piece',c:'#f4c93c',doing:1},
 {name:'Franky',for:'Lodestone',series:'One Piece',c:'#35c4d6',doing:1},
-{name:'Brook',for:'Rhapsody',series:'One Piece',c:'#a57be8'},
+{name:'Brook',for:'Ravenor',series:'One Piece',c:'#3fd69a',doing:1},
 {name:'Jinbe',for:'Kraken',series:'One Piece',c:'#4b86e6'},
 ];
