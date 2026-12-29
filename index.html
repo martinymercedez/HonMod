@@ -100,9 +100,10 @@ nav a:hover::after,nav a.on::after{transform:none;transform-origin:left}
 .pick .tag{display:table;margin-top:4px;font-size:13px;padding:4px 7px}
 
 /* character picker */
-.pick{background:var(--bg);border-bottom:1px solid var(--line);padding:0 var(--pad)}
-.pick .in{display:flex;overflow-x:auto;scrollbar-width:none}
-.pick button{position:relative;flex:1 0 190px;display:flex;align-items:center;gap:12px;min-height:84px;padding:12px 14px;border:0;background:none;text-align:left;font-weight:600;font-size:16px;line-height:1.35;color:var(--soft);transition:color .2s,background .2s}
+.pick{background:var(--bg);border-bottom:1px solid var(--line);overflow:hidden;-webkit-mask:linear-gradient(90deg,#0000,#000 5%,#000 95%,#0000);mask:linear-gradient(90deg,#0000,#000 5%,#000 95%,#0000)}
+.pick .in{display:flex;width:max-content;max-width:none;margin:0;will-change:transform;touch-action:pan-y;user-select:none;cursor:grab}
+.pick.drag .in,.pick.drag button{cursor:grabbing}.pick img{-webkit-user-drag:none}
+.pick button{position:relative;flex:none;width:210px;display:flex;align-items:center;gap:12px;min-height:84px;padding:12px 14px;border:0;background:none;text-align:left;font-weight:600;font-size:16px;line-height:1.35;color:var(--soft);transition:color .2s,background .2s}
 .pick img{width:52px;height:52px;flex:none;border-radius:10px;transition:transform .35s var(--ease)}
 .pick button::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
 .pick button:hover,.pick button[aria-pressed=true]{color:#fff;background:var(--up)}
@@ -215,7 +216,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
  .logo{font-size:18px;gap:8px}nav{gap:14px;font-size:15px}.wide{display:none}
  .row .b{flex:1 1 100%}.find{flex-basis:100%}.sel{width:100%;flex-wrap:nowrap}.sel select{width:100%}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.txt{padding:10px 10px 12px}.txt h3{font-size:17px}.acts{grid-template-columns:1fr;gap:8px}
- .pick button{flex-basis:168px}
+ .pick button{width:176px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -260,7 +261,7 @@ if(typeof QUEUE!=='undefined'&&QUEUE.length){$('#queue').hidden=false;$('#next')
 let star=MODS[0].id;
 function show(play){
  const m=MODS.find(x=>x.id===star);paint(m);$('#stage').innerHTML=stage(m,0,play);
- if(!$('#pick').children.length)$('#pick').innerHTML=MODS.slice(0,7).map(x=>`<button type="button" data-star="${x.id}" ${css(x)}><img src="art/${x.id}-icon.webp" alt=""><span>${x.name}${x.beta?'<i class="tag" style="font-style:normal">BETA</i>':''}</span></button>`).join('');
+ if(!$('#pick').children.length)$('#pick').innerHTML=[0,1,2].map(n=>MODS.map(x=>`<button type="button" ${n?'tabindex="-1" aria-hidden="true" ':''}data-star="${x.id}" ${css(x)}><img src="art/${x.id}-icon.webp" alt=""><span>${x.name}${x.beta?'<i class="tag" style="font-style:normal">BETA</i>':''}</span></button>`).join('')).join('');
  for(const b of $('#pick').children)b.setAttribute('aria-pressed',b.dataset.star===star);
 }
 const btn=(k,v,t,n)=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${st[k]===v}">${t} ${n}</button>`;
@@ -312,11 +313,25 @@ document.addEventListener('change',e=>{const i=e.target.id;if(i==='series'||i===
 const draw=()=>{const m=cur();if(m)one(m);else{show();home()}};
 document.addEventListener('click',e=>{
  const s=e.target.closest('[data-star]');
- if(s&&s.dataset.star!==star){star=s.dataset.star;show(1);s.scrollIntoView({block:'nearest',inline:'center'})}
+ if(s&&s.dataset.star!==star){star=s.dataset.star;show(1)}
  const g=e.target.closest('[data-get]');
  if(g&&!g.classList.contains('ok')){const h=g.innerHTML;g.classList.add('ok');g.innerHTML=svg('M4 12.5 10 18 20 6.5','tick')+'<span>'+(g.classList.contains('sm')?'เริ่มแล้ว':'เริ่มโหลดแล้ว')+'</span>';setTimeout(()=>{g.classList.remove('ok');g.innerHTML=h},2600)}
 });
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.b');if(!b)return;const q=b.getBoundingClientRect(),i=document.createElement('i');i.className='rip';i.style.left=e.clientX-q.left+'px';i.style.top=e.clientY-q.top+'px';b.append(i);setTimeout(()=>i.remove(),650)});
+// the character strip is a conveyor belt: three equal sets, moved back by one set when it has gone past; stops under the mouse, can be dragged or swiped
+{const box=$('.pick'),belt=$('#pick'),calm=matchMedia('(prefers-reduced-motion:reduce)');let x=0,v=0,last=0,rest=0,over=false,d=null,moved=false;
+ const put=()=>{const w=belt.scrollWidth/3;if(w){x=((x%w)+w)%w;belt.style.transform=`translate3d(${-x}px,0,0)`}};
+ const step=t=>{const s=Math.min(.05,(t-last)/1000);last=t;if(!d&&belt.offsetParent){const stop=calm.matches||over||t<rest||box.querySelector(':focus-visible');if(Math.abs(v)>45&&!calm.matches)v*=Math.exp(-s*4);else v+=((stop?0:42)-v)*Math.min(1,s*6);if(Math.abs(v)>.5){x+=v*s;put()}}requestAnimationFrame(step)};
+ box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')over=true});box.addEventListener('pointerleave',()=>over=false);
+ box.addEventListener('pointerdown',e=>{if(e.button)return;d={x:e.clientX,at:x,px:e.clientX,t:e.timeStamp};moved=false;v=0});
+ addEventListener('pointermove',e=>{if(!d)return;const m=e.clientX-d.x;if(!moved&&Math.abs(m)<6)return;moved=true;box.classList.add('drag');x=d.at-m;put();const q=e.timeStamp-d.t;if(q>0){v=v*.6-(e.clientX-d.px)/q*400;d.px=e.clientX;d.t=e.timeStamp}});
+ const end=e=>{if(!d)return;if(!moved||e.timeStamp-d.t>90)v=0;v=Math.max(-2200,Math.min(2200,v));d=null;box.classList.remove('drag');rest=performance.now()+(moved?2500:5000)};
+ addEventListener('pointerup',end);addEventListener('pointercancel',end);
+ box.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+ box.addEventListener('dragstart',e=>e.preventDefault());
+ box.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();x+=e.deltaX;put()}},{passive:false});
+ box.addEventListener('focusin',e=>{const b=e.target;if(!b.matches(':focus-visible'))return;box.scrollLeft=0;x=b.offsetLeft-Math.max(0,(box.clientWidth-b.offsetWidth)/2);put()});
+ requestAnimationFrame(step)}
 // light up the menu item of the part on screen
 const spy=()=>{let on='';for(const id of ['mods','queue','install','help']){const e=document.getElementById(id);if(e&&e.offsetParent&&e.getBoundingClientRect().top<innerHeight*.4)on=id}document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+on))};
 addEventListener('scroll',spy,{passive:true});
