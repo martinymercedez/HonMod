@@ -13,6 +13,10 @@ const TYPES={hero:'เปลี่ยนตัวละคร',thai:'ภาษ�
 // beta = ข้อความใต้ป้าย BETA (ลบบรรทัดนี้ของม็อดออกเมื่อเป็นรุ่นเต็ม)
 // id = ชื่อรูปใน art/ (และ id ใน mods.json สำหรับ Heroes of Newerth), tag/file = Release กับชื่อไฟล์, c/d/t = สีพื้น/สีเข้ม/สีตัวอักษร
 const MODS=[
+{id:'franky',game:'hon',type:'hero',series:'One Piece',name:'Franky',for:'Lodestone',tag:'franky-0.0.3',file:'Franky-Lodestone.honmod',version:'0.0.3',date:'2026-12-29',c:'#35c4d6',d:'#3a1016',t:'#04222a',
+ beta:'รุ่นทดลอง ยังทำไม่เสร็จ เอฟเฟกต์สกิล ไอคอนสกิล และเสียงยังเป็นของฮีโร่เดิม และอาจเจอจุดที่เพี้ยนได้',
+ say:'มี 3 ร่างในตัวเดียว เริ่มด้วยร่างก่อน 2 ปี เป็นร่าง BF-37 เมื่ออัป R ขั้นแรก และเป็นหุ่น General Franky เมื่อมีคทาฟ้า',
+ skills:[['Rocket Drill','ยิงแขนออกไป กดอีกครั้งเพื่อพุ่งตามไปหา'],['Headsmash','โขกหัวใส่ศัตรู ตัวเองก็เจ็บด้วย'],['Lodestone Plates','ลดความเสียหายที่ได้รับ และกดโขกศัตรูที่ใกล้ที่สุดได้'],['Shatterstorm','สะสมพลังรอบตัว แล้วระเบิดออก']]},
 {id:'luffy',game:'hon',type:'hero',series:'One Piece',name:'Monkey D. Luffy',for:'Gauntlet',tag:'luffy-1.0.3',file:'Luffy-Gauntlet.honmod',version:'1.0.3',date:'2026-12-29',c:'#e23b36',d:'#3a0a12',t:'#2a0406',
  say:'มี 3 ร่างในตัวเดียว ร่างปกติ เป็น Snakeman เมื่ออัป R ถึงขั้น 3 และเป็นเกียร์ 5 เมื่อมีคทาฟ้า',
  skills:[['หมัดฮาคิ','มือหุ้มฮาคิดำจนกว่าจะต่อย แล้วหมัดยักษ์พุ่งออกไปพร้อมไอน้ำ'],['หมัดยางยืด','ยืดแขนต่อยไปไกล หมัดหุ้มฮาคิดำ'],['ฮาคิราชันย์','สายฟ้าดำแดงกับไอน้ำพุ่งที่หมัด ศัตรูที่โดนถูกวงฮาคิมืดครอบไว้'],['หมัดฮาคิติดไฟ','ต่อยด้วยหมัดฮาคิติดไฟ ร่างเกียร์ 5 เป็นหมัดยักษ์ตกลงมาจากฟ้า']]},
@@ -48,7 +52,7 @@ const MODS=[
 const QUEUE=[
 {name:'Portgas D. Ace',for:'Pyromancer',series:'One Piece',c:'#ff7a2e',doing:1},
 {name:'Vinsmoke Sanji',for:'Drunken Master',series:'One Piece',c:'#f4c93c',doing:1},
-{name:'Franky',for:'Lodestone',series:'One Piece',c:'#35c4d6'},
+{name:'Franky',for:'Lodestone',series:'One Piece',c:'#35c4d6',doing:1},
 {name:'Brook',for:'Rhapsody',series:'One Piece',c:'#a57be8'},
 {name:'Jinbe',for:'Kraken',series:'One Piece',c:'#4b86e6'},
 ];

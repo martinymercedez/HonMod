@@ -96,6 +96,14 @@
       "asset": "Luffy-Gauntlet.honmod",
       "sha256": "d2246072e5c9821403a2fa5ed388e0f1c3084feaa1e6da2732b1e6ab11e60807",
       "size": 30894821
+    },
+    "franky": {
+      "name": "Franky (Lodestone)",
+      "version": "0.0.3",
+      "releaseTag": "franky-0.0.3",
+      "asset": "Franky-Lodestone.honmod",
+      "sha256": "59f5b7c9c72f2fa84e7f2e1167b15b9743ab07eb64850de8ebde91418b99eebe",
+      "size": 16345449
     }
   }
 }
