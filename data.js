@@ -13,7 +13,7 @@ const TYPES={hero:'เปลี่ยนตัวละคร',thai:'ภาษ�
 // beta = ข้อความใต้ป้าย BETA (ลบบรรทัดนี้ของม็อดออกเมื่อเป็นรุ่นเต็ม)
 // id = ชื่อรูปใน art/ (และ id ใน mods.json สำหรับ Heroes of Newerth), tag/file = Release กับชื่อไฟล์, c/d/t = สีพื้น/สีเข้ม/สีตัวอักษร
 const MODS=[
-{id:'luffy',game:'hon',type:'hero',series:'One Piece',name:'Monkey D. Luffy',for:'Gauntlet',tag:'luffy-1.0.2',file:'Luffy-Gauntlet.honmod',version:'1.0.2',date:'2026-12-29',c:'#e23b36',d:'#3a0a12',t:'#2a0406',
+{id:'luffy',game:'hon',type:'hero',series:'One Piece',name:'Monkey D. Luffy',for:'Gauntlet',tag:'luffy-1.0.3',file:'Luffy-Gauntlet.honmod',version:'1.0.3',date:'2026-12-29',c:'#e23b36',d:'#3a0a12',t:'#2a0406',
  say:'มี 3 ร่างในตัวเดียว ร่างปกติ เป็น Snakeman เมื่ออัป R ถึงขั้น 3 และเป็นเกียร์ 5 เมื่อมีคทาฟ้า',
  skills:[['หมัดฮาคิ','มือหุ้มฮาคิดำจนกว่าจะต่อย แล้วหมัดยักษ์พุ่งออกไปพร้อมไอน้ำ'],['หมัดยางยืด','ยืดแขนต่อยไปไกล หมัดหุ้มฮาคิดำ'],['ฮาคิราชันย์','สายฟ้าดำแดงกับไอน้ำพุ่งที่หมัด ศัตรูที่โดนถูกวงฮาคิมืดครอบไว้'],['หมัดฮาคิติดไฟ','ต่อยด้วยหมัดฮาคิติดไฟ ร่างเกียร์ 5 เป็นหมัดยักษ์ตกลงมาจากฟ้า']]},
 {id:'osskaroth',game:'hon',type:'hero',series:'อื่น ๆ',name:'Osskaroth the Boneheap',for:'Revenant',tag:'osskaroth-1.0.0',file:'Osskaroth-Revenant.honmod',version:'1.0.0',date:'2026-12-29',c:'#35d873',d:'#06281a',t:'#03200f',

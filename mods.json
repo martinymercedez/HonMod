@@ -91,11 +91,11 @@
     },
     "luffy": {
       "name": "Luffy (Gauntlet)",
-      "version": "1.0.2",
-      "releaseTag": "luffy-1.0.2",
+      "version": "1.0.3",
+      "releaseTag": "luffy-1.0.3",
       "asset": "Luffy-Gauntlet.honmod",
-      "sha256": "3808560f333596d890fecf706b2aa2e77e0f375ac98a9b719c64de75045c3a66",
-      "size": 30881633
+      "sha256": "d2246072e5c9821403a2fa5ed388e0f1c3084feaa1e6da2732b1e6ab11e60807",
+      "size": 30894821
     }
   }
 }
