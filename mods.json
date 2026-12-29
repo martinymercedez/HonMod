@@ -107,11 +107,11 @@
     },
     "brook": {
       "name": "Brook (Ravenor)",
-      "version": "1.0.1",
-      "releaseTag": "brook-1.0.1",
+      "version": "1.0.3",
+      "releaseTag": "brook-1.0.3",
       "asset": "Brook-Ravenor.honmod",
-      "sha256": "d886eec2934f672359906f1a5c23a7d36fe67c7fca087c26d8012cda25c832eb",
-      "size": 46901949
+      "sha256": "8edc6f0967428a681034fe3456d554a1923ba20c2d7352c3e980dcbd2ae0c4d7",
+      "size": 46946432
     }
   }
 }
