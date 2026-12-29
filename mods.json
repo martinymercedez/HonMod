@@ -112,6 +112,14 @@
       "asset": "Brook-Ravenor.honmod",
       "sha256": "8edc6f0967428a681034fe3456d554a1923ba20c2d7352c3e980dcbd2ae0c4d7",
       "size": 46946432
+    },
+    "keroro": {
+      "name": "Keroro (Chipper)",
+      "version": "0.0.6",
+      "releaseTag": "keroro-0.0.6",
+      "asset": "Keroro-Chipper.honmod",
+      "sha256": "4baae4226208455863be930404cf2a149bc591299e7e13410c0b88eeb3d4bc79",
+      "size": 19514427
     }
   }
 }
