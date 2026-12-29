@@ -99,11 +99,11 @@
     },
     "franky": {
       "name": "Franky (Lodestone)",
-      "version": "0.0.3",
-      "releaseTag": "franky-0.0.3",
+      "version": "0.0.5",
+      "releaseTag": "franky-0.0.5",
       "asset": "Franky-Lodestone.honmod",
-      "sha256": "59f5b7c9c72f2fa84e7f2e1167b15b9743ab07eb64850de8ebde91418b99eebe",
-      "size": 16345449
+      "sha256": "c05489870a4cd706abad9be07b1329ee901ae859049bf236c4ba4e8b316b8687",
+      "size": 22151509
     }
   }
 }
