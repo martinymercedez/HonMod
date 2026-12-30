@@ -120,6 +120,14 @@
       "asset": "Keroro-Chipper.honmod",
       "sha256": "3107b37899c0838bead435b3806946f85fafbca023dc2e5f9987aab36787bbeb",
       "size": 25087456
+    },
+    "jinbe": {
+      "name": "Jinbe (Kraken)",
+      "version": "0.0.4",
+      "releaseTag": "jinbe-0.0.4",
+      "asset": "Jinbe-Kraken.honmod",
+      "sha256": "ca832ba0c8f1523a39b2e745641d241b547c5f9ca9e7284acad01217b62583f8",
+      "size": 16218488
     }
   }
 }

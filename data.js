@@ -13,6 +13,10 @@ const TYPES={hero:'เปลี่ยนตัวละคร',thai:'ภาษ�
 // beta = ข้อความใต้ป้าย BETA (ลบบรรทัดนี้ของม็อดออกเมื่อเป็นรุ่นเต็ม)
 // id = ชื่อรูปใน art/ (และ id ใน mods.json สำหรับ Heroes of Newerth), tag/file = Release กับชื่อไฟล์, c/d/t = สีพื้น/สีเข้ม/สีตัวอักษร
 const MODS=[
+{id:'jinbe',game:'hon',type:'hero',series:'One Piece',name:'Jinbe',for:'Kraken',tag:'jinbe-0.0.4',file:'Jinbe-Kraken.honmod',version:'0.0.4',date:'2026-12-30',c:'#4b86e6',d:'#0c2340',t:'#04142b',
+ beta:'รุ่นทดลอง ยังทำไม่เสร็จ มีท่าทาง เอฟเฟกต์ ไอคอน และหน้าเลือกตัวแล้ว ชื่อสกิลกับเสียงยังเป็นของฮีโร่เดิม และอาจเจอจุดที่เพี้ยนได้',
+ say:'จินเบ อัศวินแห่งท้องทะเล สู้ด้วยคาราเต้เงือก เรียกคลื่นและฉลามน้ำ พร้อมหน้าเลือกตัวกลางพายุ',
+ skills:[['Torrent','ปล่อยฉลามน้ำพุ่งใส่ศัตรู'],['Tsunami Charge','พุ่งไปพร้อมคลื่นยักษ์กับฉลามน้ำสองตัว ลากฮีโร่ศัตรูที่เจอไปด้วย'],['Splash','ทุบจนน้ำพุ่งขึ้นเป็นวง โดนศัตรูรอบๆ'],['Release the Kraken!','เรียกน้ำวนดูดศัตรูเข้ากลาง พร้อมฉลามยักษ์โผล่ขึ้นมา']]},
 {id:'keroro',game:'hon',type:'hero',series:'Keroro Gunso',name:'Keroro',for:'Chipper',tag:'keroro-0.0.15',file:'Keroro-Chipper.honmod',version:'0.0.15',date:'2026-12-30',c:'#5cc24a',d:'#12351a',t:'#06240a',
  beta:'รุ่นทดลอง มีเอฟเฟกต์ ไอคอน และเสียงของเคโรโระแล้ว ชื่อสกิลกับเสียงล้อเลียนยังเป็นของฮีโร่เดิม และอาจเจอจุดที่เพี้ยนได้',
  say:'เคโรโระขี่หุ่นยักษ์ลอยด้วยไอพ่น พร้อมเอฟเฟกต์สกิลชุดหมวดเคโรโระและหน้าเลือกตัวใหม่',
@@ -61,5 +65,5 @@ const QUEUE=[
 {name:'Portgas D. Ace',for:'Pyromancer',series:'One Piece',c:'#ff7a2e',doing:1},
 {name:'Vinsmoke Sanji',for:'Drunken Master',series:'One Piece',c:'#f4c93c',doing:1},
 {name:'Franky',for:'Lodestone',series:'One Piece',c:'#35c4d6',doing:1},
-{name:'Jinbe',for:'Kraken',series:'One Piece',c:'#4b86e6'},
+{name:'Jinbe',for:'Kraken',series:'One Piece',c:'#4b86e6',doing:1},
 ];
