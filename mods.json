@@ -75,11 +75,11 @@
     },
     "ace": {
       "name": "Ace (Pyromancer)",
-      "version": "0.0.4",
-      "releaseTag": "ace-0.0.4",
+      "version": "0.0.5",
+      "releaseTag": "ace-0.0.5",
       "asset": "Ace-Pyromancer.honmod",
-      "sha256": "3a4f4ff3de639dbc072b85d91f72f13a43084ee52819dbfdc153e41c44ba8258",
-      "size": 7763196
+      "sha256": "ae5f8d3efa7c4442ff7c23442345ae6fc4a24ba658b256d19f9b60f42b6a403a",
+      "size": 12214684
     },
     "osskaroth": {
       "name": "Osskaroth (Revenant)",
