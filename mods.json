@@ -19,11 +19,11 @@
     },
     "law": {
       "name": "Law (Chronos)",
-      "version": "1.1",
-      "releaseTag": "v1.1",
+      "version": "1.1.2",
+      "releaseTag": "law-1.1.2",
       "asset": "Chonos-pack.honmod",
-      "sha256": "b401e3073492dfa8bfc319dfe5a1939e0236a08e6a7bb90485d5ac7bafe009a7",
-      "size": 29621893
+      "sha256": "811666fae54b8c33b393e5b6823a0a3c7fb77fec6f302745421e982a8011bd58",
+      "size": 29547798
     },
     "usopp": {
       "name": "Usopp (Forsaken Archer)",
@@ -115,11 +115,11 @@
     },
     "keroro": {
       "name": "Keroro (Chipper)",
-      "version": "0.0.19",
-      "releaseTag": "keroro-0.0.19",
+      "version": "0.0.20",
+      "releaseTag": "keroro-0.0.20",
       "asset": "Keroro-Chipper.honmod",
-      "sha256": "28efbb3bc8d032751d74c4eb8602d598a2c328afb71093418a014a17006bfac0",
-      "size": 25213661
+      "sha256": "8438bc37c17394e3a0568aa19e11f59a34f3e61eb28c5b35515139acec79d2cf",
+      "size": 25276024
     },
     "jinbe": {
       "name": "Jinbe (Kraken)",
