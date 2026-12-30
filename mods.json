@@ -67,11 +67,11 @@
     },
     "sanji": {
       "name": "Sanji (Drunken Master)",
-      "version": "0.0.18",
-      "releaseTag": "sanji-0.0.18",
+      "version": "0.0.19",
+      "releaseTag": "sanji-0.0.19",
       "asset": "Sanji-DrunkenMaster.honmod",
-      "sha256": "f86d91c400700bf44fa9b2afab734d34db007ab8a2169a412ac4019137e59ce5",
-      "size": 34549473
+      "sha256": "459d1b202d2a5dec1a3fb131dddca3658788bae9138d3b44c47a898799f4bc80",
+      "size": 34682320
     },
     "ace": {
       "name": "Ace (Pyromancer)",
