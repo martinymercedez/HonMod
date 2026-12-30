@@ -115,19 +115,19 @@
     },
     "keroro": {
       "name": "Keroro (Chipper)",
-      "version": "0.0.18",
-      "releaseTag": "keroro-0.0.18",
+      "version": "0.0.19",
+      "releaseTag": "keroro-0.0.19",
       "asset": "Keroro-Chipper.honmod",
-      "sha256": "0de79067b4f133235f093bd9d2b401b7e7307f037fc259ee8a31b868c4e1256b",
-      "size": 25221040
+      "sha256": "28efbb3bc8d032751d74c4eb8602d598a2c328afb71093418a014a17006bfac0",
+      "size": 25213661
     },
     "jinbe": {
       "name": "Jinbe (Kraken)",
-      "version": "0.0.4",
-      "releaseTag": "jinbe-0.0.4",
+      "version": "0.0.5",
+      "releaseTag": "jinbe-0.0.5",
       "asset": "Jinbe-Kraken.honmod",
-      "sha256": "ca832ba0c8f1523a39b2e745641d241b547c5f9ca9e7284acad01217b62583f8",
-      "size": 16218488
+      "sha256": "e484e4f35c4c22fee2f0f04e8ae71b945f77d1ef0e8f6492ea19470a4f79e0cd",
+      "size": 16218636
     }
   }
 }
