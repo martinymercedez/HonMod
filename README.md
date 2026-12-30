@@ -16,8 +16,9 @@
 
 | ม็อด | ฮีโร่ | ไฟล์ |
 |---|---|---|
-| Monkey D. Luffy **(BETA)** | Gauntlet | `Luffy-Gauntlet.honmod` |
-| Sanji **(BETA)** | Drunken Master | `Sanji-DrunkenMaster.honmod` |
+| Monkey D. Luffy | Gauntlet | `Luffy-Gauntlet.honmod` |
+| Sanji | Drunken Master | `Sanji-DrunkenMaster.honmod` |
+| Portgas D. Ace | Pyromancer | `Ace-Pyromancer.honmod` |
 | Marco | Amun-Ra | `Marco-AmunRa.honmod` |
 | Anya | Scout | `Anya-Scount.honmod` |
 | Nico Robin | Pharaoh | `NicoRobin-Pharaoh.honmod` |

@@ -67,19 +67,19 @@
     },
     "sanji": {
       "name": "Sanji (Drunken Master)",
-      "version": "0.0.20",
-      "releaseTag": "sanji-0.0.20",
+      "version": "1.0.0",
+      "releaseTag": "sanji-1.0.0",
       "asset": "Sanji-DrunkenMaster.honmod",
-      "sha256": "63496e4636774b43b81dfc56efbf58d14cb9cb09a23d9b3ea130e372d435cd3f",
-      "size": 34682802
+      "sha256": "9fb703bb057a8e75721eb889a98aaa6af91f37d32f0c630ab2aff36b10ce36ff",
+      "size": 34682796
     },
     "ace": {
       "name": "Ace (Pyromancer)",
-      "version": "0.0.10",
-      "releaseTag": "ace-0.0.10",
+      "version": "1.0.0",
+      "releaseTag": "ace-1.0.0",
       "asset": "Ace-Pyromancer.honmod",
-      "sha256": "fa16756bfdebac27ca970617a04bf0428d3aa1d68d83907c74095882ed87bde6",
-      "size": 15538300
+      "sha256": "950aee2fca4739db7713d07cd2ea7bed6d40f832a08ee9c7d2b210441e985397",
+      "size": 15538294
     },
     "osskaroth": {
       "name": "Osskaroth (Revenant)",
