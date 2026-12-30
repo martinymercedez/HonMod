@@ -146,6 +146,7 @@ input:focus,select:focus{outline:0;border-color:#fff}
 .card{position:relative;background:var(--d);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:inset 0 0 0 1px rgb(255 255 255/.1);transition:transform .4s var(--ease),box-shadow .4s}
 .pic{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:var(--c)}
 .pic img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.pic .fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:transform .7s var(--ease)}
 .pic::after{content:"";position:absolute;inset:0 -60%;background:linear-gradient(105deg,transparent 44%,rgb(255 255 255/.38) 50%,transparent 56%);transform:translateX(-60%);pointer-events:none}
 .txt{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
 .txt h3{font-size:20px;line-height:1.35}.txt h3 a{text-decoration:none}
@@ -154,7 +155,7 @@ input:focus,select:focus{outline:0;border-color:#fff}
 .acts .b{padding:0 4px;font-size:15px}
 @media(hover:hover){
  .card:hover,.card:focus-within{transform:translateY(-8px);box-shadow:inset 0 0 0 1px rgb(255 255 255/.1),0 0 0 3px var(--c),0 24px 36px rgb(0 0 0/.5)}
- .card:hover .pic img{transform:scale(1.07)}
+ .card:hover .pic img,.card:hover .pic .fx{transform:scale(1.07)}
  .card:hover .pic::after{transform:translateX(60%);transition:transform .9s var(--ease)}
 }
 .first .card{animation:up .6s var(--ease) backwards;animation-delay:calc(var(--i)*70ms)}
@@ -248,6 +249,65 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 <footer><div class="in"><span>ม็อดโดย J3RRYx แจกฟรี</span><a href="#">กลับขึ้นบน</a></div></footer>
 <script src="data.js"></script>
 <script>
+/* every card has an effect of its own, drawn over its picture. Places are in % of the picture. A mod without a recipe gets embers in its own colour */
+const FX=(()=>{
+ const R=(a,b)=>a+Math.random()*(b-a),T=Math.PI*2,pick=a=>a[Math.random()*a.length|0],glows={};
+ const glow=c=>glows[c]||=(()=>{const k=document.createElement('canvas');k.width=k.height=64;const g=k.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,c);r.addColorStop(.35,c+'99');r.addColorStop(1,c+'00');g.fillStyle=r;g.fillRect(0,0,64,64);return k})();
+ const FIRE=['#ffd36b','#ff8a1f','#ff4a12'],BLUE=['#d6f6ff','#4ab4ff','#2358ff'],GREEN=['#d8ffd0','#3dff7c','#0fae4c'],TEAL=['#ddfff2','#4dffc0','#12b98a'];
+ const draw={
+  glow(g,p,k){const s=p.s*(p.grow?1+k*p.grow:1-k*.75);g.globalAlpha=p.a*Math.min(1,k*8)*(1-k);g.drawImage(glow(p.c[Math.min(p.c.length-1,k*p.c.length|0)]),p.x-s,p.y-s,s*2,s*2)},
+  tongue(g,p,k){const s=p.s*(1-k*.7),i=k<.18?0:k<.5?1:2;g.globalAlpha=p.a*Math.min(1,k*5)*(1-k*k);g.translate(p.x,p.y);g.rotate(Math.sin(p.r+k*5)*.28);g.drawImage(glow(p.c[Math.min(p.c.length-1,i)]),-s*.55,-s*1.5,s*1.1,s*2.6)},
+  smoke(g,p,k){const s=p.s*(1+k*1.6);g.globalCompositeOperation='source-over';g.globalAlpha=p.a*Math.sin(k*Math.PI);g.drawImage(glow(p.c[0]),p.x-s,p.y-s,s*2,s*2)},
+  petal(g,p,k){g.globalCompositeOperation='source-over';g.globalAlpha=p.a*Math.min(1,k*6,(1-k)*5);g.translate(p.x,p.y);g.rotate(p.r);g.scale(1,.35+.65*Math.abs(Math.cos(p.r*1.7)));g.fillStyle=p.c[0];g.beginPath();g.moveTo(0,-p.s);g.quadraticCurveTo(p.s*1.1,-p.s*.2,0,p.s);g.quadraticCurveTo(-p.s*1.1,-p.s*.2,0,-p.s);g.fill()},
+  feather(g,p,k){draw.petal(g,{...p,s:p.s},k);g.strokeStyle=p.c[1];g.lineWidth=.35;g.beginPath();g.moveTo(0,-p.s);g.lineTo(0,p.s*1.25);g.stroke()},
+  note(g,p,k){g.globalCompositeOperation='source-over';g.globalAlpha=p.a*Math.min(1,k*6,(1-k)*3);g.translate(p.x,p.y);g.rotate(Math.sin(p.r)*.3);g.shadowColor=p.c[1];g.shadowBlur=8;g.fillStyle=p.c[0];g.font=`700 ${p.s}px "Segoe UI Symbol","Noto Music",sans-serif`;g.fillText(p.ch,0,0);g.shadowBlur=0},
+  heart(g,p,k){const s=p.s;g.globalCompositeOperation='source-over';g.globalAlpha=p.a*Math.min(1,k*6,(1-k)*3);g.translate(p.x,p.y);g.rotate(Math.sin(p.r)*.35);g.fillStyle=p.c[0];g.beginPath();g.moveTo(0,s*.8);g.bezierCurveTo(-s*1.5,-s*.2,-s*.7,-s*1.1,0,-s*.35);g.bezierCurveTo(s*.7,-s*1.1,s*1.5,-s*.2,0,s*.8);g.fill();g.strokeStyle='#fff';g.lineWidth=.45;g.stroke()},
+  star(g,p,k){const s=p.s*Math.sin(k*Math.PI);g.globalAlpha=p.a;g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c[0];g.beginPath();for(let i=0;i<8;i++){const q=i%2?s*.16:s;g.lineTo(Math.cos(i*T/8)*q,Math.sin(i*T/8)*q)}g.fill();g.drawImage(glow(p.c[1]||p.c[0]),-s*.9,-s*.9,s*1.8,s*1.8)},
+  bubble(g,p,k){g.globalAlpha=p.a*Math.min(1,k*5,(1-k)*8);g.strokeStyle=p.c[0];g.lineWidth=.5;g.beginPath();g.arc(p.x,p.y,p.s,0,T);g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(p.x-p.s*.35,p.y-p.s*.35,p.s*.2,0,T);g.fill()},
+  streak(g,p,k){const l=p.s;g.globalAlpha=p.a*Math.min(1,k*8,(1-k)*4);const n=Math.hypot(p.vx,p.vy)||1,x=p.x-p.vx/n*l,y=p.y-p.vy/n*l,q=g.createLinearGradient(p.x,p.y,x,y);q.addColorStop(0,p.c[0]);q.addColorStop(1,p.c[1]+'00');g.strokeStyle=q;g.lineWidth=p.w||1;g.lineCap='round';g.beginPath();g.moveTo(p.x,p.y);g.lineTo(x,y);g.stroke();g.drawImage(glow(p.c[1]),p.x-3,p.y-3,6,6)},
+  slip(g,p,k){const s=p.s;g.globalCompositeOperation='source-over';g.globalAlpha=p.a*Math.min(1,k*5,(1-k)*4);g.translate(p.x,p.y);g.rotate(Math.sin(p.r)*.5);g.scale(.35+.65*Math.abs(Math.cos(p.r*.9)),1);g.shadowColor='#ff8a2a';g.shadowBlur=10;g.fillStyle='#ffcf7a';g.fillRect(-s*.45,-s,s*.9,s*2);g.shadowBlur=0;g.strokeStyle='#a3262a';g.lineWidth=.6;g.beginPath();for(const y of[-.6,-.2,.2,.6]){g.moveTo(-s*.22,y*s);g.lineTo(s*.22,(y+.12)*s)}g.moveTo(0,-s*.75);g.lineTo(0,s*.75);g.stroke()},
+  bolt(g,p,k){g.globalAlpha=p.a*(k<.15?1:k<.3?.35:1-k);g.lineJoin='round';for(const[w,c]of[[3.6,p.c[1]+'77'],[1.1,p.c[0]]]){g.strokeStyle=c;g.lineWidth=w*(p.w||1);g.beginPath();for(const b of p.pts)b.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke()}},
+  ring(g,p,k){g.globalAlpha=p.a*(1-k);g.strokeStyle=p.c[0];g.lineWidth=.4+1.4*(1-k);g.beginPath();g.arc(p.x,p.y,p.s*(.15+.85*(1-(1-k)*(1-k))),0,T);g.stroke()}
+ };
+ const add=(s,k,o)=>{if(s.p.length<240)s.p.push({k,t:0,l:1,vx:0,vy:0,g:0,a:1,r:R(0,T),vr:0,c:['#ffffff'],...o})};
+ // building blocks: each is called every picture with the seconds passed; `every` turns a rate into births
+ const every=(n,dt,f)=>{n*=dt;while(n>0){if(Math.random()<n)f();n--}};
+ const flame=(x,y,w,size,c,n=16)=>(s,dt)=>every(n*2.1,dt,()=>add(s,'tongue',{x:x+R(-w,w)*1.25,y:y+R(-w*.5,w*.5),vx:R(-4,4),vy:R(-30,-13),g:-16,l:R(.45,.95),s:size*R(.65,1.35),a:.42,c,sway:R(0,9)}));
+ const embers=(c,n=7,box=[0,100,70,100])=>(s,dt)=>every(n,dt,()=>add(s,'glow',{x:R(box[0],box[1]),y:R(box[2],box[3]),vx:R(-7,7),vy:R(-34,-14),l:R(1.4,2.8),s:R(1.3,2.9),a:1,sway:R(4,12),c}));
+ const zig=(x,y,x2,y2,j)=>{const n=6,o=[];for(let i=0;i<=n;i++){const k=i/n,e=i&&i<n?j:0;o.push([x+(x2-x)*k+R(-e,e),y+(y2-y)*k+R(-e,e)])}return o};
+ const bolts=(from,len,c,n=2.2,w=1)=>(s,dt)=>every(n*1.5,dt,()=>{const[x,y]=pick(from),a=R(0,T),l=len*R(.6,1.15),x2=x+Math.cos(a)*l,y2=y+Math.sin(a)*l,m=zig(x,y,x2,y2,l*.13),q=m[3],b=a+R(.5,1)*pick([-1,1]);add(s,'bolt',{l:R(.28,.5),w,c,pts:[m,zig(q[0],q[1],q[0]+Math.cos(b)*l*.45,q[1]+Math.sin(b)*l*.45,l*.07)]});add(s,'glow',{x,y,l:.3,s:l*.38,a:.6,c:[c[1]]})});
+ const stars=(c,n,box,size=5)=>(s,dt)=>every(n,dt,()=>add(s,'star',{x:R(box[0],box[1]),y:R(box[2],box[3]),l:R(.5,1.1),s:size*R(.6,1.2),r:R(-.2,.2),c}));
+ const gleam=(at,c,size,n=.5)=>(s,dt)=>every(n,dt,()=>{const[x,y]=pick(at);add(s,'star',{x,y,l:.7,s:size,r:0,vr:1,c})});
+ const orbit=(x,y,r,c,speed,arc=1.5,w=1.4)=>(s,dt,g,t)=>{g.lineCap='round';for(let i=0;i<14;i++){const a=t*speed-Math.sign(speed)*i/14*arc;g.globalAlpha=.85*(1-i/14);g.strokeStyle=i<3?c[0]:c[1];g.lineWidth=w*(1-i/20);g.beginPath();g.arc(x,y,r,a-Math.abs(arc)/24,a+Math.abs(arc)/24);g.stroke()}g.globalAlpha=.9;g.drawImage(glow(c[1]),x+Math.cos(t*speed)*r-5,y+Math.sin(t*speed)*r-5,10,10)};
+ const pulse=(x,y,size,c,speed=2)=>(s,dt,g,t)=>{const z=size*(1+.15*Math.sin(t*speed*2.3));g.globalAlpha=.32+.2*Math.sin(t*speed);g.drawImage(glow(c),x-z,y-z,z*2,z*2)};
+ const float=(kind,n,o)=>(s,dt)=>every(n,dt,()=>add(s,kind,o()));
+ const S={
+  ace:[flame(7,88,6,9,FIRE,13),flame(93,88,6,9,FIRE,13),flame(50,50,2,4.5,FIRE,13),flame(77,36,2,4.5,FIRE,13),embers(FIRE,12)],
+  sanji:[flame(9,74,4,6.5,FIRE,16),flame(20,79,3,5,FIRE,9),flame(42,74,4,6.5,BLUE,17),bolts([[72,40],[90,62],[94,40],[80,80]],19,['#ffd9d9','#ff1f2e'],3.2),embers(['#ffd36b','#ff8a1f'],4,[0,35,60,100]),embers(['#9fe0ff','#2f7bff'],3,[32,58,60,100])],
+  jinbe:[orbit(25,55,9.5,['#ffffff','#54c8ff'],4),orbit(25,55,6,['#ffffff','#54c8ff'],-5.5,1.8,1),orbit(70,38,10,['#ffffff','#54c8ff'],-4),orbit(70,38,6.5,['#ffffff','#54c8ff'],5.5,1.8,1),float('bubble',4,()=>({x:R(3,97),y:R(80,102),vx:R(-2,2),vy:R(-26,-12),l:R(2,3.6),s:R(1,2.8),sway:R(4,9),a:.9,c:['#c8f1ff']})),float('glow',12,()=>({x:pick([R(4,20),R(80,96)]),y:94,vx:R(-9,9),vy:R(-46,-24),g:62,l:1.1,s:R(1,1.8),c:['#e8fbff','#6fd0ff']}))],
+  keroro:[flame(27,91,3,5.5,['#ffffff','#7fe3ff','#2a8cff'],15),flame(74,91,3,5.5,['#ffffff','#7fe3ff','#2a8cff'],15),pulse(50,27,11,'#ff3a2a',3),gleam([[50,27],[39,40],[61,40]],['#ffffff','#ffe27a'],13,.9),embers(['#d8ff9a','#5cff4a'],6)],
+  brook:[float('note',2.6,()=>({x:R(52,82),y:R(48,72),vx:R(-13,13),vy:R(-24,-13),l:R(1.8,3),s:R(8,13),vr:3,sway:8,ch:pick(['♪','♫','♩','♬']),c:['#eafff6','#1fe39c']})),flame(84,31,3,4.5,TEAL,11),flame(48,60,2.5,4.5,TEAL,11),flame(91,79,2.5,4.5,TEAL,11),embers(TEAL,4,[30,100,60,100])],
+  franky:[pulse(50,16,18,'#6fe9ff',2.4),bolts([[42,17],[58,17],[50,24]],14,['#ffffff','#39d6ff'],2.2),float('smoke',3.2,()=>({x:pick([R(20,27),R(73,80)]),y:R(20,34),vx:R(-5,5),vy:R(-15,-8),l:R(1.3,2.2),s:R(4,7),a:.55,c:['#ffffff']})),stars(['#ffffff','#ffe27a'],2,[8,92,6,72],6)],
+  luffy:[float('smoke',5,()=>({x:R(28,68),y:R(12,34),vx:R(-8,8),vy:R(-13,-5),l:R(1.3,2.2),s:R(5,9),a:.55,c:['#ffffff']})),bolts([[34,27],[66,27],[50,44]],15,['#ffe0e0','#ff1a2a'],2.2),bolts([[93,52],[91,72],[88,84]],12,['#ffffff','#ffcf3a'],2.6,.8),float('streak',2.2,()=>({x:R(4,18),y:R(50,72),vx:R(60,95),vy:R(-9,9),l:.4,s:18,w:1,a:.8,c:['#ffffff','#ff8a6a']}))],
+  osskaroth:[flame(29,42,3.5,6,GREEN,14),flame(52,46,2.5,4.5,GREEN,9),flame(50,79,4,6,GREEN,14),flame(12,82,2.5,4,GREEN,6),pulse(48,43,14,'#2dff6e',2),embers(GREEN,8,[0,100,60,100])],
+  marco:[flame(12,24,5,7,BLUE,14),flame(27,43,4,6,BLUE,9),flame(86,20,5,7,BLUE,14),flame(71,40,4,6,BLUE,9),float('feather',2,()=>({x:R(5,95),y:R(5,40),vx:R(-7,7),vy:R(9,17),l:R(2.4,3.8),s:R(2.4,3.8),vr:R(-1.6,1.6),sway:14,c:[pick(['#7fdcff','#4ab4ff','#ffd36b']),'#ffffff']})),embers(['#ffe9a0','#ffb52a'],4)],
+  robin:[float('petal',6,()=>({x:R(-8,100),y:R(-6,30),vx:R(3,15),vy:R(12,24),l:R(3,4.6),s:R(1.7,3.4),vr:R(-2.4,2.4),sway:13,a:.95,c:[pick(['#ffb3d4','#ff8abf','#ffd9ea','#f76aa8'])]})),stars(['#ffffff','#ff9ccc'],2,[8,92,12,62],4.5),pulse(50,36,26,'#ff9ccc',1.2)],
+  garp:[bolts([[30,36],[34,33]],27,['#ffe5e5','#ff1622'],3.6,1.15),bolts([[60,46],[80,55],[72,84]],19,['#ffd0d0','#d80a18'],2.8),bolts([[33,35],[61,46]],15,['#1a0206','#7a0010'],2,1.5),embers(['#ffb070','#ff5a1a'],6),float('smoke',1.4,()=>({x:R(5,95),y:R(82,98),vx:R(-7,7),vy:-5,l:2.4,s:R(7,12),a:.2,c:['#d8c3a8']}))],
+  nyxarion:[orbit(59,33,25,['#f3dcff','#a64dff'],1.7,2.4,1.9),orbit(59,33,25,['#f3dcff','#7a2dff'],1.7,-1.2,1),pulse(28,72,12,'#b45cff',2.6),flame(28,72,2,4,['#f3dcff','#a64dff','#5a1fd0'],9),embers(['#e3c0ff','#9a3dff'],9),bolts([[82,50],[36,40]],14,['#f6e8ff','#9a3dff'],1.1)],
+  anya:[float('heart',2,()=>({x:R(5,95),y:R(80,104),vx:R(-4,4),vy:R(-24,-14),l:R(2.4,3.8),s:R(2.6,4.4),vr:2.4,sway:9,a:.95,c:[pick(['#ff7fa8','#ffa3c0','#ff5c8f'])]})),stars(['#ffffff','#ffe27a'],3.6,[4,96,4,60],6.5),gleam([[42,46],[66,46]],['#ffffff','#a8ffb8'],7,.6)],
+  law:[orbit(18,57,14,['#ffffff','#4fd4ff'],3.4,2.2,1.5),orbit(18,57,9.5,['#ffffff','#4fd4ff'],-5,2,1),pulse(18,57,17,'#4fd4ff',2.2),float('ring',.45,()=>({x:18,y:57,l:2.2,s:110,a:.75,c:['#8fe8ff']})),bolts([[10,46],[27,62]],12,['#ffffff','#39b8ff'],1.8,.8),embers(['#d8f7ff','#3fb8ff'],5)],
+  usopp:[float('streak',3.4,()=>{const y=R(8,52);return{x:R(-6,16),y,vx:R(105,150),vy:R(-14,12),l:R(.6,.85),s:R(16,28),w:R(.9,1.7),c:['#f0ffd8','#5dff3a']}}),pulse(22,28,9,'#7dff4a',5),float('petal',2,()=>({x:R(0,90),y:R(-4,30),vx:R(5,16),vy:R(9,18),l:R(2.4,3.6),s:R(1.5,2.6),vr:2,sway:9,c:[pick(['#8fe05a','#5cb83a','#c4f07a'])]})),embers(['#e4ffb0','#6fff3a'],5)],
+  'silver-haired-exorcist':[orbit(50,48,46,['#fff1cf','#ff9a3a'],.9,2.2,1.3),orbit(50,48,46,['#fff1cf','#ff9a3a'],.9,-1,.7),float('slip',1.1,()=>({x:pick([R(3,16),R(84,97)]),y:R(72,100),vx:R(-3,3),vy:R(-18,-10),l:R(2.8,4),s:R(4,6),vr:R(1,2),sway:5,c:['#ffcf7a']})),embers(['#ffe3a0','#ff8a2a','#e02a1a'],9)]
+ };
+ const calm=matchMedia('(prefers-reduced-motion:reduce)'),live=new Map(),see=new IntersectionObserver(l=>l.forEach(e=>{const s=live.get(e.target);if(s)s.on=e.isIntersecting}),{rootMargin:'40px'});
+ const step=(s,dt)=>{const c=s.el,w=c.clientWidth;if(!w)return;const d=Math.min(devicePixelRatio||1,1.5),z=Math.round(w*d);if(c.width!==z)c.width=c.height=z;const g=s.g,k=z/100;g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,z,z);const more=s.card.matches(':hover,:focus-within');s.boost+=((more?2.1:1)-s.boost)*Math.min(1,dt*5);s.t+=dt*(.6+.4*s.boost);
+  g.setTransform(k,0,0,k,0,0);g.globalCompositeOperation='lighter';for(const f of s.r)f(s,dt*s.boost,g,s.t);
+  s.p=s.p.filter(p=>(p.t+=dt/p.l)<1);for(const p of s.p){p.vy+=p.g*dt;p.x+=(p.vx+(p.sway?Math.sin(s.t*2.2+p.r)*p.sway:0))*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;g.save();draw[p.k](g,p,p.t);g.restore()}};
+ let last=0;const loop=t=>{requestAnimationFrame(loop);if(t-last<30||calm.matches)return;const dt=Math.min(.05,(t-last)/1000);last=t;for(const s of live.values())if(s.on)step(s,dt)};
+ const scan=()=>{for(const[e]of live)if(!e.isConnected){see.unobserve(e);live.delete(e)}document.querySelectorAll('canvas.fx').forEach(e=>{if(live.has(e))return;const s={el:e,g:e.getContext('2d'),card:e.closest('.card'),p:[],t:R(0,9),boost:1,on:false,r:S[e.dataset.id]||[embers([e.dataset.c],9)]};live.set(e,s);see.observe(e);if(!calm.matches)for(let i=0;i<30;i++)step(s,.05)})};
+ calm.addEventListener('change',()=>{if(calm.matches)for(const s of live.values())s.g.clearRect(0,0,9999,9999)});
+ requestAnimationFrame(loop);return{scan}
+})();
 {
 const $=q=>document.querySelector(q),K='QWER',info={},st={game:'',type:'',series:'',sort:'new',q:''};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
@@ -260,7 +320,7 @@ const day=m=>new Date(inf(m).date||m.date).toLocaleDateString('th-TH',{day:'nume
 const svg=(d,c)=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path class="${c}" d="${d}"/></svg>`;
 const DOWN=`<svg viewBox="0 0 24 24" aria-hidden="true"><path class="arw" d="M12 3v12M6.5 10 12 15.5 17.5 10"/><path d="M4 20.5h16"/></svg>`,GO=svg('M5 12h14M13 6l6 6-6 6','go'),PLUS=svg('M12 4v16M4 12h16','');
 const get=(m,t,c='')=>`<a class="b ${c}" data-get href="${url(m)}" aria-label="โหลด ${m.name}">${DOWN}<span>${t}</span></a>`;
-const card=(m,i)=>`<article class="card" style="--c:${m.c};--d:${m.d};--t:${m.t};--i:${i}"><a class="pic" href="#${m.id}" tabindex="-1" aria-hidden="true"><img loading="lazy" src="art/${m.id}-card.webp" alt="">${m.beta?'<span class="tag">BETA</span>':''}</a><div class="txt"><h3><a href="#${m.id}">${m.name}</a></h3><p>${m.for?'แทน '+m.for:TYPES[m.type]}</p><p>${facts(m)}</p><div class="acts">${get(m,'โหลด','sm')}<a class="b line sm" href="#${m.id}" aria-label="รายละเอียด ${m.name}">รายละเอียด</a></div></div></article>`;
+const card=(m,i)=>`<article class="card" style="--c:${m.c};--d:${m.d};--t:${m.t};--i:${i}"><a class="pic" href="#${m.id}" tabindex="-1" aria-hidden="true"><img loading="lazy" src="art/${m.id}-card.webp" alt=""><canvas class="fx" data-id="${m.id}" data-c="${m.c}"></canvas>${m.beta?'<span class="tag">BETA</span>':''}</a><div class="txt"><h3><a href="#${m.id}">${m.name}</a></h3><p>${m.for?'แทน '+m.for:TYPES[m.type]}</p><p>${facts(m)}</p><div class="acts">${get(m,'โหลด','sm')}<a class="b line sm" href="#${m.id}" aria-label="รายละเอียด ${m.name}">รายละเอียด</a></div></div></article>`;
 const paint=m=>{for(const k of 'cdt')document.body.style.setProperty('--'+k,m[k])};
 // the big picture on the front page (full = the mod's own page)
 const stage=(m,full,play)=>`<section class="stage ${play?'play':''}" ${css(m)}><div class="slab"><img src="art/${m.id}-bg.webp" alt=""></div><div class="in"><div class="copy">${full?`<a class="back" href="#mods">${svg('M19 12H5M11 6l-6 6 6 6','')}ม็อดทั้งหมด</a>`:''}${m.beta?`<p class="beta"><b>BETA</b><span>${m.beta}</span></p>`:''}<h1 class="name">${m.name}</h1><p class="sub">${GAMES[m.game].name}${m.for?' · แทนฮีโร่ '+m.for:''}${m.series&&m.series!=='อื่น ๆ'?' · '+m.series:''}</p><p class="say">${m.say}</p>${full&&m.skills?`<ul class="sk">${m.skills.map((s,i)=>`<li><img src="art/${m.id}-${K[i].toLowerCase()}.webp" alt=""><span><b>${K[i]} ${s[0]}</b>${s[1]}</span></li>`).join('')}</ul>`:''}<div class="row">${get(m,m.beta?'โหลดรุ่น BETA':'โหลดม็อดนี้')}${full?'<a class="b line" href="#install">วิธีติดตั้ง</a>':`<a class="b line" href="#${m.id}">ดูสกิลทั้งหมด${GO}</a>`}</div><p class="facts">${facts(m)} · อัปเดต ${day(m)}</p></div><div class="fig"><img src="art/${m.id}.webp" alt="${m.name}"></div></div></section>`;
@@ -285,11 +345,11 @@ function home(){
  const words=st.q.toLowerCase().split(/\s+/).filter(Boolean);
  const fit=m=>(!st.series||m.series===st.series)&&words.every(w=>[m.name,m.for,m.series,GAMES[m.game].name,TYPES[m.type],m.say].join(' ').toLowerCase().includes(w)),l=inType.filter(fit).sort(order[st.sort]),bl=BETA.filter(m=>(!st.game||m.game===st.game)&&(!st.type||m.type===st.type)&&fit(m)).sort(order[st.sort]);
  $('#beta').hidden=!bl.length;$('#blist').innerHTML=bl.map(card).join('');
- $('#list').innerHTML=l.length?uniq(MODS,'game').filter(g=>n(l,'game',g)).map((g,_,a)=>`<section class="group">${a.length>1?`<h3 class="g">${GAMES[g].name}</h3>`:''}<div class="grid">${l.filter(m=>m.game===g).map(card).join('')}</div></section>`).join(''):'<div class="none"><p>'+(bl.length?'เจอในรายการ BETA ข้างล่าง':'ไม่เจอม็อดที่ค้นหา')+'</p><button class="b" type="button" id="clear">ดูม็อดทั้งหมด</button></div>';
+ queueMicrotask(FX.scan);$('#list').innerHTML=l.length?uniq(MODS,'game').filter(g=>n(l,'game',g)).map((g,_,a)=>`<section class="group">${a.length>1?`<h3 class="g">${GAMES[g].name}</h3>`:''}<div class="grid">${l.filter(m=>m.game===g).map(card).join('')}</div></section>`).join(''):'<div class="none"><p>'+(bl.length?'เจอในรายการ BETA ข้างล่าง':'ไม่เจอม็อดที่ค้นหา')+'</p><button class="b" type="button" id="clear">ดูม็อดทั้งหมด</button></div>';
 }
 function one(m,play){
  const more=REL.filter(x=>x!==m&&x.game===m.game).sort((a,b)=>(b.series===m.series)-(a.series===m.series)).slice(0,4);
- paint(m);$('#one').innerHTML=stage(m,1,play)+(more.length?`<section class="band"><div class="in group"><h2>ม็อดอื่นในเกมนี้</h2><br><div class="grid">${more.map(card).join('')}</div></div></section>`:'');
+ queueMicrotask(FX.scan);paint(m);$('#one').innerHTML=stage(m,1,play)+(more.length?`<section class="band"><div class="in group"><h2>ม็อดอื่นในเกมนี้</h2><br><div class="grid">${more.map(card).join('')}</div></div></section>`:'');
 }
 let gg='';
 function guide(g){
