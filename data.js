@@ -17,8 +17,7 @@ const MODS=[
  beta:'รุ่นทดลอง ยังทำไม่เสร็จ มีท่าทาง เอฟเฟกต์ ไอคอน และหน้าเลือกตัวแล้ว ชื่อสกิลกับเสียงยังเป็นของฮีโร่เดิม และอาจเจอจุดที่เพี้ยนได้',
  say:'จินเบ อัศวินแห่งท้องทะเล สู้ด้วยคาราเต้เงือก เรียกคลื่นและฉลามน้ำ พร้อมหน้าเลือกตัวกลางพายุ',
  skills:[['Torrent','ปล่อยฉลามน้ำพุ่งใส่ศัตรู'],['Tsunami Charge','พุ่งไปพร้อมคลื่นยักษ์กับฉลามน้ำสองตัว ลากฮีโร่ศัตรูที่เจอไปด้วย'],['Splash','ทุบจนน้ำพุ่งขึ้นเป็นวง โดนศัตรูรอบๆ'],['Release the Kraken!','เรียกน้ำวนดูดศัตรูเข้ากลาง พร้อมฉลามยักษ์โผล่ขึ้นมา']]},
-{id:'keroro',game:'hon',type:'hero',series:'Keroro Gunso',name:'Keroro',for:'Chipper',tag:'keroro-0.0.20',file:'Keroro-Chipper.honmod',version:'0.0.20',date:'2026-12-30',c:'#5cc24a',d:'#12351a',t:'#06240a',
- beta:'รุ่นทดลอง มีเอฟเฟกต์ ไอคอน และเสียงของเคโรโระแล้ว ชื่อสกิลกับเสียงล้อเลียนยังเป็นของฮีโร่เดิม และอาจเจอจุดที่เพี้ยนได้',
+{id:'keroro',game:'hon',type:'hero',series:'Keroro Gunso',name:'Keroro',for:'Chipper',tag:'keroro-1.0.0',file:'Keroro-Chipper.honmod',version:'1.0.0',date:'2026-12-30',c:'#5cc24a',d:'#12351a',t:'#06240a',
  say:'เคโรโระขี่หุ่นยักษ์ลอยด้วยไอพ่น พร้อมเอฟเฟกต์สกิลชุดหมวดเคโรโระและหน้าเลือกตัวใหม่',
  skills:[['Rocket Barrage','ยิงจรวดหัวเคโรโระ โดนศัตรูตัวแรกแล้วระเบิด'],['Tar Toss','ปาหม้อแกงกะหรี่ แกงหกเต็มพื้น ศัตรูที่โดนเดินช้าลง'],['Focus Buffer','กางบาเรียกันเวทให้เพื่อน มีหัวสมาชิกหมวดทั้ง 5 หมุนรอบ'],['Sawblade Showdown','ฝูง UFO ฉายลำแสงลงมา แล้วใบเลื่อยยักษ์ผุดขึ้นเป็นแถว สะเก็ดไฟกระจาย พร้อมเพลงประจำท่า']]},
 {id:'brook',game:'hon',type:'hero',series:'One Piece',name:'Brook',for:'Ravenor',tag:'brook-1.0.3',file:'Brook-Ravenor.honmod',version:'1.0.3',date:'2026-12-29',c:'#3fd69a',d:'#241040',t:'#04261a',
@@ -61,7 +60,6 @@ const MODS=[
 ];
 // คิวตัวต่อไป เรียงจากบนลงล่าง: ทำเสร็จแล้วลบบรรทัดนั้นออก อยากสลับลำดับก็ย้ายบรรทัด (c = สีประจำตัว, doing:1 = ป้าย "กำลังทำ", ป้าย BETA ขึ้นเองถ้าชื่อตรงกับม็อดบนเว็บที่ยังเป็น beta)
 const QUEUE=[
-{name:'Keroro',for:'Chipper',series:'Keroro Gunso',c:'#5cc24a',doing:1},
 {name:'Portgas D. Ace',for:'Pyromancer',series:'One Piece',c:'#ff7a2e',doing:1},
 {name:'Vinsmoke Sanji',for:'Drunken Master',series:'One Piece',c:'#f4c93c',doing:1},
 {name:'Franky',for:'Lodestone',series:'One Piece',c:'#35c4d6',doing:1},

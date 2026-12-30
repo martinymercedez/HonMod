@@ -265,7 +265,7 @@ function show(play){
  for(const b of $('#pick').children)b.setAttribute('aria-pressed',b.dataset.star===star);
 }
 const btn=(k,v,t,n)=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${st[k]===v}">${t} ${n}</button>`;
-const order={new:(a,b)=>new Date(inf(b).date||b.date)-new Date(inf(a).date||a.date),top:(a,b)=>(inf(b).n||0)-(inf(a).n||0),name:(a,b)=>a.name.localeCompare(b.name,'th')};
+/* newest mod first = the order of data.js (first time on the site). An update never moves a card */const order={new:()=>0,top:(a,b)=>(inf(b).n||0)-(inf(a).n||0),name:(a,b)=>a.name.localeCompare(b.name,'th')};
 function home(){
  const all=MODS.reduce((a,m)=>a+(inf(m).n||0),0);$('#sum').textContent=MODS.length+' ม็อด'+(all?' · โหลดไปแล้ว '+all.toLocaleString('th-TH')+' ครั้ง':'');
  const inGame=MODS.filter(m=>!st.game||m.game===st.game),inType=inGame.filter(m=>!st.type||m.type===st.type),n=(l,k,v)=>l.filter(m=>m[k]===v).length;
