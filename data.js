@@ -58,8 +58,6 @@ const MODS=[
 ];
 // คิวตัวต่อไป เรียงจากบนลงล่าง: ทำเสร็จแล้วลบบรรทัดนั้นออก อยากสลับลำดับก็ย้ายบรรทัด (c = สีประจำตัว, doing:1 = ป้าย "กำลังทำ", ป้าย BETA ขึ้นเองถ้าชื่อตรงกับม็อดบนเว็บที่ยังเป็น beta)
 const QUEUE=[
-{name:'Portgas D. Ace',for:'Pyromancer',series:'One Piece',c:'#ff7a2e',doing:1},
-{name:'Vinsmoke Sanji',for:'Drunken Master',series:'One Piece',c:'#f4c93c',doing:1},
 {name:'Franky',for:'Lodestone',series:'One Piece',c:'#35c4d6',doing:1},
 {name:'Jinbe',for:'Kraken',series:'One Piece',c:'#4b86e6',doing:1},
 ];
