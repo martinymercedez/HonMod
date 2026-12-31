@@ -13,6 +13,7 @@ const GAMES={
 };
 const TYPES={hero:'เปลี่ยนตัวละคร',thai:'ภาษาไทย',ui:'หน้าจอเกม',sound:'เสียง',other:'อื่น ๆ'};
 // beta = ข้อความใต้ป้าย BETA (ลบบรรทัดนี้ของม็อดออกเมื่อเป็นรุ่นเต็ม)
+// req:1 = ตัวที่มีคนขอมา ขึ้นในหมวด Request แทนรายการหลัก
 // id = ชื่อรูปใน art/ (และ id ใน mods.json สำหรับ Heroes of Newerth), tag/file = Release กับชื่อไฟล์, c/d/t = สีพื้น/สีเข้ม/สีตัวอักษร
 const MODS=[
 {id:'kizaru',game:'hon',type:'hero',series:'One Piece',name:'Kizaru',for:'Doctor Repulsor',tag:'kizaru-0.0.3',file:'Kizaru-DoctorRepulsor.honmod',version:'0.0.3',date:'2026-12-31',c:'#ffcb3d',d:'#3a2708',t:'#2a1c00',
@@ -50,7 +51,7 @@ const MODS=[
 {id:'luffy',game:'hon',type:'hero',series:'One Piece',name:'Monkey D. Luffy',for:'Gauntlet',tag:'luffy-1.0.3',file:'Luffy-Gauntlet.honmod',version:'1.0.3',date:'2026-12-29',c:'#e23b36',d:'#3a0a12',t:'#2a0406',
  say:'มี 3 ร่างในตัวเดียว ร่างปกติ เป็น Snakeman เมื่ออัป R ถึงขั้น 3 และเป็นเกียร์ 5 เมื่อมีคทาฟ้า',
  skills:[['หมัดฮาคิ','มือหุ้มฮาคิดำจนกว่าจะต่อย แล้วหมัดยักษ์พุ่งออกไปพร้อมไอน้ำ'],['หมัดยางยืด','ยืดแขนต่อยไปไกล หมัดหุ้มฮาคิดำ'],['ฮาคิราชันย์','สายฟ้าดำแดงกับไอน้ำพุ่งที่หมัด ศัตรูที่โดนถูกวงฮาคิมืดครอบไว้'],['หมัดฮาคิติดไฟ','ต่อยด้วยหมัดฮาคิติดไฟ ร่างเกียร์ 5 เป็นหมัดยักษ์ตกลงมาจากฟ้า']]},
-{id:'osskaroth',game:'hon',type:'hero',series:'อื่น ๆ',name:'Osskaroth the Boneheap',for:'Revenant',tag:'osskaroth-1.0.0',file:'Osskaroth-Revenant.honmod',version:'1.0.0',date:'2026-12-29',c:'#35d873',d:'#06281a',t:'#03200f',
+{id:'osskaroth',req:1,game:'hon',type:'hero',series:'อื่น ๆ',name:'Osskaroth the Boneheap',for:'Revenant',tag:'osskaroth-1.0.0',file:'Osskaroth-Revenant.honmod',version:'1.0.0',date:'2026-12-29',c:'#35d873',d:'#06281a',t:'#03200f',
  say:'ยักษ์กองกระดูกกับไฟวิญญาณสีเขียว ท่าต่อสู้และเอฟเฟกต์ทำใหม่ทุกสกิล',
  skills:[['สายฟ้าสีดำ','สายฟ้าดำผ่าลงตัวเขา แล้วผ่าลงศัตรูตอนตีโดน พื้นแตกเป็นรอยสายฟ้า'],['มือผีจากดิน','ทุบพื้น กางวงกระดูก แล้วมือผีผุดขึ้นมารอบตัว'],['ม่านวิญญาณ','กะโหลกผียักษ์งับครอบตัว แล้วหายไปในควันดำ'],['ไฟวิญญาณ','ยิ่งอัปสกิล ไฟยิ่งลุกทั่วตัว']]},
 {id:'marco',game:'hon',type:'hero',series:'One Piece',name:'Marco',for:'Amun-Ra',tag:'marco-1.0.0',file:'Marco-AmunRa.honmod',version:'1.0.0',date:'2026-12-28',c:'#3fb8e8',d:'#0d2a4d',t:'#04202e',say:'นกฟีนิกซ์แห่งกลุ่มโจรสลัดหนวดขาว ปีกไฟสีฟ้าทองกระพือจริง ท่าและเอฟเฟกต์ทำใหม่ทุกสกิล',
@@ -59,7 +60,7 @@ const MODS=[
  skills:[['Double Clutch','แขนผุดขึ้นรอบตัวและคว้าศัตรู'],['กำแพงมือ','มือผุดจากพื้นล้อมศัตรูไว้'],['ดอกไม้บาน','ปล่อยดอกไม้ออกไปบานที่จุดหมาย'],['ปีกแห่งมือ','แขนยืดไปจับเป้าหมาย แล้วบินตามไปด้วยปีก']]},
 {id:'garp',game:'hon',type:'hero',series:'One Piece',name:'Monkey D. Garp',for:'Behemoth',tag:'garp-1.0.1',file:'Garp-Behemoth.honmod',version:'1.0.1',date:'2026-12-27',c:'#d92b2b',d:'#1b1226',t:'#fff',say:'วีรบุรุษแห่งกองทัพเรือกับหมัดเคลือบฮาคิ สายฟ้าแดงดำทุกสกิล พร้อมเสียงพูดและเสียงหัวเราะ',
  skills:[['Blue Hole','ทุบพื้นจนกำแพงหินผุดขึ้นมาขวางทาง'],['หมัดฮาคิ','เคลือบหมัดด้วยฮาคิสีดำ แล้วต่อยแรงขึ้น'],['ฮาคิราชัน','สายฟ้าแดงฟาดรอบตัวเมื่อใช้สกิล'],['Galaxy Impact','กระโดดต่อยพื้น กางโดมกาแล็กซี']]},
-{id:'nyxarion',game:'hon',type:'hero',series:'อื่น ๆ',name:'Nyxarion Nemesis',for:'Magebane',tag:'nyxarion-1.0.1',file:'Nyxarion-Nemesis-Magebane.honmod',version:'1.0.1',date:'2026-12-27',c:'#7a3fe0',d:'#140a26',t:'#fff',say:'อัศวินเกราะหนามแห่งสุริยคราสกับเคียวยักษ์ พูดภาษาไทยเสียงทุ้มเกรี้ยวกราด',
+{id:'nyxarion',req:1,game:'hon',type:'hero',series:'อื่น ๆ',name:'Nyxarion Nemesis',for:'Magebane',tag:'nyxarion-1.0.1',file:'Nyxarion-Nemesis-Magebane.honmod',version:'1.0.1',date:'2026-12-27',c:'#7a3fe0',d:'#140a26',t:'#fff',say:'อัศวินเกราะหนามแห่งสุริยคราสกับเคียวยักษ์ พูดภาษาไทยเสียงทุ้มเกรี้ยวกราด',
  skills:[['เผามานา','รอยเคียวไขว้ ดูดวิญญาณกลับมาหาตัว'],['จมสู่เงา','จมลงพื้น แล้วโผล่ขึ้นกลางหนาม'],['มงกุฎหนาม','หนามเงาหมุนล้อมรอบตัว'],['สุริยคราส','เคียวยักษ์ฟาดลงใต้ดวงอาทิตย์ดำ']]},
 {id:'anya',game:'hon',type:'hero',series:'SPY×FAMILY',name:'Anya Forger',for:'Scout',tag:'anya-1.1.1',file:'Anya-Scount.honmod',version:'1.1.1',date:'2026-12-27',c:'#f7b3c2',d:'#8c2347',t:'#2b0d18',say:'เด็กน้อยจอมป่วนกับปืนของเล่นและลูกอม ท่าเดิน วิ่ง ตี และสกิลทำใหม่ทั้งหมด',
  skills:[['หายตัว','ระเบิดควันสีชมพู แล้วย่องหายไป'],['ตาสอดแนม','ปักอมยิ้มยักษ์ไว้เฝ้าแทน'],['ปลดอาวุธ','เอฟเฟกต์การ์ตูนสีชมพูตอนโดน'],['ยิงไกล','เล็งด้วยปืนของเล่น แล้วยิงลูกอมใส่']]},
@@ -67,7 +68,7 @@ const MODS=[
  skills:[['Shambles','พุ่งไปแล้วคมดาบผ่าไขว้ทั่ววง'],['ย้อนเวลา','ตราโจรสลัดหัวใจสีทองหมุนที่พื้น'],['คำสาป','หัวใจในลูกบาศก์'],['Room','กางโดมใหญ่ มีสายฟ้าวิ่งบนผิว']]},
 {id:'usopp',game:'hon',type:'hero',series:'One Piece',name:'Usopp',for:'Forsaken Archer',tag:'v1.1',file:'Usopp-Forsaken-Archer.honmod',version:'1.1.0',date:'2026-12-27',c:'#f2c84b',d:'#2f5a1c',t:'#241c04',say:'พลซุ่มยิงกับหนังสติ๊กคู่ใจ ทุกสกิลเป็นพืชและเมล็ดสีเขียว',
  skills:[['กับดักพืช','พืชสามมิติงอกขึ้นมางับ'],['ยิงกระจาย','เมล็ดแตกออกเป็นหลายนัด'],['ต้นไม้ช่วยยิง','ปลูกพืชที่ยิงศัตรูให้'],['ฝูงหมาป่าใบไม้','หมาป่าวิ่งนำ เถาวัลย์งอกตามทาง']]},
-{id:'silver-haired-exorcist',game:'hon',type:'hero',series:'อื่น ๆ',name:'Silver-Haired Exorcist',for:'Sir Benzington',tag:'v1.1',file:'Silver-Haired-Exorcist-Sir-Benzington.honmod',version:'1.1.0',date:'2026-12-27',c:'#a3262a',d:'#2a0a0c',t:'#fff',say:'หมอผีผมเงินถือหอก ไฟแดงทองกับยันต์ไล่ผี พูดภาษาญี่ปุ่น',
+{id:'silver-haired-exorcist',req:1,game:'hon',type:'hero',series:'อื่น ๆ',name:'Silver-Haired Exorcist',for:'Sir Benzington',tag:'v1.1',file:'Silver-Haired-Exorcist-Sir-Benzington.honmod',version:'1.1.0',date:'2026-12-27',c:'#a3262a',d:'#2a0a0c',t:'#fff',say:'หมอผีผมเงินถือหอก ไฟแดงทองกับยันต์ไล่ผี พูดภาษาญี่ปุ่น',
  skills:[['พุ่งแทง','ทิ้งไฟลุกไว้ตามทาง'],['ยันต์คุ้มกาย','ปลุกหอกด้วยเพลิงและยันต์'],['แทงทะลวง','รอยฟันเพลิงตอนโดน'],['ทัณฑ์สวรรค์','กระโดดหายไป แล้วตกลงมากระแทก']]},
 ];
 // คิวตัวต่อไป เรียงจากบนลงล่าง: ทำเสร็จแล้วลบบรรทัดนั้นออก อยากสลับลำดับก็ย้ายบรรทัด (c = สีประจำตัว, doing:1 = ป้าย "กำลังทำ", ป้าย BETA ขึ้นเองถ้าชื่อตรงกับม็อดบนเว็บที่ยังเป็น beta)

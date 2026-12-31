@@ -223,7 +223,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
  .how,.help{grid-template-columns:minmax(0,1fr)}figure{position:static}
 }
 @media(max-width:560px){
- .logo{font-size:18px;gap:8px}nav{gap:14px;font-size:15px}.wide{display:none}
+ .logo{font-size:18px;gap:8px}.logo{flex:none}nav{gap:16px;font-size:15px;min-width:0;margin-left:16px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 26px),transparent);padding-right:22px}nav::-webkit-scrollbar{display:none}nav a{flex:none}.wide{display:none}
  .row .b{flex:1 1 100%}.find{flex-basis:100%}.sel{width:100%;flex-wrap:nowrap}.sel select{width:100%}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.txt{padding:10px 10px 12px}.txt h3{font-size:17px}.acts{grid-template-columns:1fr;gap:8px}
  .pick button{width:176px}
@@ -232,7 +232,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 </style>
 </head>
 <body>
-<header><a class="logo" href="#"><i></i><span>J3RRYx<span class="wide"> Mods</span></span></a><nav><a href="#mods">ม็อด</a><a href="#beta">BETA</a><a href="#queue">คิว</a><a href="#install">วิธีติดตั้ง</a><a href="#help">แก้ปัญหา</a></nav></header>
+<header><a class="logo" href="#"><i></i><span>J3RRYx<span class="wide"> Mods</span></span></a><nav><a href="#mods">ม็อด</a><a href="#request">Request</a><a href="#beta">BETA</a><a href="#queue">คิว</a><a href="#install">วิธีติดตั้ง</a><a href="#help">แก้ปัญหา</a></nav></header>
 <main>
 <div id="home">
 <div id="stage"></div>
@@ -242,6 +242,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 <div class="tabs" id="games" role="group" aria-label="เกม"></div>
 <div class="tune"><div class="chips" id="types" role="group" aria-label="ประเภท"></div><div class="sel"><select id="series" aria-label="เรื่อง"></select><select id="sort" aria-label="เรียงตาม"><option value="new">ใหม่ล่าสุด</option><option value="top">โหลดมากสุด</option><option value="name">เรียงตามชื่อ</option></select></div></div>
 <div id="list" class="first" aria-live="polite"></div></div></section>
+<section class="band queue" id="request" hidden><div class="in"><h2>Request</h2><p class="bsay">Avatar ที่มีคนขอให้ทำ</p><div class="grid" id="rlist"></div></div></section>
 <section class="band queue" id="beta" hidden><div class="in"><h2>รุ่นทดลอง (BETA)</h2><p class="bsay">ตัวที่ยังทำไม่เสร็จ ลองเล่นก่อนได้ อาจเจอจุดที่เพี้ยน</p><div class="grid" id="blist"></div></div></section>
 <section class="band queue" id="queue" hidden><div class="in help"><div><h2>คิวตัวต่อไป</h2><p>ตัวละครที่จะทำ เรียงตามลำดับ</p></div><ol class="q" id="next"></ol></div></section>
 </div>
@@ -359,28 +360,29 @@ const stage=(m,full,play)=>`<section class="stage ${play?'play':''}" ${css(m)}><
 // the characters that come next (data.js)
 if(typeof QUEUE!=='undefined'&&QUEUE.length){$('#queue').hidden=false;$('#next').innerHTML=QUEUE.map((x,i)=>{const m=MODS.find(m=>m.name===x.name);return`<li style="--k:${x.c}"><div><b>${m?`<a href="#${m.id}">${x.name}</a>`:x.name}${m&&m.beta?' <i class="tag">BETA</i>':''}</b><span>แทนฮีโร่ ${x.for}${x.series?' · '+x.series:''}</span></div>${x.doing?'<em>กำลังทำ</em>':i?'':'<em>ตัวต่อไป</em>'}</li>`}).join('')}else $('nav a[href="#queue"]').remove();
 // beta mods have a list of their own; the front picture, the character strip and the big list hold only finished ones
-const REL=MODS.filter(m=>!m.beta),BETA=MODS.filter(m=>m.beta);if(!BETA.length)$('nav a[href="#beta"]').remove();
+const FIN=MODS.filter(m=>!m.beta),REL=FIN.filter(m=>!m.req),REQ=FIN.filter(m=>m.req);if(!REQ.length)$('nav a[href="#request"]').remove();const BETA=MODS.filter(m=>m.beta);if(!BETA.length)$('nav a[href="#beta"]').remove();
 let star=(REL[0]||MODS[0]).id;
 function show(play){
  const m=MODS.find(x=>x.id===star);paint(m);queueMicrotask(FX.scan);$('#stage').innerHTML=stage(m,0,play);
- if(!$('#pick').children.length)$('#pick').innerHTML=[0,1,2].map(n=>REL.map(x=>`<button type="button" ${n?'tabindex="-1" aria-hidden="true" ':''}data-star="${x.id}" ${css(x)}><img src="art/${x.id}-icon.webp" alt=""><span>${x.name}${x.beta?'<i class="tag" style="font-style:normal">BETA</i>':''}</span></button>`).join('')).join('');
+ if(!$('#pick').children.length)$('#pick').innerHTML=[0,1,2].map(n=>FIN.map(x=>`<button type="button" ${n?'tabindex="-1" aria-hidden="true" ':''}data-star="${x.id}" ${css(x)}><img src="art/${x.id}-icon.webp" alt=""><span>${x.name}${x.beta?'<i class="tag" style="font-style:normal">BETA</i>':''}</span></button>`).join('')).join('');
  for(const b of $('#pick').children)b.setAttribute('aria-pressed',b.dataset.star===star);
 }
 const btn=(k,v,t,n)=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${st[k]===v}">${t} ${n}</button>`;
 /* newest mod first = the order of data.js (first time on the site). An update never moves a card */const order={new:()=>0,top:(a,b)=>(inf(b).n||0)-(inf(a).n||0),name:(a,b)=>a.name.localeCompare(b.name,'th')};
 function home(){
- const all=MODS.reduce((a,m)=>a+(inf(m).n||0),0);$('#sum').textContent=REL.length+' ม็อด'+(BETA.length?' · BETA '+BETA.length+' ตัว':'')+(all?' · โหลดไปแล้ว '+all.toLocaleString('th-TH')+' ครั้ง':'');
+ const all=MODS.reduce((a,m)=>a+(inf(m).n||0),0);$('#sum').textContent=REL.length+' ม็อด'+(REQ.length?' · Request '+REQ.length+' ตัว':'')+(BETA.length?' · BETA '+BETA.length+' ตัว':'')+(all?' · โหลดไปแล้ว '+all.toLocaleString('th-TH')+' ครั้ง':'');
  const inGame=REL.filter(m=>!st.game||m.game===st.game),inType=inGame.filter(m=>!st.type||m.type===st.type),n=(l,k,v)=>l.filter(m=>m[k]===v).length;
  $('#games').innerHTML=btn('game','','ทุกเกม',REL.length)+uniq(REL,'game').map(g=>btn('game',g,GAMES[g].name,n(REL,'game',g))).join('');
  $('#types').innerHTML=btn('type','','ทุกประเภท',inGame.length)+Object.keys(TYPES).filter(t=>n(inGame,'type',t)).map(t=>btn('type',t,TYPES[t],n(inGame,'type',t))).join('');
  $('#series').innerHTML='<option value="">ทุกเรื่อง</option>'+uniq(inType,'series').filter(Boolean).map(x=>`<option ${x===st.series?'selected':''}>${x}</option>`).join('');
  const words=st.q.toLowerCase().split(/\s+/).filter(Boolean);
- const fit=m=>(!st.series||m.series===st.series)&&words.every(w=>[m.name,m.for,m.series,GAMES[m.game].name,TYPES[m.type],m.say].join(' ').toLowerCase().includes(w)),l=inType.filter(fit).sort(order[st.sort]),bl=BETA.filter(m=>(!st.game||m.game===st.game)&&(!st.type||m.type===st.type)&&fit(m)).sort(order[st.sort]);
+ const fit=m=>(!st.series||m.series===st.series)&&words.every(w=>[m.name,m.for,m.series,GAMES[m.game].name,TYPES[m.type],m.say].join(' ').toLowerCase().includes(w)),l=inType.filter(fit).sort(order[st.sort]),side=L=>L.filter(m=>(!st.game||m.game===st.game)&&(!st.type||m.type===st.type)&&fit(m)).sort(order[st.sort]),bl=side(BETA),rl=side(REQ);
+ $('#request').hidden=!rl.length;$('#rlist').innerHTML=rl.map(card).join('');
  $('#beta').hidden=!bl.length;$('#blist').innerHTML=bl.map(card).join('');
- queueMicrotask(FX.scan);$('#list').innerHTML=l.length?uniq(MODS,'game').filter(g=>n(l,'game',g)).map((g,_,a)=>`<section class="group">${a.length>1?`<h3 class="g">${GAMES[g].name}</h3>`:''}<div class="grid">${l.filter(m=>m.game===g).map(card).join('')}</div></section>`).join(''):'<div class="none"><p>'+(bl.length?'เจอในรายการ BETA ข้างล่าง':'ไม่เจอม็อดที่ค้นหา')+'</p><button class="b" type="button" id="clear">ดูม็อดทั้งหมด</button></div>';
+ queueMicrotask(FX.scan);$('#list').innerHTML=l.length?uniq(MODS,'game').filter(g=>n(l,'game',g)).map((g,_,a)=>`<section class="group">${a.length>1?`<h3 class="g">${GAMES[g].name}</h3>`:''}<div class="grid">${l.filter(m=>m.game===g).map(card).join('')}</div></section>`).join(''):'<div class="none"><p>'+(rl.length?'เจอในหมวด Request ข้างล่าง':bl.length?'เจอในรายการ BETA ข้างล่าง':'ไม่เจอม็อดที่ค้นหา')+'</p><button class="b" type="button" id="clear">ดูม็อดทั้งหมด</button></div>';
 }
 function one(m,play){
- const more=REL.filter(x=>x!==m&&x.game===m.game).sort((a,b)=>(b.series===m.series)-(a.series===m.series)).slice(0,4);
+ const more=FIN.filter(x=>x!==m&&x.game===m.game).sort((a,b)=>(b.series===m.series)-(a.series===m.series)).slice(0,4);
  queueMicrotask(FX.scan);paint(m);$('#one').innerHTML=stage(m,1,play)+(more.length?`<section class="band"><div class="in group"><h2>ม็อดอื่นในเกมนี้</h2><br><div class="grid">${more.map(card).join('')}</div></div></section>`:'');
 }
 let gg='';
@@ -436,7 +438,7 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest('.b');if(!b
  box.addEventListener('focusin',e=>{const b=e.target;if(!b.matches(':focus-visible'))return;box.scrollLeft=0;x=b.offsetLeft-Math.max(0,(box.clientWidth-b.offsetWidth)/2);put()});
  requestAnimationFrame(step)}
 // light up the menu item of the part on screen
-const spy=()=>{let on='';for(const id of ['mods','beta','queue','install','help']){const e=document.getElementById(id);if(e&&e.offsetParent&&e.getBoundingClientRect().top<innerHeight*.4)on=id}document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+on))};
+const spy=()=>{let on='';for(const id of ['mods','request','beta','queue','install','help']){const e=document.getElementById(id);if(e&&e.offsetParent&&e.getBoundingClientRect().top<innerHeight*.4)on=id}document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+on))};
 addEventListener('scroll',spy,{passive:true});
 route();
 // Heroes of Newerth: version and file come from mods.json, the list Newerth Forge reads
