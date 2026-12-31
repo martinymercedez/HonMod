@@ -139,11 +139,11 @@
     },
     "bigmom": {
       "name": "Big Mom (King Klout)",
-      "version": "0.0.7",
-      "releaseTag": "bigmom-0.0.7",
+      "version": "0.0.8",
+      "releaseTag": "bigmom-0.0.8",
       "asset": "BigMom-KingKlout.honmod",
-      "sha256": "5be907dd6dc2548f8f824816280ebc16b38f09e7fb25464a1f1bd543c635fbca",
-      "size": 26564740
+      "sha256": "385b12eed4dca33ef345bf519cf08f750bfcbc239c6a17de65694906b31c0263",
+      "size": 26739546
     },
     "kizaru": {
       "name": "Kizaru (Doctor Repulsor)",
