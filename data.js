@@ -18,6 +18,10 @@ const TYPES={hero:'เปลี่ยนตัวละคร',thai:'ภาษ�
 // req:1 = ตัวที่มีคนขอมา ขึ้นในหมวด Request แทนรายการหลัก
 // id = ชื่อรูปใน art/ (และ id ใน mods.json สำหรับ Heroes of Newerth), tag/file = Release กับชื่อไฟล์, c/d/t = สีพื้น/สีเข้ม/สีตัวอักษร
 const MODS=[
+{id:'blackbeard',game:'hon',type:'hero',series:'One Piece',name:'Marshall D. Teach',for:'Devourer',tag:'blackbeard-0.0.4',file:'Blackbeard-Devourer.honmod',version:'0.0.4',date:'2027-01-01',c:'#7b45d8',d:'#150a26',t:'#fff',
+ beta:'รุ่นทดลอง ยังทำไม่เสร็จ มีท่าทาง เอฟเฟกต์ เสียง และหน้าเลือกตัวแล้ว ชื่อกับไอคอนสกิลยังเป็นของฮีโร่เดิม และอาจเจอจุดที่เพี้ยนได้',
+ say:'มาร์แชล ดี ทีช หนวดดำ มี 2 ร่าง เริ่มเกมเป็นร่างแรกกับพลังความมืด พออัปท่า R แล้วกลายเป็นจักรพรรดิที่ใช้พลังสั่นสะเทือนด้วย',
+ skills:[['Guttling Hook','ยิงความมืดออกจากมือ จับศัตรูแล้วดูดเข้ามาหาตัว'],['Decay','แผ่ความมืดบนพื้นรอบตัว ทำร้ายทุกคนที่อยู่ใกล้'],['Cadaver Armor','ดูดวิญญาณของตัวที่ตายใกล้ๆ มาเสริมร่าง'],['Devour','ใช้สองพลังพร้อมกัน ความมืดตรึงศัตรูไว้ แล้วพลังสั่นสะเทือนทำให้อากาศแตก']]},
 {id:'roger',game:'hon',type:'hero',series:'One Piece',name:'Gol D. Roger',for:'Solstice',tag:'roger-0.0.5',file:'Roger-Solstice.honmod',version:'0.0.5',date:'2027-01-01',c:'#3f86b8',d:'#0d1c30',t:'#fff',
  beta:'รุ่นทดลอง ยังทำไม่เสร็จ มีท่าทาง เอฟเฟกต์ ไอคอน และหน้าเลือกตัวแล้ว ชื่อสกิลกับเสียงยังเป็นของฮีโร่เดิม และอาจเจอจุดที่เพี้ยนได้',
  say:'โกล ดี โรเจอร์ ราชาโจรสลัด มี 2 ร่าง กลางวันผมสยายเสื้อชมพูกับสายฟ้าทอง กลางคืนสวมหมวกโจรสลัดกับสายฟ้าสีเลือด',
@@ -83,6 +87,7 @@ const MODS=[
 ];
 // คิวตัวต่อไป เรียงจากบนลงล่าง: ทำเสร็จแล้วลบบรรทัดนั้นออก อยากสลับลำดับก็ย้ายบรรทัด (c = สีประจำตัว, doing:1 = ป้าย "กำลังทำ", ป้าย BETA ขึ้นเองถ้าชื่อตรงกับม็อดบนเว็บที่ยังเป็น beta)
 const QUEUE=[
+{name:'Marshall D. Teach',for:'Devourer',series:'One Piece',c:'#7b45d8',doing:1},
 {name:'Gol D. Roger',for:'Solstice',series:'One Piece',c:'#3f86b8',doing:1},
 {name:'Akainu',for:'Magmus',series:'One Piece',c:'#ff5a2a',doing:1},
 {name:'Kizaru',for:'Doctor Repulsor',series:'One Piece',c:'#ffcb3d',doing:1},

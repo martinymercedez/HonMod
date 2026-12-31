@@ -168,6 +168,14 @@
       "asset": "Roger-Solstice.honmod",
       "sha256": "369e1e74511e7dd87b8d9ec5e96a103f5cfa1f0e94ad4c304cec8aa67dc7931d",
       "size": 21414057
+    },
+    "blackbeard": {
+      "name": "Marshall D. Teach (Devourer)",
+      "version": "0.0.4",
+      "releaseTag": "blackbeard-0.0.4",
+      "asset": "Blackbeard-Devourer.honmod",
+      "sha256": "7612d5b0aeb17cb64b81ae1cf5f3b2edc8b88faffb12ab7bbd1dfe26633d8eec",
+      "size": 29413026
     }
   }
 }
