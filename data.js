@@ -18,7 +18,7 @@ const TYPES={hero:'เปลี่ยนตัวละคร',thai:'ภาษ�
 // req:1 = ตัวที่มีคนขอมา ขึ้นในหมวด Request แทนรายการหลัก
 // id = ชื่อรูปใน art/ (และ id ใน mods.json สำหรับ Heroes of Newerth), tag/file = Release กับชื่อไฟล์, c/d/t = สีพื้น/สีเข้ม/สีตัวอักษร
 const MODS=[
-{id:'kizaru',game:'hon',type:'hero',series:'One Piece',name:'Kizaru',for:'Doctor Repulsor',tag:'kizaru-0.0.3',file:'Kizaru-DoctorRepulsor.honmod',version:'0.0.3',date:'2026-12-31',c:'#ffcb3d',d:'#3a2708',t:'#2a1c00',
+{id:'kizaru',game:'hon',type:'hero',series:'One Piece',name:'Kizaru',for:'Doctor Repulsor',tag:'kizaru-0.0.5',file:'Kizaru-DoctorRepulsor.honmod',version:'0.0.5',date:'2026-12-31',c:'#ffcb3d',d:'#3a2708',t:'#2a1c00',
  beta:'รุ่นทดลอง ยังทำไม่เสร็จ มีท่าทาง เอฟเฟกต์ ไอคอน และหน้าเลือกตัวแล้ว ชื่อสกิลกับเสียงยังเป็นของฮีโร่เดิม และอาจเจอจุดที่เพี้ยนได้',
  say:'คิซารุ พลเรือเอกแห่งกองทัพเรือ สู้ด้วยแสงทุกท่า ยิงเลเซอร์จากปลายนิ้ว ถือ Staff of the Master แล้วจะเรียกดาบแสงยักษ์ลงมาจากฟ้า',
  skills:[['Magnetic Contraption','ลูกแก้วยาซากานิลอยเหนือหัว แล้วระเบิดเป็นฝนแสง'],['Opposite Charges','เรียกกระจกยาตะ ยิงลำแสงดึงศัตรูเข้ามาหา'],['Electric Frenzy','ใช้สกิลแล้วขาเรืองแสง ตีครั้งถัดไปเป็นลูกเตะระเบิดแสง'],['Ludicrous Speed','ร่างกลายเป็นลำแสง พุ่งไปรวมร่างที่ปลายทาง']]},

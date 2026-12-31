@@ -147,11 +147,11 @@
     },
     "kizaru": {
       "name": "Kizaru (Doctor Repulsor)",
-      "version": "0.0.3",
-      "releaseTag": "kizaru-0.0.3",
+      "version": "0.0.5",
+      "releaseTag": "kizaru-0.0.5",
       "asset": "Kizaru-DoctorRepulsor.honmod",
-      "sha256": "645eb0ce253c29a51a638f6432a86daba19d0d39ec84f8a5ac61e5fcc268f89e",
-      "size": 17266472
+      "sha256": "150531092c77919120953e24bade507548af0b18fbedc53e38e5b6177d0a7ddc",
+      "size": 17380530
     }
   }
 }
