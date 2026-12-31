@@ -1,7 +1,7 @@
 // รายการทั้งหมดในเว็บ: เพิ่มเกม ประเภท หรือม็อดที่ไฟล์นี้ไฟล์เดียว
 const REPO='martinymercedez/HonMod';
 // ปิดปุ่มโหลดทุกตัว: ใส่ข้อความบนปุ่ม เช่น 'ปิดโหลดชั่วคราว'  เปิดโหลดเหมือนเดิม: เปลี่ยนเป็น ''
-const CLOSED='ปิดโหลดชั่วคราว';
+const CLOSED='';
 // ปุ่ม Discord: เปลี่ยนลิงก์เชิญหรือชื่อยศที่นี่ (url ว่าง = ซ่อนปุ่ม)
 const DISCORD={url:'https://discord.gg/TQyQjqywk',role:'HON Reborn'};
 const GAMES={

@@ -144,6 +144,14 @@
       "asset": "BigMom-KingKlout.honmod",
       "sha256": "5be907dd6dc2548f8f824816280ebc16b38f09e7fb25464a1f1bd543c635fbca",
       "size": 26564740
+    },
+    "kizaru": {
+      "name": "Kizaru (Doctor Repulsor)",
+      "version": "0.0.3",
+      "releaseTag": "kizaru-0.0.3",
+      "asset": "Kizaru-DoctorRepulsor.honmod",
+      "sha256": "645eb0ce253c29a51a638f6432a86daba19d0d39ec84f8a5ac61e5fcc268f89e",
+      "size": 17266472
     }
   }
 }
