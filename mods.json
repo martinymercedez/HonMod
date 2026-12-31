@@ -3,163 +3,163 @@
   "mods": {
     "silver-haired-exorcist": {
       "name": "Silver-Haired Exorcist (Sir Benzington)",
-      "version": "1.1",
-      "releaseTag": "v1.1",
+      "version": "1.1.1",
+      "releaseTag": "silver-haired-exorcist-1.1.1",
       "asset": "Silver-Haired-Exorcist-Sir-Benzington.honmod",
-      "sha256": "8b4f4fbe2be4239d038510211ce0cac10f7c1e8602a6b99ad92f72b030bd4440",
-      "size": 18686615
+      "sha256": "bbe83a1593093087ffdf3e653e70e5103f3429e06562a0d9a4664ae7ec21b781",
+      "size": 18615934
     },
     "anya": {
       "name": "Anya (Scout)",
-      "version": "1.1.1",
-      "releaseTag": "anya-1.1.1",
+      "version": "1.1.2",
+      "releaseTag": "anya-1.1.2",
       "asset": "Anya-Scount.honmod",
-      "sha256": "e3b6a8e4dddaefb177dd06a4f7113ec11410efa8706017b76581004734c595ce",
-      "size": 7924192
+      "sha256": "9737e46addb4ff7f929f92a774dde288d19587a5da78385f0cc43394a3e0dc11",
+      "size": 7833382
     },
     "law": {
       "name": "Law (Chronos)",
-      "version": "1.1.2",
-      "releaseTag": "law-1.1.2",
+      "version": "1.1.3",
+      "releaseTag": "law-1.1.3",
       "asset": "Chonos-pack.honmod",
-      "sha256": "811666fae54b8c33b393e5b6823a0a3c7fb77fec6f302745421e982a8011bd58",
-      "size": 29547798
+      "sha256": "d47c484a9dde5f8cba9038b85a7519f10026223f72fbada0cdfd800f0a2efe53",
+      "size": 29479201
     },
     "usopp": {
       "name": "Usopp (Forsaken Archer)",
-      "version": "1.1",
-      "releaseTag": "v1.1",
+      "version": "1.1.1",
+      "releaseTag": "usopp-1.1.1",
       "asset": "Usopp-Forsaken-Archer.honmod",
-      "sha256": "cfb6375ad93fb92d83e9d5fd94e3e9e60d457a509354bd0c8d87e7495ab87b0d",
-      "size": 24225720
+      "sha256": "bbc9cd5e2a7763a5aa9b8e1e1dac1c6ee409b71c8f71eb211519ae50caac9bb6",
+      "size": 24154359
     },
     "nyxarion": {
       "name": "Nyxarion Nemesis (Magebane)",
-      "version": "1.0.1",
-      "releaseTag": "nyxarion-1.0.1",
+      "version": "1.0.2",
+      "releaseTag": "nyxarion-1.0.2",
       "asset": "Nyxarion-Nemesis-Magebane.honmod",
-      "sha256": "2341b378a95f0e200ab448d9e69e7d9fff7ce5bb6c60e119923aa7defd9e08dc",
-      "size": 27539963
+      "sha256": "7901eb21ae0bb1aff0409afb4b09d91a715b4a1b21d178145d7c2ec31b0ff51c",
+      "size": 27491913
     },
     "garp": {
       "name": "Garp (Behemoth)",
-      "version": "1.0.1",
-      "releaseTag": "garp-1.0.1",
+      "version": "1.0.2",
+      "releaseTag": "garp-1.0.2",
       "asset": "Garp-Behemoth.honmod",
-      "sha256": "262869f42e1990b199695a76964ff218c010d83bd622bbdf48dcc43c7bd62228",
-      "size": 17676155
+      "sha256": "450558d8355e4f871eac253b8abc7f0ac56d52ca5f7ad1efdb9e1e4e210a65f0",
+      "size": 17626626
     },
     "robin": {
       "name": "Nico Robin (Pharaoh)",
-      "version": "1.0.0",
-      "releaseTag": "robin-1.0.0",
+      "version": "1.0.1",
+      "releaseTag": "robin-1.0.1",
       "asset": "NicoRobin-Pharaoh.honmod",
-      "sha256": "7e45b3719b1eb271eb09a66afc32484ccb358ba107df2ee0123fd47e27f4cf50",
-      "size": 13873117
+      "sha256": "d4a056f20c9c3609487d201012d550c9209c6e3070d5427f1ff0746cbaf01aab",
+      "size": 13830768
     },
     "marco": {
       "name": "Marco (Amun-Ra)",
-      "version": "1.0.0",
-      "releaseTag": "marco-1.0.0",
+      "version": "1.0.1",
+      "releaseTag": "marco-1.0.1",
       "asset": "Marco-AmunRa.honmod",
-      "sha256": "a55909e870e2b830b516309f1f0dd0a8c2f336e13f3623f7109e065f1625812b",
-      "size": 25361431
+      "sha256": "2e7e986bc0cf3539f702b0468910e8be1f119e8df1c0a2a61afb14b58f8762a6",
+      "size": 25318482
     },
     "sanji": {
       "name": "Sanji (Drunken Master)",
-      "version": "1.0.0",
-      "releaseTag": "sanji-1.0.0",
+      "version": "1.0.1",
+      "releaseTag": "sanji-1.0.1",
       "asset": "Sanji-DrunkenMaster.honmod",
-      "sha256": "9fb703bb057a8e75721eb889a98aaa6af91f37d32f0c630ab2aff36b10ce36ff",
-      "size": 34682796
+      "sha256": "7e44ee13c575093664004a4ab80815b231ddef68fd8404c50303de5f0c83cd22",
+      "size": 34586538
     },
     "ace": {
       "name": "Ace (Pyromancer)",
-      "version": "1.0.0",
-      "releaseTag": "ace-1.0.0",
+      "version": "1.0.1",
+      "releaseTag": "ace-1.0.1",
       "asset": "Ace-Pyromancer.honmod",
-      "sha256": "950aee2fca4739db7713d07cd2ea7bed6d40f832a08ee9c7d2b210441e985397",
-      "size": 15538294
+      "sha256": "f9352a0e72b6b51d0766c9e61a703b47a0624e7a34da5c84c6ae72818088fcf3",
+      "size": 15467015
     },
     "osskaroth": {
       "name": "Osskaroth (Revenant)",
-      "version": "1.0.0",
-      "releaseTag": "osskaroth-1.0.0",
+      "version": "1.0.1",
+      "releaseTag": "osskaroth-1.0.1",
       "asset": "Osskaroth-Revenant.honmod",
-      "sha256": "96e6f443c08ca96a9aa4bff2f88936fd4e8a079dc34a89d39ce148c96beaa755",
-      "size": 26733005
+      "sha256": "c842700534597d874f743120870403668b336a32b7372fe2729aab8e1e3f13c4",
+      "size": 26665061
     },
     "luffy": {
       "name": "Luffy (Gauntlet)",
-      "version": "1.0.3",
-      "releaseTag": "luffy-1.0.3",
+      "version": "1.0.4",
+      "releaseTag": "luffy-1.0.4",
       "asset": "Luffy-Gauntlet.honmod",
-      "sha256": "d2246072e5c9821403a2fa5ed388e0f1c3084feaa1e6da2732b1e6ab11e60807",
-      "size": 30894821
+      "sha256": "ae47818a63bfa45fb0083d4ade3857fcc81c5318ee68f50c68580f927ef39638",
+      "size": 30813025
     },
     "franky": {
       "name": "Franky (Lodestone)",
-      "version": "0.0.5",
-      "releaseTag": "franky-0.0.5",
+      "version": "0.0.6",
+      "releaseTag": "franky-0.0.6",
       "asset": "Franky-Lodestone.honmod",
-      "sha256": "c05489870a4cd706abad9be07b1329ee901ae859049bf236c4ba4e8b316b8687",
-      "size": 22151509
+      "sha256": "32aab069f1d9e50f48b122928e5bdc3c37b701faf4fc15a0d4e31c941719e439",
+      "size": 22062087
     },
     "brook": {
       "name": "Brook (Ravenor)",
-      "version": "1.0.3",
-      "releaseTag": "brook-1.0.3",
+      "version": "1.0.4",
+      "releaseTag": "brook-1.0.4",
       "asset": "Brook-Ravenor.honmod",
-      "sha256": "8edc6f0967428a681034fe3456d554a1923ba20c2d7352c3e980dcbd2ae0c4d7",
-      "size": 46946432
+      "sha256": "dd9a3f40a530b2d848ccbd535fa2e6a64aa22fa58dc381a07875c90aa0ab4423",
+      "size": 46866072
     },
     "keroro": {
       "name": "Keroro (Chipper)",
-      "version": "1.0.0",
-      "releaseTag": "keroro-1.0.0",
+      "version": "1.0.1",
+      "releaseTag": "keroro-1.0.1",
       "asset": "Keroro-Chipper.honmod",
-      "sha256": "2e4138e424a6213244a721c44b5f76a5598d278a06b7961ce0d5aa96abea9c43",
-      "size": 25276018
+      "sha256": "e5ed384f39f2de4a65ef11f15076234e323b3f99b6c5499bc34ad555ea6a1d56",
+      "size": 25213396
     },
     "jinbe": {
       "name": "Jinbe (Kraken)",
-      "version": "0.0.5",
-      "releaseTag": "jinbe-0.0.5",
+      "version": "0.0.6",
+      "releaseTag": "jinbe-0.0.6",
       "asset": "Jinbe-Kraken.honmod",
-      "sha256": "e484e4f35c4c22fee2f0f04e8ae71b945f77d1ef0e8f6492ea19470a4f79e0cd",
-      "size": 16218636
+      "sha256": "6bf2a2230223403962fda391cbdd6682c75cf6b8cd9ebb62a693fde89f5a51a2",
+      "size": 16155199
     },
     "loki": {
       "name": "Loki (Hammerstorm)",
-      "version": "0.0.4",
-      "releaseTag": "loki-0.0.4",
+      "version": "0.0.5",
+      "releaseTag": "loki-0.0.5",
       "asset": "Loki-Hammerstorm.honmod",
-      "sha256": "8b5ac37fe2baebaaacab7667d797b94000b9bf73b651b6dd184489ed621fa4d1",
-      "size": 27030655
+      "sha256": "46bd219b7c420ee8e995bdf1712fc3b56b7ff58757b4392dca33424d5a931a26",
+      "size": 26961460
     },
     "bigmom": {
       "name": "Big Mom (King Klout)",
-      "version": "0.0.8",
-      "releaseTag": "bigmom-0.0.8",
+      "version": "0.0.9",
+      "releaseTag": "bigmom-0.0.9",
       "asset": "BigMom-KingKlout.honmod",
-      "sha256": "385b12eed4dca33ef345bf519cf08f750bfcbc239c6a17de65694906b31c0263",
-      "size": 26739546
+      "sha256": "b6b34eabfc0755bc5e0b1edc4223f6ce9276abbfc8bd98658e64e0e0c06b8486",
+      "size": 26648180
     },
     "kizaru": {
       "name": "Kizaru (Doctor Repulsor)",
-      "version": "0.0.5",
-      "releaseTag": "kizaru-0.0.5",
+      "version": "0.0.6",
+      "releaseTag": "kizaru-0.0.6",
       "asset": "Kizaru-DoctorRepulsor.honmod",
-      "sha256": "150531092c77919120953e24bade507548af0b18fbedc53e38e5b6177d0a7ddc",
-      "size": 17380530
+      "sha256": "1d5c4d65a907a482edfe5507882cd728e4c6e1cec357414eb6a94ef93ace4163",
+      "size": 17324502
     },
     "akainu": {
       "name": "Akainu (Magmus)",
-      "version": "0.0.8",
-      "releaseTag": "akainu-0.0.8",
+      "version": "0.0.9",
+      "releaseTag": "akainu-0.0.9",
       "asset": "Akainu-Magmus.honmod",
-      "sha256": "9226ce40c19b8cd1e1a0dd40a497465cf0054549741aedf262dcb63d9f79cf0b",
-      "size": 27381242
+      "sha256": "e8f7e9bdaa45aef88abda349a40ae64f8da247e7cbada67c0893a362ff8656e3",
+      "size": 27321291
     }
   }
 }
