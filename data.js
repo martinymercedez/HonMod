@@ -18,6 +18,10 @@ const TYPES={hero:'เปลี่ยนตัวละคร',thai:'ภาษ�
 // req:1 = ตัวที่มีคนขอมา ขึ้นในหมวด Request แทนรายการหลัก
 // id = ชื่อรูปใน art/ (และ id ใน mods.json สำหรับ Heroes of Newerth), tag/file = Release กับชื่อไฟล์, c/d/t = สีพื้น/สีเข้ม/สีตัวอักษร
 const MODS=[
+{id:'akainu',game:'hon',type:'hero',series:'One Piece',name:'Akainu',for:'Magmus',tag:'akainu-0.0.8',file:'Akainu-Magmus.honmod',version:'0.0.8',date:'2026-12-31',c:'#ff5a2a',d:'#34100a',t:'#2a0800',
+ beta:'รุ่นทดลอง ยังทำไม่เสร็จ มีท่าทาง เอฟเฟกต์ ไอคอน และหน้าเลือกตัวแล้ว ชื่อสกิลกับเสียงยังเป็นของฮีโร่เดิม และอาจเจอจุดที่เพี้ยนได้',
+ say:'อาคาอินุ พลเรือเอกแห่งกองทัพเรือ สู้ด้วยหมัดลาวา อัปสกิล R แล้วจะเปลี่ยนเป็นจอมพลเรือชุดขาว',
+ skills:[['Lava Surge','พุ่งไปพร้อมหมัดลาวายักษ์ ร่างจอมพลเรือจะเป็นหมาลาวาแทน'],['Steam Bath','ยืนกอดอก ให้บ่อลาวาเดือดรอบตัว'],['Volcanic Touch','ศัตรูที่โดนไว้ตายเมื่อไหร่ หมัดลาวาจะพุ่งขึ้นจากพื้นตรงนั้น'],['Eruption','หมัดอุกกาบาตลาวาตกลงมารอบตัว']]},
 {id:'kizaru',game:'hon',type:'hero',series:'One Piece',name:'Kizaru',for:'Doctor Repulsor',tag:'kizaru-0.0.5',file:'Kizaru-DoctorRepulsor.honmod',version:'0.0.5',date:'2026-12-31',c:'#ffcb3d',d:'#3a2708',t:'#2a1c00',
  beta:'รุ่นทดลอง ยังทำไม่เสร็จ มีท่าทาง เอฟเฟกต์ ไอคอน และหน้าเลือกตัวแล้ว ชื่อสกิลกับเสียงยังเป็นของฮีโร่เดิม และอาจเจอจุดที่เพี้ยนได้',
  say:'คิซารุ พลเรือเอกแห่งกองทัพเรือ สู้ด้วยแสงทุกท่า ยิงเลเซอร์จากปลายนิ้ว ถือ Staff of the Master แล้วจะเรียกดาบแสงยักษ์ลงมาจากฟ้า',
@@ -75,6 +79,7 @@ const MODS=[
 ];
 // คิวตัวต่อไป เรียงจากบนลงล่าง: ทำเสร็จแล้วลบบรรทัดนั้นออก อยากสลับลำดับก็ย้ายบรรทัด (c = สีประจำตัว, doing:1 = ป้าย "กำลังทำ", ป้าย BETA ขึ้นเองถ้าชื่อตรงกับม็อดบนเว็บที่ยังเป็น beta)
 const QUEUE=[
+{name:'Akainu',for:'Magmus',series:'One Piece',c:'#ff5a2a',doing:1},
 {name:'Kizaru',for:'Doctor Repulsor',series:'One Piece',c:'#ffcb3d',doing:1},
 {name:'Franky',for:'Lodestone',series:'One Piece',c:'#35c4d6',doing:1},
 {name:'Big Mom',for:'King Klout',series:'One Piece',c:'#ff6f9f',doing:1},

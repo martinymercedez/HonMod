@@ -152,6 +152,14 @@
       "asset": "Kizaru-DoctorRepulsor.honmod",
       "sha256": "150531092c77919120953e24bade507548af0b18fbedc53e38e5b6177d0a7ddc",
       "size": 17380530
+    },
+    "akainu": {
+      "name": "Akainu (Magmus)",
+      "version": "0.0.8",
+      "releaseTag": "akainu-0.0.8",
+      "asset": "Akainu-Magmus.honmod",
+      "sha256": "9226ce40c19b8cd1e1a0dd40a497465cf0054549741aedf262dcb63d9f79cf0b",
+      "size": 27381242
     }
   }
 }
