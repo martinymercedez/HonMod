@@ -171,11 +171,11 @@
     },
     "blackbeard": {
       "name": "Marshall D. Teach (Devourer)",
-      "version": "0.0.4",
-      "releaseTag": "blackbeard-0.0.4",
+      "version": "0.0.5",
+      "releaseTag": "blackbeard-0.0.5",
       "asset": "Blackbeard-Devourer.honmod",
-      "sha256": "7612d5b0aeb17cb64b81ae1cf5f3b2edc8b88faffb12ab7bbd1dfe26633d8eec",
-      "size": 29413026
+      "sha256": "eedbccb274bd86d4cc9f6e6971d22e04c834fa09ac1c384a92891090194b397f",
+      "size": 30131936
     }
   }
 }
