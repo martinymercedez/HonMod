@@ -1,5 +1,7 @@
 // รายการทั้งหมดในเว็บ: เพิ่มเกม ประเภท หรือม็อดที่ไฟล์นี้ไฟล์เดียว
 const REPO='martinymercedez/HonMod';
+// ปิดปุ่มโหลดทุกตัว: ใส่ข้อความบนปุ่ม เช่น 'ปิดโหลดชั่วคราว'  เปิดโหลดเหมือนเดิม: เปลี่ยนเป็น ''
+const CLOSED='ปิดโหลดชั่วคราว';
 const GAMES={
  hon:{name:'Heroes of Newerth',
   need:'ต้องมีโปรแกรม HoN Reborn Mod Launcher (Newerth Forge) ก่อน เข้าเว็บแล้วกด Download Launcher ใช้ฟรี',

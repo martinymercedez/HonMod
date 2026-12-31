@@ -56,6 +56,7 @@ nav a:hover::after,nav a.on::after{transform:none;transform-origin:left}
 .b:active{transform:scale(.96)!important;transition-duration:.08s}
 .b.line{--bg1:transparent;--fg:#fff;box-shadow:inset 0 0 0 2px rgb(255 255 255/.55)}
 .b.line:hover{box-shadow:inset 0 0 0 2px #fff}
+.b.off,.b.off:hover{--bg1:rgb(255 255 255/.14);background:var(--bg1);color:rgb(255 255 255/.78);cursor:not-allowed;transform:none;box-shadow:none}.b.off::before{display:none}
 .b.sm{min-height:46px;padding:0 12px;font-size:16px;gap:8px}
 .b.sm svg{width:17px;height:17px}
 .rip{position:absolute;z-index:-1;width:20px;height:20px;margin:-10px;border-radius:50%;background:currentColor;opacity:.35;pointer-events:none;animation:rip .6s ease-out forwards}
@@ -348,7 +349,7 @@ const facts=m=>['เวอร์ชัน '+(inf(m).v||m.version).replace(/^(\d+
 const day=m=>new Date(inf(m).date||m.date).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});
 const svg=(d,c)=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path class="${c}" d="${d}"/></svg>`;
 const DOWN=`<svg viewBox="0 0 24 24" aria-hidden="true"><path class="arw" d="M12 3v12M6.5 10 12 15.5 17.5 10"/><path d="M4 20.5h16"/></svg>`,GO=svg('M5 12h14M13 6l6 6-6 6','go'),PLUS=svg('M12 4v16M4 12h16','');
-const get=(m,t,c='')=>`<a class="b ${c}" data-get href="${url(m)}" aria-label="โหลด ${m.name}">${DOWN}<span>${t}</span></a>`;
+const shut=typeof CLOSED==='string'&&CLOSED,get=(m,t,c='')=>shut?`<span class="b off ${c}" role="button" aria-disabled="true" aria-label="${shut} ${m.name}"><span>${c==='sm'?'ปิดโหลด':shut}</span></span>`:`<a class="b ${c}" data-get href="${url(m)}" aria-label="โหลด ${m.name}">${DOWN}<span>${t}</span></a>`;
 const card=(m,i)=>`<article class="card" style="--c:${m.c};--d:${m.d};--t:${m.t};--i:${i}"><a class="pic" href="#${m.id}" tabindex="-1" aria-hidden="true"><img loading="lazy" src="art/${m.id}-card.webp" alt=""><canvas class="fx" data-id="${m.id}" data-c="${m.c}"></canvas>${m.beta?'<span class="tag">BETA</span>':''}</a><div class="txt"><h3><a href="#${m.id}">${m.name}</a></h3><p>${m.for?'แทน '+m.for:TYPES[m.type]}</p><p>${facts(m)}</p><div class="acts">${get(m,'โหลด','sm')}<a class="b line sm" href="#${m.id}" aria-label="รายละเอียด ${m.name}">รายละเอียด</a></div></div></article>`;
 const paint=m=>{for(const k of 'cdt')document.body.style.setProperty('--'+k,m[k])};
 // the big picture on the front page (full = the mod's own page)
