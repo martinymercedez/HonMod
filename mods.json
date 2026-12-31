@@ -179,11 +179,11 @@
     },
     "phoenix-dancer": {
       "name": "Phoenix Flame Dancer (Moon Queen)",
-      "version": "0.0.7",
-      "releaseTag": "phoenix-dancer-0.0.7",
+      "version": "0.0.9",
+      "releaseTag": "phoenix-dancer-0.0.9",
       "asset": "PhoenixDancer-MoonQueen.honmod",
-      "sha256": "5b826dd6e11bdf121777cafd2ffb565c5b71e84de4b2297025540cbae99db7a3",
-      "size": 37620128
+      "sha256": "311e468fc2d036bc4141877d347529a3e0ae7af7e063bc138fa03d70bea901e6",
+      "size": 38560459
     }
   }
 }

@@ -19,8 +19,8 @@ const TYPES={hero:'เปลี่ยนตัวละคร',thai:'ภาษ�
 // closed:'ข้อความ' = ปิดปุ่มโหลดเฉพาะตัวนี้ (ลบออกเมื่อจะเปิดให้โหลด หลังลงไฟล์ใน Release แล้ว)
 // id = ชื่อรูปใน art/ (และ id ใน mods.json สำหรับ Heroes of Newerth), tag/file = Release กับชื่อไฟล์, c/d/t = สีพื้น/สีเข้ม/สีตัวอักษร
 const MODS=[
-{id:'phoenix-dancer',req:1,closed:'ยังไม่เปิดให้โหลด',game:'hon',type:'hero',series:'อื่น ๆ',name:'Phoenix Flame Dancer',for:'Moon Queen',tag:'phoenix-dancer-0.0.7',file:'PhoenixDancer-MoonQueen.honmod',version:'0.0.7',date:'2027-01-01',c:'#e8542a',d:'#34100c',t:'#fff',
- beta:'รุ่นทดลอง ยังทำไม่เสร็จและยังไม่เปิดให้โหลด มีท่าทาง เอฟเฟกต์ และหน้าเลือกตัวแล้ว ไอคอน ชื่อสกิล กับเสียงยังเป็นของฮีโร่เดิม',
+{id:'phoenix-dancer',req:1,closed:'ยังไม่เปิดให้โหลด',game:'hon',type:'hero',series:'อื่น ๆ',name:'Phoenix Flame Dancer',for:'Moon Queen',tag:'phoenix-dancer-0.0.9',file:'PhoenixDancer-MoonQueen.honmod',version:'0.0.9',date:'2027-01-01',c:'#e8542a',d:'#34100c',t:'#fff',
+ beta:'รุ่นทดลอง ยังทำไม่เสร็จและยังไม่เปิดให้โหลด มีท่าทาง เอฟเฟกต์ ไอคอน และหน้าเลือกตัวแล้ว ชื่อสกิลกับเสียงยังเป็นของฮีโร่เดิม',
  say:'นางรำแห่งไฟฟีนิกซ์ ผมแดงกับแขนเสื้อเปลวเพลิง ทุกสกิลเรียกนกฟีนิกซ์ออกมา',
  skills:[['Moon Beam','ฟีนิกซ์ดิ่งลงใส่ศัตรูแล้วระเบิด ก่อนกางปีกเกิดใหม่จากกองไฟ'],['Multi-Strike','โจมตีด้วยนกไฟ ที่กระโจนต่อไปหาศัตรูตัวข้างๆ'],['Lunar Glow','วงขนนกฟีนิกซ์ใต้เท้าตัวเองและเพื่อนที่อยู่ใกล้'],['Moon Finale','เรียกฟีนิกซ์ยักษ์ กางปีกไฟ แล้วฝนฟีนิกซ์ตกใส่ศัตรูรอบตัว']]},
 {id:'blackbeard',game:'hon',type:'hero',series:'One Piece',name:'Marshall D. Teach',for:'Devourer',tag:'blackbeard-0.0.5',file:'Blackbeard-Devourer.honmod',version:'0.0.5',date:'2027-01-01',c:'#7b45d8',d:'#150a26',t:'#fff',
