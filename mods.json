@@ -136,6 +136,14 @@
       "asset": "Loki-Hammerstorm.honmod",
       "sha256": "8b5ac37fe2baebaaacab7667d797b94000b9bf73b651b6dd184489ed621fa4d1",
       "size": 27030655
+    },
+    "bigmom": {
+      "name": "Big Mom (King Klout)",
+      "version": "0.0.7",
+      "releaseTag": "bigmom-0.0.7",
+      "asset": "BigMom-KingKlout.honmod",
+      "sha256": "5be907dd6dc2548f8f824816280ebc16b38f09e7fb25464a1f1bd543c635fbca",
+      "size": 26564740
     }
   }
 }

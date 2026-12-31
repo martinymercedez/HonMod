@@ -13,6 +13,10 @@ const TYPES={hero:'เปลี่ยนตัวละคร',thai:'ภาษ�
 // beta = ข้อความใต้ป้าย BETA (ลบบรรทัดนี้ของม็อดออกเมื่อเป็นรุ่นเต็ม)
 // id = ชื่อรูปใน art/ (และ id ใน mods.json สำหรับ Heroes of Newerth), tag/file = Release กับชื่อไฟล์, c/d/t = สีพื้น/สีเข้ม/สีตัวอักษร
 const MODS=[
+{id:'bigmom',game:'hon',type:'hero',series:'One Piece',name:'Big Mom',for:'King Klout',tag:'bigmom-0.0.7',file:'BigMom-KingKlout.honmod',version:'0.0.7',date:'2026-12-31',c:'#ff6f9f',d:'#4a0f35',t:'#2e0618',
+ beta:'รุ่นทดลอง ยังทำไม่เสร็จ มีท่าทาง เอฟเฟกต์ ไอคอน และหน้าเลือกตัวแล้ว ชื่อสกิลกับเสียงยังเป็นของฮีโร่เดิม และอาจเจอจุดที่เพี้ยนได้',
+ say:'บิ๊กมัม จักรพรรดิแห่งท้องทะเล ชุดเดรสชมพูกับดาบนโปเลียน มี Zeus, Prometheus และ Hera ลอยตามตัว',
+ skills:[['Goblin Toss','เรียกโฮมี่มาลอยตามตัวแล้วปาใส่ศัตรู Zeus เป็นสายฟ้า Prometheus เป็นไฟ Hera เป็นสายฟ้าชมพู'],['Bluster','คำรามลั่น ปล่อยคลื่นเสียงรอบตัว ศัตรูใช้สกิลและโจมตีไม่ได้ชั่วครู่'],['Conscription','ดึงวิญญาณศัตรูออกมาทีละขั้น ครบ 5 ขั้นแล้วกลายเป็นคัพเค้ก'],['Parade of Power','ขี่ Zeus นำขบวนโฮมี่ข้ามแผนที่ กดอีกครั้งย้ายไปหาขบวน แล้วขบวนชุดกิโมโนวิ่งย้อนกลับ']]},
 {id:'loki',game:'hon',type:'hero',series:'One Piece',name:'Loki',for:'Hammerstorm',tag:'loki-0.0.4',file:'Loki-Hammerstorm.honmod',version:'0.0.4',date:'2026-12-31',c:'#a15cff',d:'#231046',t:'#170636',
  beta:'รุ่นทดลอง ยังทำไม่เสร็จ มีท่าทาง เอฟเฟกต์ ไอคอน และหน้าเลือกตัวแล้ว ชื่อสกิลกับเสียงยังเป็นของฮีโร่เดิม และอาจเจอจุดที่เพี้ยนได้',
  say:'โลกิ เจ้าชายแห่งเอลบัฟ ถือค้อนยักษ์กับสายฟ้าดำม่วง ถือ Staff of the Master แล้วสกิลจะใหญ่ขึ้น มีมังกรดำออกมาคำราม',
@@ -63,6 +67,7 @@ const MODS=[
 // คิวตัวต่อไป เรียงจากบนลงล่าง: ทำเสร็จแล้วลบบรรทัดนั้นออก อยากสลับลำดับก็ย้ายบรรทัด (c = สีประจำตัว, doing:1 = ป้าย "กำลังทำ", ป้าย BETA ขึ้นเองถ้าชื่อตรงกับม็อดบนเว็บที่ยังเป็น beta)
 const QUEUE=[
 {name:'Franky',for:'Lodestone',series:'One Piece',c:'#35c4d6',doing:1},
+{name:'Big Mom',for:'King Klout',series:'One Piece',c:'#ff6f9f',doing:1},
 {name:'Loki',for:'Hammerstorm',series:'One Piece',c:'#a15cff',doing:1},
 {name:'Jinbe',for:'Kraken',series:'One Piece',c:'#4b86e6',doing:1},
 ];
