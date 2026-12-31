@@ -128,6 +128,14 @@
       "asset": "Jinbe-Kraken.honmod",
       "sha256": "e484e4f35c4c22fee2f0f04e8ae71b945f77d1ef0e8f6492ea19470a4f79e0cd",
       "size": 16218636
+    },
+    "loki": {
+      "name": "Loki (Hammerstorm)",
+      "version": "0.0.4",
+      "releaseTag": "loki-0.0.4",
+      "asset": "Loki-Hammerstorm.honmod",
+      "sha256": "8b5ac37fe2baebaaacab7667d797b94000b9bf73b651b6dd184489ed621fa4d1",
+      "size": 27030655
     }
   }
 }
