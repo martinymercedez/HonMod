@@ -15,6 +15,10 @@ const TYPES={hero:'เปลี่ยนตัวละคร',thai:'ภาษ�
 // beta = ข้อความใต้ป้าย BETA (ลบบรรทัดนี้ของม็อดออกเมื่อเป็นรุ่นเต็ม)
 // id = ชื่อรูปใน art/ (และ id ใน mods.json สำหรับ Heroes of Newerth), tag/file = Release กับชื่อไฟล์, c/d/t = สีพื้น/สีเข้ม/สีตัวอักษร
 const MODS=[
+{id:'kizaru',game:'hon',type:'hero',series:'One Piece',name:'Kizaru',for:'Doctor Repulsor',tag:'kizaru-0.0.3',file:'Kizaru-DoctorRepulsor.honmod',version:'0.0.3',date:'2026-12-31',c:'#ffcb3d',d:'#3a2708',t:'#2a1c00',
+ beta:'รุ่นทดลอง ยังทำไม่เสร็จ มีท่าทาง เอฟเฟกต์ ไอคอน และหน้าเลือกตัวแล้ว ชื่อสกิลกับเสียงยังเป็นของฮีโร่เดิม และอาจเจอจุดที่เพี้ยนได้',
+ say:'คิซารุ พลเรือเอกแห่งกองทัพเรือ สู้ด้วยแสงทุกท่า ยิงเลเซอร์จากปลายนิ้ว ถือ Staff of the Master แล้วจะเรียกดาบแสงยักษ์ลงมาจากฟ้า',
+ skills:[['Magnetic Contraption','ลูกแก้วยาซากานิลอยเหนือหัว แล้วระเบิดเป็นฝนแสง'],['Opposite Charges','เรียกกระจกยาตะ ยิงลำแสงดึงศัตรูเข้ามาหา'],['Electric Frenzy','ใช้สกิลแล้วขาเรืองแสง ตีครั้งถัดไปเป็นลูกเตะระเบิดแสง'],['Ludicrous Speed','ร่างกลายเป็นลำแสง พุ่งไปรวมร่างที่ปลายทาง']]},
 {id:'bigmom',game:'hon',type:'hero',series:'One Piece',name:'Big Mom',for:'King Klout',tag:'bigmom-0.0.7',file:'BigMom-KingKlout.honmod',version:'0.0.7',date:'2026-12-31',c:'#ff6f9f',d:'#4a0f35',t:'#2e0618',
  beta:'รุ่นทดลอง ยังทำไม่เสร็จ มีท่าทาง เอฟเฟกต์ ไอคอน และหน้าเลือกตัวแล้ว ชื่อสกิลกับเสียงยังเป็นของฮีโร่เดิม และอาจเจอจุดที่เพี้ยนได้',
  say:'บิ๊กมัม จักรพรรดิแห่งท้องทะเล ชุดเดรสชมพูกับดาบนโปเลียน มี Zeus, Prometheus และ Hera ลอยตามตัว',
@@ -68,6 +72,7 @@ const MODS=[
 ];
 // คิวตัวต่อไป เรียงจากบนลงล่าง: ทำเสร็จแล้วลบบรรทัดนั้นออก อยากสลับลำดับก็ย้ายบรรทัด (c = สีประจำตัว, doing:1 = ป้าย "กำลังทำ", ป้าย BETA ขึ้นเองถ้าชื่อตรงกับม็อดบนเว็บที่ยังเป็น beta)
 const QUEUE=[
+{name:'Kizaru',for:'Doctor Repulsor',series:'One Piece',c:'#ffcb3d',doing:1},
 {name:'Franky',for:'Lodestone',series:'One Piece',c:'#35c4d6',doing:1},
 {name:'Big Mom',for:'King Klout',series:'One Piece',c:'#ff6f9f',doing:1},
 {name:'Loki',for:'Hammerstorm',series:'One Piece',c:'#a15cff',doing:1},
