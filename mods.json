@@ -163,11 +163,11 @@
     },
     "roger": {
       "name": "Gol D. Roger (Solstice)",
-      "version": "0.0.4",
-      "releaseTag": "roger-0.0.4",
+      "version": "0.0.5",
+      "releaseTag": "roger-0.0.5",
       "asset": "Roger-Solstice.honmod",
-      "sha256": "62f17152571b8b8de7b91629c5e99dd3c2e9fdcf134f16206df3fc7f8ce9c013",
-      "size": 21414133
+      "sha256": "369e1e74511e7dd87b8d9ec5e96a103f5cfa1f0e94ad4c304cec8aa67dc7931d",
+      "size": 21414057
     }
   }
 }

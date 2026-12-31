@@ -18,7 +18,7 @@ const TYPES={hero:'เปลี่ยนตัวละคร',thai:'ภาษ�
 // req:1 = ตัวที่มีคนขอมา ขึ้นในหมวด Request แทนรายการหลัก
 // id = ชื่อรูปใน art/ (และ id ใน mods.json สำหรับ Heroes of Newerth), tag/file = Release กับชื่อไฟล์, c/d/t = สีพื้น/สีเข้ม/สีตัวอักษร
 const MODS=[
-{id:'roger',game:'hon',type:'hero',series:'One Piece',name:'Gol D. Roger',for:'Solstice',tag:'roger-0.0.4',file:'Roger-Solstice.honmod',version:'0.0.4',date:'2027-01-01',c:'#3f86b8',d:'#0d1c30',t:'#fff',
+{id:'roger',game:'hon',type:'hero',series:'One Piece',name:'Gol D. Roger',for:'Solstice',tag:'roger-0.0.5',file:'Roger-Solstice.honmod',version:'0.0.5',date:'2027-01-01',c:'#3f86b8',d:'#0d1c30',t:'#fff',
  beta:'รุ่นทดลอง ยังทำไม่เสร็จ มีท่าทาง เอฟเฟกต์ ไอคอน และหน้าเลือกตัวแล้ว ชื่อสกิลกับเสียงยังเป็นของฮีโร่เดิม และอาจเจอจุดที่เพี้ยนได้',
  say:'โกล ดี โรเจอร์ ราชาโจรสลัด มี 2 ร่าง กลางวันผมสยายเสื้อชมพูกับสายฟ้าทอง กลางคืนสวมหมวกโจรสลัดกับสายฟ้าสีเลือด',
  skills:[['Blinding Rush / Shadow Dash','พุ่งเข้าฟันศัตรู กลางวันลมทองห่อตัวแล้วหินแตกตอนโดน กลางคืนทิ้งเงาแดงกับดาบลุกไฟ'],['Illuminate / Luminescence','กลางวันปล่อยฮาคิราชันรอบตัว กลางคืนสายฟ้าแดงฟาดลงมาจากฟ้า'],['Solar Slash / Crescent Strike','ตีครบจังหวะแล้วฟันวงใหญ่รอบตัว พร้อมรอยดาบไขว้'],['Breath of Sol / Lunar Judgment','คามุซาริ รวมพลังจนพื้นแตก แล้วฟันคลื่นดาบยักษ์ออกไปข้างหน้า']]},
