@@ -16,8 +16,13 @@ const GAMES={
 const TYPES={hero:'เปลี่ยนตัวละคร',thai:'ภาษาไทย',ui:'หน้าจอเกม',sound:'เสียง',other:'อื่น ๆ'};
 // beta = ข้อความใต้ป้าย BETA (ลบบรรทัดนี้ของม็อดออกเมื่อเป็นรุ่นเต็ม)
 // req:1 = ตัวที่มีคนขอมา ขึ้นในหมวด Request แทนรายการหลัก
+// closed:'ข้อความ' = ปิดปุ่มโหลดเฉพาะตัวนี้ (ลบออกเมื่อจะเปิดให้โหลด หลังลงไฟล์ใน Release แล้ว)
 // id = ชื่อรูปใน art/ (และ id ใน mods.json สำหรับ Heroes of Newerth), tag/file = Release กับชื่อไฟล์, c/d/t = สีพื้น/สีเข้ม/สีตัวอักษร
 const MODS=[
+{id:'phoenix-dancer',req:1,closed:'ยังไม่เปิดให้โหลด',game:'hon',type:'hero',series:'อื่น ๆ',name:'Phoenix Flame Dancer',for:'Moon Queen',tag:'phoenix-dancer-0.0.7',file:'PhoenixDancer-MoonQueen.honmod',version:'0.0.7',date:'2027-01-01',c:'#e8542a',d:'#34100c',t:'#fff',
+ beta:'รุ่นทดลอง ยังทำไม่เสร็จและยังไม่เปิดให้โหลด มีท่าทาง เอฟเฟกต์ และหน้าเลือกตัวแล้ว ไอคอน ชื่อสกิล กับเสียงยังเป็นของฮีโร่เดิม',
+ say:'นางรำแห่งไฟฟีนิกซ์ ผมแดงกับแขนเสื้อเปลวเพลิง ทุกสกิลเรียกนกฟีนิกซ์ออกมา',
+ skills:[['Moon Beam','ฟีนิกซ์ดิ่งลงใส่ศัตรูแล้วระเบิด ก่อนกางปีกเกิดใหม่จากกองไฟ'],['Multi-Strike','โจมตีด้วยนกไฟ ที่กระโจนต่อไปหาศัตรูตัวข้างๆ'],['Lunar Glow','วงขนนกฟีนิกซ์ใต้เท้าตัวเองและเพื่อนที่อยู่ใกล้'],['Moon Finale','เรียกฟีนิกซ์ยักษ์ กางปีกไฟ แล้วฝนฟีนิกซ์ตกใส่ศัตรูรอบตัว']]},
 {id:'blackbeard',game:'hon',type:'hero',series:'One Piece',name:'Marshall D. Teach',for:'Devourer',tag:'blackbeard-0.0.5',file:'Blackbeard-Devourer.honmod',version:'0.0.5',date:'2027-01-01',c:'#7b45d8',d:'#150a26',t:'#fff',
  beta:'รุ่นทดลอง ยังทำไม่เสร็จ มีท่าทาง เอฟเฟกต์ เสียง ไอคอน และหน้าเลือกตัวแล้ว ชื่อสกิลยังเป็นของฮีโร่เดิม และอาจเจอจุดที่เพี้ยนได้',
  say:'มาร์แชล ดี ทีช หนวดดำ มี 2 ร่าง เริ่มเกมเป็นร่างแรกกับพลังความมืด พออัปท่า R แล้วกลายเป็นจักรพรรดิที่ใช้พลังสั่นสะเทือนด้วย',
@@ -87,6 +92,7 @@ const MODS=[
 ];
 // คิวตัวต่อไป เรียงจากบนลงล่าง: ทำเสร็จแล้วลบบรรทัดนั้นออก อยากสลับลำดับก็ย้ายบรรทัด (c = สีประจำตัว, doing:1 = ป้าย "กำลังทำ", ป้าย BETA ขึ้นเองถ้าชื่อตรงกับม็อดบนเว็บที่ยังเป็น beta)
 const QUEUE=[
+{name:'Phoenix Flame Dancer',for:'Moon Queen',series:'Request',c:'#e8542a',doing:1},
 {name:'Marshall D. Teach',for:'Devourer',series:'One Piece',c:'#7b45d8',doing:1},
 {name:'Gol D. Roger',for:'Solstice',series:'One Piece',c:'#3f86b8',doing:1},
 {name:'Akainu',for:'Magmus',series:'One Piece',c:'#ff5a2a',doing:1},

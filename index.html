@@ -292,6 +292,7 @@ const FX=(()=>{
  const S={
   ace:[flame(7,88,6,9,FIRE,13),flame(93,88,6,9,FIRE,13),flame(50,50,2,4.5,FIRE,13),flame(77,36,2,4.5,FIRE,13),embers(FIRE,12)],
   sanji:[flame(9,74,4,6.5,FIRE,16),flame(20,79,3,5,FIRE,9),flame(42,74,4,6.5,BLUE,17),bolts([[72,40],[90,62],[94,40],[80,80]],19,['#ffd9d9','#ff1f2e'],3.2),embers(['#ffd36b','#ff8a1f'],4,[0,35,60,100]),embers(['#9fe0ff','#2f7bff'],3,[32,58,60,100])],
+  'phoenix-dancer':[flame(13,55,3,5,['#fff3b0','#ffb02a','#ff4a14'],12),flame(87,55,3,5,['#fff3b0','#ffb02a','#ff4a14'],12),orbit(50,19,14,['#fff3b0','#ff7a1f'],1.3,2.2,1.2),pulse(50,20,15,'#ff8a2a',1.5),embers(['#fff0b8','#ff9a2a','#e8361a'],11),embers(['#c8fff4','#2fc9b8'],1.6)],
   blackbeard:[pulse(11,36,12,'#6a2ad0',1.5),pulse(53,43,13,'#7a34e8',1.8),pulse(89,36,14,'#e8f4ff',2.2),bolts([[88,34],[91,38]],12,['#ffffff','#9ad0ff'],2.2,.8),bolts([[52,42],[11,34]],10,['#d9b8ff','#6a1fd6'],1.4,.9),embers(['#d9b8ff','#8a4cf0','#4a18a8'],10)],
   roger:[bolts([[9,8],[13,18],[18,32]],15,['#fffbe0','#ffc93a'],2.8),bolts([[24,8],[11,22],[22,28],[6,48]],14,['#ff5a5a','#c00a1a'],2,1.2),pulse(14,20,17,'#ffd76a',2),bolts([[80,11]],13,['#fffbe0','#ffd98a'],.9),pulse(50,90,20,'#ff7a2a',1.6),embers(['#ffe3a0','#ff9a2a','#e02a1a'],9)],
   akainu:[pulse(35,46,15,'#ff7a2a',1.5),pulse(34,79,12,'#ff4a18',2.2),flame(34,77,4,5,FIRE,10),embers(['#ffd27a','#ff7a2a','#ff3a12'],16)],
@@ -320,6 +321,7 @@ const FX=(()=>{
  const L={
   ace:(P,B)=>[...[[90,21,2.2,4.6],[7,36,1.6,3.4],[43,43,2,4],[89,48,1.3,3],[84,67,2,3.4],[42,78,2,3.8],[56,53,1.5,2.8]].map(([x,y,w,z])=>flame(...P(x,y),w,z,['#fff3b0','#ffc21f','#ff5a0c'],11)),wide(['#fff6c8','#ffd23a','#ff5a0c'],22,B)],
   sanji:(P,B)=>[...[[9,66],[7,46],[19,55]].map(q=>flame(...P(...q),2.6,5,['#fff3b0','#ff9a1f','#ff3d0c'],11)),...[[38,66],[41,48],[36,34]].map(q=>flame(...P(...q),2.6,5,['#ffffff','#58c2ff','#1f55ff'],11)),bolts([P(88,28),P(95,50),P(88,80),P(63,74),P(78,40)],16,['#ffffff','#d1001c'],2.6,.7),wide(['#ffffff','#ff8a1f','#ff3d0c'],9,B),wide(['#ffffff','#2f8bff'],6,B)],
+  'phoenix-dancer':(P,B)=>[...[[23,63],[27,40],[73,40],[80,63]].map(q=>flame(...P(...q),1.8,3.6,['#fff3b0','#ffb02a','#ff4a14'],10)),orbit(...P(50,19),11,['#fff3b0','#ff7a1f'],1.3,2.2,.9),pulse(...P(50,19),12,'#ff8a2a',1.5),wide(['#fff0b8','#ff9a2a','#e8361a'],20,B),wide(['#c8fff4','#2fc9b8'],3,B)],
   blackbeard:(P,B)=>[pulse(...P(9,27),9,'#6a2ad0',1.5),pulse(...P(52,33),10,'#7a34e8',1.8),pulse(...P(91,27),11,'#e8f4ff',2.2),bolts([P(90,25),P(93,30)],10,['#ffffff','#9ad0ff'],2.2,.7),bolts([P(52,32),P(9,25)],8,['#d9b8ff','#6a1fd6'],1.4,.7),puffs([P(9,30),P(52,36)],2.2,5,'#2a1244',.4),wide(['#d9b8ff','#8a4cf0','#4a18a8'],18,B)],
   roger:(P,B)=>[bolts([P(5,8),P(7,22),P(10,38)],10,['#ffffff','#ffd23a'],2.6,.7),pulse(...P(9,27),6,'#ffe9a0',2),bolts([P(61,56),P(57,42),P(66,64)],9,['#ffffff','#e0101f'],2.6,.7),pulse(...P(61,56),9,'#ff3a3a',2.4),pulse(...P(50,87),15,'#ff8a2a',1.6),wide(['#fff0b0','#ff9a2a','#e02a1a'],18,B)],
   akainu:(P,B)=>[pulse(...P(54,36),13,'#ff7a2a',1.5),pulse(...P(16,58),9,'#ff7a2a',1.8),pulse(...P(57,93),9,'#ff4a18',2.2),pulse(...P(16,93),9,'#ff4a18',2.5),puffs([P(15,97),P(57,97),P(85,97)],2.2,6,'#5a2a20',.3),wide(['#ffd27a','#ff7a2a','#ff3a12'],20,B)],
@@ -363,7 +365,7 @@ const facts=m=>['เวอร์ชัน '+(inf(m).v||m.version).replace(/^(\d+
 const day=m=>new Date(inf(m).date||m.date).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});
 const svg=(d,c)=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path class="${c}" d="${d}"/></svg>`;
 const DOWN=`<svg viewBox="0 0 24 24" aria-hidden="true"><path class="arw" d="M12 3v12M6.5 10 12 15.5 17.5 10"/><path d="M4 20.5h16"/></svg>`,GO=svg('M5 12h14M13 6l6 6-6 6','go'),PLUS=svg('M12 4v16M4 12h16','');
-const shut=typeof CLOSED==='string'&&CLOSED,get=(m,t,c='')=>shut?`<span class="b off ${c}" role="button" aria-disabled="true" aria-label="${shut} ${m.name}"><span>${c==='sm'?'ปิดโหลด':shut}</span></span>`:`<a class="b ${c}" data-get href="${url(m)}" aria-label="โหลด ${m.name}">${DOWN}<span>${t}</span></a>`;
+const shut=typeof CLOSED==='string'&&CLOSED,get=(m,t,c='')=>shut||m.closed?`<span class="b off ${c}" role="button" aria-disabled="true" aria-label="${m.closed||shut} ${m.name}"><span>${c==='sm'?'ปิดโหลด':m.closed||shut}</span></span>`:`<a class="b ${c}" data-get href="${url(m)}" aria-label="โหลด ${m.name}">${DOWN}<span>${t}</span></a>`;
 const card=(m,i)=>`<article class="card" style="--c:${m.c};--d:${m.d};--t:${m.t};--i:${i}"><a class="pic" href="#${m.id}" tabindex="-1" aria-hidden="true"><img loading="lazy" src="art/${m.id}-card.webp" alt=""><canvas class="fx" data-id="${m.id}" data-c="${m.c}"></canvas>${m.beta?'<span class="tag">BETA</span>':''}</a><div class="txt"><h3><a href="#${m.id}">${m.name}</a></h3><p>${m.for?'แทน '+m.for:TYPES[m.type]}</p><p>${facts(m)}</p><div class="acts">${get(m,'โหลด','sm')}<a class="b line sm" href="#${m.id}" aria-label="รายละเอียด ${m.name}">รายละเอียด</a></div></div></article>`;
 const paint=m=>{for(const k of 'cdt')document.body.style.setProperty('--'+k,m[k])};
 // the big picture on the front page (full = the mod's own page)
@@ -372,7 +374,7 @@ const stage=(m,full,play)=>`<section class="stage ${play?'play':''}" ${css(m)}><
 if(typeof QUEUE!=='undefined'&&QUEUE.length){$('#queue').hidden=false;$('#next').innerHTML=QUEUE.map((x,i)=>{const m=MODS.find(m=>m.name===x.name);return`<li style="--k:${x.c}"><div><b>${m?`<a href="#${m.id}">${x.name}</a>`:x.name}${m&&m.beta?' <i class="tag">BETA</i>':''}</b><span>แทนฮีโร่ ${x.for}${x.series?' · '+x.series:''}</span></div>${x.doing?'<em>กำลังทำ</em>':i?'':'<em>ตัวต่อไป</em>'}</li>`}).join('')}else $('nav a[href="#queue"]').remove();
 // beta mods have a list of their own; the front picture, the character strip and the big list hold only finished ones
 if(typeof DISCORD==='object'&&DISCORD.url){document.querySelectorAll('[data-dc]').forEach(a=>a.href=DISCORD.url);$('.role').textContent=DISCORD.role}else document.querySelectorAll('.dcb,.commu').forEach(e=>e.remove());
-const FIN=MODS.filter(m=>!m.beta),REL=FIN.filter(m=>!m.req),REQ=FIN.filter(m=>m.req);if(!REQ.length)$('nav a[href="#request"]').remove();const BETA=MODS.filter(m=>m.beta);if(!BETA.length)$('nav a[href="#beta"]').remove();
+const FIN=MODS.filter(m=>!m.beta),REL=FIN.filter(m=>!m.req),REQ=MODS.filter(m=>m.req);if(!REQ.length)$('nav a[href="#request"]').remove();const BETA=MODS.filter(m=>m.beta&&!m.req);if(!BETA.length)$('nav a[href="#beta"]').remove();
 let star=(REL[0]||MODS[0]).id;
 function show(play){
  const m=MODS.find(x=>x.id===star);paint(m);queueMicrotask(FX.scan);$('#stage').innerHTML=stage(m,0,play);
