@@ -184,6 +184,14 @@
       "asset": "PhoenixDancer-MoonQueen.honmod",
       "sha256": "311e468fc2d036bc4141877d347529a3e0ae7af7e063bc138fa03d70bea901e6",
       "size": 38560459
+    },
+    "rimuru": {
+      "name": "Rimuru Tempest (Zephyr)",
+      "version": "0.0.6",
+      "releaseTag": "rimuru-0.0.6",
+      "asset": "Rimuru-Zephyr.honmod",
+      "sha256": "6523ebc80e8655ab63236f358688d9149f8eb9742459dc896ad5a278dca8756f",
+      "size": 23015368
     }
   }
 }

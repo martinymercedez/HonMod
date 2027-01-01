@@ -19,6 +19,10 @@ const TYPES={hero:'เปลี่ยนตัวละคร',thai:'ภาษ�
 // closed:'ข้อความ' = ปิดปุ่มโหลดเฉพาะตัวนี้ (ลบออกเมื่อจะเปิดให้โหลด หลังลงไฟล์ใน Release แล้ว)
 // id = ชื่อรูปใน art/ (และ id ใน mods.json สำหรับ Heroes of Newerth), tag/file = Release กับชื่อไฟล์, c/d/t = สีพื้น/สีเข้ม/สีตัวอักษร
 const MODS=[
+{id:'rimuru',req:1,closed:'ยังไม่เปิดให้โหลด',game:'hon',type:'hero',series:'อื่น ๆ',name:'Rimuru Tempest',for:'Zephyr',tag:'rimuru-0.0.6',file:'Rimuru-Zephyr.honmod',version:'0.0.6',date:'2027-01-01',c:'#3f9fe8',d:'#0c1f42',t:'#fff',
+ beta:'รุ่นทดลอง ยังทำไม่เสร็จและยังไม่เปิดให้โหลด มีท่าทาง เอฟเฟกต์ ไอคอน และหน้าเลือกตัวแล้ว ชื่อสกิลกับเสียงยังเป็นของฮีโร่เดิม',
+ say:'ริมุรุ เทมเพสต์ จอมมารสไลม์ผมฟ้า ถือดาบ กางปีก สู้ด้วยสายน้ำและมีสไลม์ตัวน้อยคอยล้อมรอบ',
+ skills:[['Gust','ฟันดาบปล่อยคลื่นน้ำออกไป ผลักศัตรูที่โดน'],['Cyclones','สไลม์ตัวน้อยบนวังน้ำวน ล้อมรอบตัวและทำร้ายศัตรูที่แตะโดน กินเพื่อฟื้นเลือดได้'],['Wind Shield','ม่านน้ำห่อตัว ช่วยหลบการโจมตีจากระยะไกล'],['Typhoon','เรียกพายุไต้ฝุ่นน้ำขนาดยักษ์ล้อมรอบตัว']]},
 {id:'phoenix-dancer',req:1,closed:'ยังไม่เปิดให้โหลด',game:'hon',type:'hero',series:'อื่น ๆ',name:'Phoenix Flame Dancer',for:'Moon Queen',tag:'phoenix-dancer-0.0.9',file:'PhoenixDancer-MoonQueen.honmod',version:'0.0.9',date:'2027-01-01',c:'#e8542a',d:'#34100c',t:'#fff',
  beta:'รุ่นทดลอง ยังทำไม่เสร็จและยังไม่เปิดให้โหลด มีท่าทาง เอฟเฟกต์ ไอคอน และหน้าเลือกตัวแล้ว ชื่อสกิลกับเสียงยังเป็นของฮีโร่เดิม',
  say:'นางรำแห่งไฟฟีนิกซ์ ผมแดงกับแขนเสื้อเปลวเพลิง ทุกสกิลเรียกนกฟีนิกซ์ออกมา',
@@ -92,6 +96,7 @@ const MODS=[
 ];
 // คิวตัวต่อไป เรียงจากบนลงล่าง: ทำเสร็จแล้วลบบรรทัดนั้นออก อยากสลับลำดับก็ย้ายบรรทัด (c = สีประจำตัว, doing:1 = ป้าย "กำลังทำ", ป้าย BETA ขึ้นเองถ้าชื่อตรงกับม็อดบนเว็บที่ยังเป็น beta)
 const QUEUE=[
+{name:'Rimuru Tempest',for:'Zephyr',series:'Request',c:'#3f9fe8',doing:1},
 {name:'Phoenix Flame Dancer',for:'Moon Queen',series:'Request',c:'#e8542a',doing:1},
 {name:'Marshall D. Teach',for:'Devourer',series:'One Piece',c:'#7b45d8',doing:1},
 {name:'Gol D. Roger',for:'Solstice',series:'One Piece',c:'#3f86b8',doing:1},
