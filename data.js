@@ -20,8 +20,13 @@ const TYPES={hero:'เปลี่ยนตัวละคร',thai:'ภาษ�
 // closed:'ข้อความ' = ปิดปุ่มโหลดเฉพาะตัวนี้ (ลบออกเมื่อจะเปิดให้โหลด หลังลงไฟล์ใน Release แล้ว)
 // id = ชื่อรูปใน art/ (และ id ใน mods.json สำหรับ Heroes of Newerth), tag/file = Release กับชื่อไฟล์, c/d/t = สีพื้น/สีเข้ม/สีตัวอักษร
 const MODS=[
-{id:'uta',game:'hon',type:'hero',series:'One Piece',name:'Uta',for:'Rhapsody',tag:'uta-0.0.5',file:'Uta-Rhapsody.honmod',version:'0.0.5',date:'2027-01-01',c:'#ff6fb0',d:'#2a1046',t:'#2b0618',
- beta:'รุ่นทดลอง ยังทำไม่เสร็จ มีท่าทาง เอฟเฟกต์ ไอคอน และหน้าเลือกตัวแล้ว ชื่อสกิลกับเสียงยังเป็นของฮีโร่เดิม และอาจเจอจุดที่เพี้ยนได้',
+{id:'sengoku',game:'hon',type:'hero',series:'One Piece',name:'Sengoku',for:'Pebbles',tag:'sengoku-0.0.2',file:'Sengoku-Pebbles.honmod',version:'0.0.2',date:'2027-01-01',c:'#e8b32a',d:'#3a2608',t:'#2b1c02',
+ beta:'รุ่นทดลอง ยังทำไม่เสร็จ มีท่าทาง และเอฟเฟกต์สกิลแล้ว ไอคอน หน้าเลือกตัว ชื่อสกิล และเสียง ยังเป็นของฮีโร่เดิม และอาจเจอจุดที่เพี้ยนได้',
+ say:'เซ็นโงคุ อดีตจอมพลเรือ มี 3 ร่างในตัวเดียว เริ่มด้วยชุดสูท เสื้อขาดเมื่ออัป R ขั้น 2 และเป็นพระใหญ่สีทองเมื่ออัป R ขั้น 3',
+ skills:[['Stalagmites','ฝ่ามือทองยักษ์กดลงพื้น 4 ครั้ง ศัตรูในวงเจ็บและมึน'],['Chuck','จับตัวที่อยู่ใกล้ ขว้างใส่เป้าหมาย แล้วระเบิดเป็นดอกบัวทอง'],['Slab Skin','เพิ่มเกราะ และทำให้สถานะผิดปกติหมดเร็วขึ้น'],['Enlarge','ตัวใหญ่ขึ้นและตีแรงขึ้น เปลี่ยนร่างตามขั้นของสกิล มีคทาฟ้าแล้วขว้างได้ทีละ 3 ตัว']]},
+{id:'uta',game:'hon',type:'hero',series:'One Piece',name:'Uta',for:'Rhapsody',tag:'uta-0.0.6',file:'Uta-Rhapsody.honmod',version:'0.0.6',date:'2027-01-01',c:'#ff6fb0',d:'#2a1046',t:'#2b0618',
+ beta:'รุ่นทดลอง กำลังทดสอบในเกม มีท่าทาง เอฟเฟกต์ ไอคอน หน้าเลือกตัว และเสียงแล้ว ชื่อสกิลยังเป็นของฮีโร่เดิม และอาจเจอจุดที่เพี้ยนได้',
+ voice:'มีเสียงร้องและเพลงแล้ว กำลังทดสอบ',
  say:'อูตะ นักร้องสาวผมแดงขาวกับไมค์ทอง ตีปกติด้วยตัวโน้ตแก้ว และเปิดคอนเสิร์ตกลางสนามรบ',
  skills:[['Staccato','ร้องเสียงแหลมเป็นวงคลื่นใส่ศัตรู ทำให้มึน กดซ้ำได้ตามจำนวนที่สะสม'],['Disco Inferno','เสกฟลอร์เต้นรำ ศัตรูบนฟลอร์เจ็บ เพื่อนบนฟลอร์ฟื้นเลือด'],['Arcane Hymn','บทเพลงรอบตัว ช่วยให้เพื่อนร่ายสกิลไวและแรงขึ้น'],['Protective Melody','เปิดคอนเสิร์ตบนเวทีแสง เพื่อนรอบๆ ไม่เจ็บระหว่างที่เธอร้อง มีคทาฟ้าแล้วเดินไปร้องไปได้']]},
 {id:'phoenix-dancer',req:1,game:'hon',type:'hero',series:'อื่น ๆ',name:'Phoenix Flame Dancer',for:'Moon Queen',tag:'phoenix-dancer-1.0.0',file:'PhoenixDancer-MoonQueen.honmod',version:'1.0.0',date:'2027-01-01',c:'#e8542a',d:'#34100c',t:'#fff',
@@ -105,6 +110,7 @@ const MODS=[
 ];
 // คิวตัวต่อไป เรียงจากบนลงล่าง: ทำเสร็จแล้วลบบรรทัดนั้นออก อยากสลับลำดับก็ย้ายบรรทัด (c = สีประจำตัว, doing:1 = ป้าย "กำลังทำ", ป้าย BETA ขึ้นเองถ้าชื่อตรงกับม็อดบนเว็บที่ยังเป็น beta)
 const QUEUE=[
+{name:'Sengoku',for:'Pebbles',series:'One Piece',c:'#e8b32a',doing:1},
 {name:'Uta',for:'Rhapsody',series:'One Piece',c:'#ff6fb0',doing:1},
 {name:'Boa Hancock',for:'Midas',series:'One Piece',c:'#ff5fa2',doing:1},
 {name:'Rimuru Tempest',for:'Zephyr',series:'Request',c:'#3f9fe8',doing:1},
