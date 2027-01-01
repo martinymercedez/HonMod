@@ -85,7 +85,7 @@ const MODS=[
 {id:'brook',game:'hon',type:'hero',series:'One Piece',name:'Brook',for:'Ravenor',tag:'brook-1.0.6',file:'Brook-Ravenor.honmod',version:'1.0.6',date:'2027-01-01',c:'#3fd69a',d:'#241040',t:'#04261a',
  say:'มี 2 ร่างในตัวเดียว เริ่มด้วยนักดาบน้ำแข็ง แล้วเป็น Soul King เมื่ออัป R ขั้น 2 พร้อมเอฟเฟกต์สกิลชุดใหม่และเสียงเพลง New World',
  skills:[['Ball Lightning','ส่งวิญญาณพุ่งออกไป กดอีกครั้งแล้วร่างจะตามไปหาศัตรูที่โดน'],['Storm Blades','ชุบน้ำแข็งที่ดาบ ฟัน 2 ครั้งถัดไปแรงขึ้นและชิ่งใส่ศัตรูใกล้ๆ'],['Static Shock','ทุกการฟัน 2 ครั้ง เสียงเพลงจะดูดเลือดศัตรูกลับมาให้'],['Power Overwhelming','สะสมไฟวิญญาณเมื่อโจมตีโดนฮีโร่ ยิ่งสะสมมากยิ่งเร็วและแรง']]},
-{id:'luffy',game:'hon',type:'hero',series:'One Piece',name:'Monkey D. Luffy',for:'Gauntlet',tag:'luffy-1.0.5',file:'Luffy-Gauntlet.honmod',version:'1.0.5',date:'2027-01-01',c:'#e23b36',d:'#3a0a12',t:'#2a0406',
+{id:'luffy',game:'hon',type:'hero',series:'One Piece',name:'Monkey D. Luffy',for:'Gauntlet',tag:'luffy-1.0.6',file:'Luffy-Gauntlet.honmod',version:'1.0.6',date:'2027-01-01',c:'#e23b36',d:'#3a0a12',t:'#2a0406',
  say:'มี 3 ร่างในตัวเดียว ร่างปกติ เป็น Snakeman เมื่ออัป R ถึงขั้น 3 และเป็นเกียร์ 5 เมื่อมีคทาฟ้า',
  skills:[['หมัดฮาคิ','มือหุ้มฮาคิดำจนกว่าจะต่อย แล้วหมัดยักษ์พุ่งออกไปพร้อมไอน้ำ'],['หมัดยางยืด','ยืดแขนต่อยไปไกล หมัดหุ้มฮาคิดำ'],['ฮาคิราชันย์','สายฟ้าดำแดงกับไอน้ำพุ่งที่หมัด ศัตรูที่โดนถูกวงฮาคิมืดครอบไว้'],['หมัดฮาคิติดไฟ','ต่อยด้วยหมัดฮาคิติดไฟ ร่างเกียร์ 5 เป็นหมัดยักษ์ตกลงมาจากฟ้า']]},
 {id:'osskaroth',req:1,game:'hon',type:'hero',series:'อื่น ๆ',name:'Osskaroth the Boneheap',for:'Revenant',tag:'osskaroth-1.0.1',file:'Osskaroth-Revenant.honmod',version:'1.0.1',date:'2027-01-01',c:'#35d873',d:'#06281a',t:'#03200f',

@@ -91,11 +91,11 @@
     },
     "luffy": {
       "name": "Luffy (Gauntlet)",
-      "version": "1.0.5",
-      "releaseTag": "luffy-1.0.5",
+      "version": "1.0.6",
+      "releaseTag": "luffy-1.0.6",
       "asset": "Luffy-Gauntlet.honmod",
-      "sha256": "b6613366d157acab32eacf583736da01fa0be89914b1e229e861d80e7ccb0473",
-      "size": 30813097
+      "sha256": "15cf24fc0f55f1872602ed5d96aa035f650a527725d22723edc9db6b4c54852a",
+      "size": 30825316
     },
     "franky": {
       "name": "Franky (Lodestone)",
