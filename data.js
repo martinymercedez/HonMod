@@ -15,17 +15,18 @@ const GAMES={
 };
 const TYPES={hero:'เปลี่ยนตัวละคร',thai:'ภาษาไทย',ui:'หน้าจอเกม',sound:'เสียง',other:'อื่น ๆ'};
 // promo:1 = ตัวที่โปรโมท ขึ้นเป็นรูปใหญ่หน้าแรก (ลบออกเมื่อเลิกโปรโมท)
+// special:1 = ป้าย SPECIAL CREATION (ติดเฉพาะบางตัว)
 // beta = ข้อความใต้ป้าย BETA (ลบบรรทัดนี้ของม็อดออกเมื่อเป็นรุ่นเต็ม)
 // req:1 = ตัวที่มีคนขอมา ขึ้นในหมวด Request แทนรายการหลัก
 // voice:'ข้อความ' = ม็อด BETA ที่มีเสียงแล้ว (ป้ายเขียวใต้รูป) ไม่ใส่ = ป้ายเหลือง ยังไม่มีเสียงตัวละคร
 // closed:'ข้อความ' = ปิดปุ่มโหลดเฉพาะตัวนี้ (ลบออกเมื่อจะเปิดให้โหลด หลังลงไฟล์ใน Release แล้ว)
 // id = ชื่อรูปใน art/ (และ id ใน mods.json สำหรับ Heroes of Newerth), tag/file = Release กับชื่อไฟล์, c/d/t = สีพื้น/สีเข้ม/สีตัวอักษร
 const MODS=[
-{id:'rebecca',promo:1,game:'hon',type:'hero',series:'Cyberpunk',name:'Rebecca',for:'Flint Beastwood',tag:'rebecca-0.0.3',file:'Rebecca-Flint.honmod',version:'0.0.3',date:'2027-01-02',c:'#d81b86',d:'#1a0730',t:'#fff',closed:'เร็ว ๆ นี้',
- beta:'กำลังทำอยู่ ยังไม่เปิดให้โหลด ตอนนี้มีโมเดล ท่าทาง เอฟเฟกต์ ไอคอนสกิล และหน้าเลือกตัวแล้ว',
+{id:'rebecca',special:1,promo:1,game:'hon',type:'hero',series:'Cyberpunk',name:'Rebecca',for:'Flint Beastwood',tag:'rebecca-0.0.3',file:'Rebecca-Flint.honmod',version:'0.0.3',date:'2027-01-02',c:'#d81b86',d:'#1a0730',t:'#fff',closed:'เร็ว ๆ นี้',
+ beta:'ยังไม่เปิดให้โหลด ตอนนี้มีโมเดล ท่าทาง เอฟเฟกต์ ไอคอนสกิล และหน้าเลือกตัวแล้ว',
  say:'รีเบคก้า มือปืนสาวจาก Night City ยิงปืนพกคู่ สะพายปืนกลยักษ์ไว้ข้างหลัง ทุกสกิลเป็นก้อนเวทสไตล์อนิเมะ สีนีออน Cyberpunk',
  skills:[['Explosive Flare','ยิงก้อนเวทระเบิดใส่พื้นที่ ทิ้งวงไฟนีออนไว้ ศัตรูในวงเจ็บและเดินช้าลง'],['Hollowpoint Shells','ตีปกติมีโอกาสยิงกระสุนพิเศษ แรงขึ้นและทำให้มึนชั่วครู่'],['Dead Eye','ยิงได้ไกลขึ้น และช่วยให้เพื่อนที่อยู่ใกล้ มีโอกาสตีไม่พลาดเป้า'],['Money Shot','เก็บปืนพก หยิบปืนกลยักษ์จากหลังมาเล็ง แล้วยิงนัดเดียวแรงๆ จากระยะไกล']]},
-{id:'uta',video:'ayLbqsvA_NM',game:'hon',type:'hero',series:'One Piece',name:'Uta',for:'Rhapsody',tag:'uta-1.0.0',file:'Uta-Rhapsody.honmod',version:'1.0.0',date:'2027-01-02',c:'#ff6fb0',d:'#2a1046',t:'#2b0618',
+{id:'uta',special:1,video:'ayLbqsvA_NM',game:'hon',type:'hero',series:'One Piece',name:'Uta',for:'Rhapsody',tag:'uta-1.0.0',file:'Uta-Rhapsody.honmod',version:'1.0.0',date:'2027-01-02',c:'#ff6fb0',d:'#2a1046',t:'#2b0618',
  say:'อูตะ นักร้องสาวผมแดงขาวกับไมค์ทอง ตีปกติด้วยตัวโน้ตแก้ว และเปิดคอนเสิร์ตกลางสนามรบ มีเสียงร้อง และสุ่มเพลงจาก 4 เพลง',
  skills:[['Staccato','ร้องเสียงแหลมเป็นวงคลื่นใส่ศัตรู ทำให้มึน กดซ้ำได้ตามจำนวนที่สะสม'],['Disco Inferno','เสกฟลอร์เต้นรำ ศัตรูบนฟลอร์เจ็บ เพื่อนบนฟลอร์ฟื้นเลือด'],['Arcane Hymn','บทเพลงรอบตัว ช่วยให้เพื่อนร่ายสกิลไวและแรงขึ้น'],['Protective Melody','เปิดคอนเสิร์ตบนเวทีแสง เพื่อนรอบๆ ไม่เจ็บระหว่างที่เธอร้อง มีคทาฟ้าแล้วเดินไปร้องไปได้']]},
 {id:'sengoku',game:'hon',type:'hero',series:'One Piece',name:'Sengoku',for:'Pebbles',tag:'sengoku-0.0.10',file:'Sengoku-Pebbles.honmod',version:'0.0.10',date:'2027-01-02',c:'#e8b32a',d:'#3a2608',t:'#2b1c02',
@@ -85,7 +86,7 @@ const MODS=[
 {id:'keroro',game:'hon',type:'hero',series:'Keroro Gunso',name:'Keroro',for:'Chipper',tag:'keroro-1.0.1',file:'Keroro-Chipper.honmod',version:'1.0.1',date:'2027-01-01',c:'#5cc24a',d:'#12351a',t:'#06240a',
  say:'เคโรโระขี่หุ่นยักษ์ลอยด้วยไอพ่น พร้อมเอฟเฟกต์สกิลชุดหมวดเคโรโระและหน้าเลือกตัวใหม่',
  skills:[['Rocket Barrage','ยิงจรวดหัวเคโรโระ โดนศัตรูตัวแรกแล้วระเบิด'],['Tar Toss','ปาหม้อแกงกะหรี่ แกงหกเต็มพื้น ศัตรูที่โดนเดินช้าลง'],['Focus Buffer','กางบาเรียกันเวทให้เพื่อน มีหัวสมาชิกหมวดทั้ง 5 หมุนรอบ'],['Sawblade Showdown','ฝูง UFO ฉายลำแสงลงมา แล้วใบเลื่อยยักษ์ผุดขึ้นเป็นแถว สะเก็ดไฟกระจาย พร้อมเพลงประจำท่า']]},
-{id:'brook',game:'hon',type:'hero',series:'One Piece',name:'Brook',for:'Ravenor',tag:'brook-1.0.6',file:'Brook-Ravenor.honmod',version:'1.0.6',date:'2027-01-01',c:'#3fd69a',d:'#241040',t:'#04261a',
+{id:'brook',special:1,game:'hon',type:'hero',series:'One Piece',name:'Brook',for:'Ravenor',tag:'brook-1.0.6',file:'Brook-Ravenor.honmod',version:'1.0.6',date:'2027-01-01',c:'#3fd69a',d:'#241040',t:'#04261a',
  say:'มี 2 ร่างในตัวเดียว เริ่มด้วยนักดาบน้ำแข็ง แล้วเป็น Soul King เมื่ออัป R ขั้น 2 พร้อมเอฟเฟกต์สกิลชุดใหม่และเสียงเพลง New World',
  skills:[['Ball Lightning','ส่งวิญญาณพุ่งออกไป กดอีกครั้งแล้วร่างจะตามไปหาศัตรูที่โดน'],['Storm Blades','ชุบน้ำแข็งที่ดาบ ฟัน 2 ครั้งถัดไปแรงขึ้นและชิ่งใส่ศัตรูใกล้ๆ'],['Static Shock','ทุกการฟัน 2 ครั้ง เสียงเพลงจะดูดเลือดศัตรูกลับมาให้'],['Power Overwhelming','สะสมไฟวิญญาณเมื่อโจมตีโดนฮีโร่ ยิ่งสะสมมากยิ่งเร็วและแรง']]},
 {id:'luffy',game:'hon',type:'hero',series:'One Piece',name:'Monkey D. Luffy',for:'Gauntlet',tag:'luffy-1.0.6',file:'Luffy-Gauntlet.honmod',version:'1.0.6',date:'2027-01-01',c:'#e23b36',d:'#3a0a12',t:'#2a0406',
