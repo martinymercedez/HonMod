@@ -216,6 +216,14 @@
       "asset": "Sengoku-Pebbles.honmod",
       "sha256": "2553bf35d337110b4dce2b529fde02c465df3a356f7ebc11872f4ed28a392caf",
       "size": 23682729
+    },
+    "rebecca": {
+      "name": "Rebecca (Flint Beastwood)",
+      "version": "0.0.4",
+      "releaseTag": "rebecca-0.0.4",
+      "asset": "Rebecca-Flint.honmod",
+      "sha256": "07b745fb962b93565a4a83c55156742834218fa539492c6b33528b3aa7e6d857",
+      "size": 24805000
     }
   }
 }
