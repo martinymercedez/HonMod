@@ -34,6 +34,7 @@ const MODS=[
 {id:'roger',game:'hon',type:'hero',series:'One Piece',name:'Gol D. Roger',for:'Solstice',tag:'roger-0.0.8',file:'Roger-Solstice.honmod',version:'0.0.8',date:'2027-01-01',c:'#3f86b8',d:'#0d1c30',t:'#fff',
  beta:'รุ่นทดลอง ยังทำไม่เสร็จ มีท่าทาง เอฟเฟกต์ ไอคอน และหน้าเลือกตัวแล้ว ชื่อสกิลกับเสียงยังเป็นของฮีโร่เดิม และอาจเจอจุดที่เพี้ยนได้',
  say:'โกล ดี โรเจอร์ ราชาโจรสลัด กลางวันเป็นโรเจอร์กับสายฟ้าทอง กลางคืนกลายเป็น ร็อกส์ ดี ซีเบค กับสายฟ้าสีม่วง มีท่าวิ่งกับท่าตีของตัวเอง',
+ duo:['กลางวัน Roger','กลางคืน Xebec'], // two icons per skill: art/<id>-q.webp and -qb.webp
  skills:[['Blinding Rush / Shadow Dash','พุ่งเข้าฟันศัตรู กลางวันลมทองห่อตัวแล้วหินแตกตอนโดน กลางคืนทิ้งเงาม่วงกับดาบลุกไฟ'],['Illuminate / Luminescence','กลางวันปล่อยฮาคิราชันรอบตัว กลางคืนสายฟ้าม่วงฟาดลงมาจากฟ้า'],['Solar Slash / Crescent Strike','ตีครบจังหวะแล้วฟันวงใหญ่รอบตัว พร้อมรอยดาบไขว้'],['Breath of Sol / Lunar Judgment','คามุซาริ รวมพลังจนพื้นแตก แล้วฟันคลื่นดาบยักษ์ออกไปข้างหน้า']]},
 {id:'akainu',game:'hon',type:'hero',series:'One Piece',name:'Akainu',for:'Magmus',tag:'akainu-0.0.9',file:'Akainu-Magmus.honmod',version:'0.0.9',date:'2027-01-01',c:'#ff5a2a',d:'#34100a',t:'#2a0800',
  beta:'รุ่นทดลอง ยังทำไม่เสร็จ มีท่าทาง เอฟเฟกต์ ไอคอน และหน้าเลือกตัวแล้ว ชื่อสกิลกับเสียงยังเป็นของฮีโร่เดิม และอาจเจอจุดที่เพี้ยนได้',
