@@ -203,11 +203,11 @@
     },
     "uta": {
       "name": "Uta (Rhapsody)",
-      "version": "0.0.6",
-      "releaseTag": "uta-0.0.6",
+      "version": "1.0.0",
+      "releaseTag": "uta-1.0.0",
       "asset": "Uta-Rhapsody.honmod",
-      "sha256": "baeb681ac08375863020878b4b3e52fb8d4c4cf7efa3de8dff19e908f8c88ec2",
-      "size": 22743111
+      "sha256": "5b2f2ece193d4b283f26aaea7983a0f8e092e116610575dcd8fce3b0298600a6",
+      "size": 22743106
     },
     "sengoku": {
       "name": "Sengoku (Pebbles)",
