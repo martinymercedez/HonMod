@@ -20,6 +20,9 @@ const TYPES={hero:'เปลี่ยนตัวละคร',thai:'ภาษ�
 // closed:'ข้อความ' = ปิดปุ่มโหลดเฉพาะตัวนี้ (ลบออกเมื่อจะเปิดให้โหลด หลังลงไฟล์ใน Release แล้ว)
 // id = ชื่อรูปใน art/ (และ id ใน mods.json สำหรับ Heroes of Newerth), tag/file = Release กับชื่อไฟล์, c/d/t = สีพื้น/สีเข้ม/สีตัวอักษร
 const MODS=[
+{id:'phoenix-dancer',req:1,game:'hon',type:'hero',series:'อื่น ๆ',name:'Phoenix Flame Dancer',for:'Moon Queen',tag:'phoenix-dancer-1.0.0',file:'PhoenixDancer-MoonQueen.honmod',version:'1.0.0',date:'2027-01-01',c:'#e8542a',d:'#34100c',t:'#fff',
+ say:'นางรำแห่งไฟฟีนิกซ์ ผมแดงกับแขนเสื้อเปลวเพลิง ทุกสกิลเรียกนกฟีนิกซ์ออกมา พูดภาษาญี่ปุ่น เสียงพูด VOICEVOX:九州そら',
+ skills:[['Moon Beam','ฟีนิกซ์ดิ่งลงใส่ศัตรูแล้วระเบิด ก่อนกางปีกเกิดใหม่จากกองไฟ'],['Multi-Strike','โจมตีด้วยนกไฟ ที่กระโจนต่อไปหาศัตรูตัวข้างๆ'],['Lunar Glow','วงขนนกฟีนิกซ์ใต้เท้าตัวเองและเพื่อนที่อยู่ใกล้'],['Moon Finale','เรียกฟีนิกซ์ยักษ์ กางปีกไฟ แล้วฝนฟีนิกซ์ตกใส่ศัตรูรอบตัว']]},
 {id:'boa-hancock',game:'hon',type:'hero',series:'One Piece',name:'Boa Hancock',for:'Midas',tag:'boa-hancock-0.0.3',file:'BoaHancock-Midas.honmod',version:'0.0.3',date:'2027-01-01',c:'#ff5fa2',d:'#3a0c22',t:'#2b0616',
  beta:'รุ่นทดลอง ยังทำไม่เสร็จ มีท่าทาง เอฟเฟกต์ ไอคอน และหน้าเลือกตัวแล้ว ชื่อสกิลกับเสียงยังเป็นของฮีโร่เดิม และอาจเจอจุดที่เพี้ยนได้',
  say:'โบอา แฮนค็อก จักรพรรดินีโจรสลัด ตีปกติด้วยการปาหัวใจ มีงูซาโลเม่ช่วยสู้ และสาปศัตรูให้กลายเป็นหิน',
@@ -34,11 +37,6 @@ const MODS=[
  beta:'รุ่นทดลอง ยังทำไม่เสร็จ มีท่าทาง เอฟเฟกต์ ไอคอน และหน้าเลือกตัวแล้ว ชื่อสกิลกับเสียงยังเป็นของฮีโร่เดิม',
  say:'ริมุรุ เทมเพสต์ จอมมารสไลม์ผมฟ้า ถือดาบ กางปีก สู้ด้วยสายน้ำและมีสไลม์ตัวน้อยคอยล้อมรอบ',
  skills:[['Gust','ฟันดาบปล่อยคลื่นน้ำออกไป ผลักศัตรูที่โดน'],['Cyclones','สไลม์ตัวน้อยบนวังน้ำวน ล้อมรอบตัวและทำร้ายศัตรูที่แตะโดน กินเพื่อฟื้นเลือดได้'],['Wind Shield','ม่านน้ำห่อตัว ช่วยหลบการโจมตีจากระยะไกล'],['Typhoon','เรียกพายุไต้ฝุ่นน้ำขนาดยักษ์ล้อมรอบตัว']]},
-{id:'phoenix-dancer',req:1,game:'hon',type:'hero',series:'อื่น ๆ',name:'Phoenix Flame Dancer',for:'Moon Queen',tag:'phoenix-dancer-0.0.11',file:'PhoenixDancer-MoonQueen.honmod',version:'0.0.11',date:'2027-01-01',c:'#e8542a',d:'#34100c',t:'#fff',
- voice:'มีเสียงพูดญี่ปุ่น และเสียงสกิลแล้ว',
- beta:'รุ่นทดลอง ยังทำไม่เสร็จ มีท่าทาง เอฟเฟกต์ ไอคอน เสียง และหน้าเลือกตัวแล้ว ชื่อสกิลยังเป็นของฮีโร่เดิม เสียงพูด VOICEVOX:九州そら',
- say:'นางรำแห่งไฟฟีนิกซ์ ผมแดงกับแขนเสื้อเปลวเพลิง ทุกสกิลเรียกนกฟีนิกซ์ออกมา',
- skills:[['Moon Beam','ฟีนิกซ์ดิ่งลงใส่ศัตรูแล้วระเบิด ก่อนกางปีกเกิดใหม่จากกองไฟ'],['Multi-Strike','โจมตีด้วยนกไฟ ที่กระโจนต่อไปหาศัตรูตัวข้างๆ'],['Lunar Glow','วงขนนกฟีนิกซ์ใต้เท้าตัวเองและเพื่อนที่อยู่ใกล้'],['Moon Finale','เรียกฟีนิกซ์ยักษ์ กางปีกไฟ แล้วฝนฟีนิกซ์ตกใส่ศัตรูรอบตัว']]},
 {id:'blackbeard',game:'hon',type:'hero',series:'One Piece',name:'Marshall D. Teach',for:'Devourer',tag:'blackbeard-0.0.5',file:'Blackbeard-Devourer.honmod',version:'0.0.5',date:'2027-01-01',c:'#7b45d8',d:'#150a26',t:'#fff',
  voice:'มีเสียงสกิลแล้ว ยังไม่มีเสียงพูด',
  beta:'รุ่นทดลอง ยังทำไม่เสร็จ มีท่าทาง เอฟเฟกต์ เสียง ไอคอน และหน้าเลือกตัวแล้ว ชื่อสกิลยังเป็นของฮีโร่เดิม และอาจเจอจุดที่เพี้ยนได้',
@@ -105,7 +103,6 @@ const MODS=[
 const QUEUE=[
 {name:'Boa Hancock',for:'Midas',series:'One Piece',c:'#ff5fa2',doing:1},
 {name:'Rimuru Tempest',for:'Zephyr',series:'Request',c:'#3f9fe8',doing:1},
-{name:'Phoenix Flame Dancer',for:'Moon Queen',series:'Request',c:'#e8542a',doing:1},
 {name:'Marshall D. Teach',for:'Devourer',series:'One Piece',c:'#7b45d8',doing:1},
 {name:'Gol D. Roger',for:'Solstice',series:'One Piece',c:'#3f86b8',doing:1},
 {name:'Akainu',for:'Magmus',series:'One Piece',c:'#ff5a2a',doing:1},
