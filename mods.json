@@ -99,11 +99,11 @@
     },
     "franky": {
       "name": "Franky (Lodestone)",
-      "version": "0.0.6",
-      "releaseTag": "franky-0.0.6",
+      "version": "0.0.7",
+      "releaseTag": "franky-0.0.7",
       "asset": "Franky-Lodestone.honmod",
-      "sha256": "32aab069f1d9e50f48b122928e5bdc3c37b701faf4fc15a0d4e31c941719e439",
-      "size": 22062087
+      "sha256": "5f2845efad352492fff6bab33e177587a3229509971532dd95f0bd352f353b5a",
+      "size": 26871541
     },
     "brook": {
       "name": "Brook (Ravenor)",
@@ -123,11 +123,11 @@
     },
     "jinbe": {
       "name": "Jinbe (Kraken)",
-      "version": "0.0.6",
-      "releaseTag": "jinbe-0.0.6",
+      "version": "0.0.7",
+      "releaseTag": "jinbe-0.0.7",
       "asset": "Jinbe-Kraken.honmod",
-      "sha256": "6bf2a2230223403962fda391cbdd6682c75cf6b8cd9ebb62a693fde89f5a51a2",
-      "size": 16155199
+      "sha256": "34d2fc576a7e63050ecadadf7d2396350983d7ddac703c83fb4a8a49830d493d",
+      "size": 21000452
     },
     "loki": {
       "name": "Loki (Hammerstorm)",
