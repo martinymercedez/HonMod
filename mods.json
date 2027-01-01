@@ -211,11 +211,11 @@
     },
     "sengoku": {
       "name": "Sengoku (Pebbles)",
-      "version": "0.0.3",
-      "releaseTag": "sengoku-0.0.3",
+      "version": "0.0.4",
+      "releaseTag": "sengoku-0.0.4",
       "asset": "Sengoku-Pebbles.honmod",
-      "sha256": "64e21be85b7096e214f38139fb80fac921bef4af6aff79805518a3d264745bd2",
-      "size": 22901761
+      "sha256": "d056e995325701fa314b8e507298f8fb314fa54bd017eac9b2cacc2e2dc9a624",
+      "size": 23483313
     }
   }
 }
