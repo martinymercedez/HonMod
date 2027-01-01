@@ -264,6 +264,13 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
  .pick button{width:176px}
 }
 
+/* hello:1 in data.js: on the front page the character walks in, waves and takes the pose of the picture (art/<id>-hello.bin) */
+.fig .hi{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.fig.wait>img,.fig.wait>.fx{opacity:0!important;animation:none!important}.fig.again{cursor:pointer}
+.fig.hit>img{animation:hit .55s cubic-bezier(.2,.9,.3,1) both!important}.fig.hit>.fx{animation:fxin .6s .25s both!important}
+.fig.hit::after{content:"";position:absolute;inset:-6% 0;z-index:2;pointer-events:none;background:radial-gradient(closest-side,#fff 0,#fff 22%,rgb(53 230 255/.75) 46%,rgb(255 47 154/.45) 66%,transparent);animation:boom .5s ease-out both}
+@keyframes hit{0%{transform:scale(1.13);filter:brightness(3.2) drop-shadow(-14px 0 0 #ff2f9a) drop-shadow(14px 0 0 #35e6ff)}35%{transform:scale(.985);filter:brightness(1.35) drop-shadow(5px 0 0 #ff2f9a) drop-shadow(-5px 0 0 #35e6ff)}}
+@keyframes boom{0%{opacity:.95;transform:scale(.55)}100%{opacity:0;transform:scale(1.35)}}
 /* a mod with a scene of its own (data.js: scene = art/<scene>.webp): the picture fills the whole stage, rain falls in front of it */
 .slab.scene{inset:0;isolation:isolate;overflow:hidden;clip-path:none;background:var(--d)}.slab.scene img{object-position:50% 40%}
 .slab.scene::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgb(8 6 20/.95) 0,rgb(8 6 20/.88) 40%,rgb(8 6 20/.12) 68%,rgb(8 6 20/.05)),linear-gradient(0deg,rgb(8 6 20/.7),transparent 30%)}
@@ -484,8 +491,20 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-video]');i
 if(typeof DISCORD==='object'&&DISCORD.url){document.querySelectorAll('[data-dc]').forEach(a=>a.href=DISCORD.url);$('.role').textContent=DISCORD.role}else document.querySelectorAll('.dcb,.dcx').forEach(e=>e.remove());
 const FIN=MODS.filter(m=>!m.beta),REL=FIN.filter(m=>!m.req),REQ=MODS.filter(m=>m.req);if(!REQ.length)$('nav a[href="#request"]').remove();const BETA=MODS.filter(m=>m.beta&&!m.req);if(!BETA.length)$('nav a[href="#beta"]').remove();
 /* promo:1 in data.js = the big picture when the page opens, and first in the strip */const PROMO=MODS.filter(m=>m.promo),STRIP=[...PROMO,...FIN.filter(m=>!m.promo)];let star=(PROMO[0]||REL[0]||MODS[0]).id;
+// the greeting: pictures are read while they arrive; on a slow line, with data saver or calm motion the picture simply stands there
+const hello=(()=>{const packs={};let done=false,pos=-1;
+ const pack=id=>packs[id]||=(()=>{const P={list:[],n:0,fps:24,bad:false};(async()=>{const r=await fetch('art/'+id+'-hello.bin');if(!r.ok||!r.body)throw 0;const rd=r.body.getReader();let buf=new Uint8Array(1<<20),len=0,at=0,L=null;for(;;){const{done:end,value}=await rd.read();if(end)break;if(len+value.length>buf.length){const b=new Uint8Array((len+value.length)*2);b.set(buf.subarray(0,len));buf=b}buf.set(value,len);len+=value.length;if(!L&&len>=8){const v=new DataView(buf.buffer);P.n=v.getUint32(0,true);P.fps=v.getUint32(4,true);if(len>=8+4*P.n){L=Array.from({length:P.n},(_,i)=>v.getUint32(8+4*i,true));at=8+4*P.n}}while(L&&P.list.length<P.n&&len>=at+L[P.list.length]){const s=L[P.list.length];P.list.push(new Blob([buf.slice(at,at+s)],{type:'image/webp'}));at+=s}}if(!P.n||P.list.length<P.n)throw 0})().catch(()=>{P.bad=true});return P})();
+ /* the stage is drawn again when the numbers from GitHub arrive: she goes on from where she was (from) */const play=(m,fig,from=-1)=>{const img=fig.querySelector('img'),P=pack(m.id),c=document.createElement('canvas'),g=c.getContext('2d'),B=[];c.className='hi';c.width=600;c.height=800;c.setAttribute('aria-hidden','true');fig.classList.remove('hit');fig.classList.add('wait');fig.append(c);const first=Math.max(0,Math.floor(from*P.fps));let t=-1,last=0,idle=0,shown=first-1,next=first;
+  const end=hit=>{done=true;pos=-1;c.remove();B.forEach(b=>b?.close?.());fig.classList.remove('wait');if(hit){fig.classList.add('hit');setTimeout(()=>fig.classList.remove('hit'),1000)}if(P.bad)return;fig.classList.add('again');fig.onclick=()=>{if(!fig.querySelector('.hi')&&!P.bad)play(m,fig)}};
+  const tick=now=>{if(!c.isConnected){B.forEach(b=>b?.close?.());return}const dt=Math.min(.1,(now-(last||now))/1000);last=now;if(P.bad)return end(false);
+   while(next<P.list.length&&next<shown+10){const i=next++;createImageBitmap(P.list[i]).then(b=>{B[i]=b;if(!c.isConnected)b.close()},()=>{P.bad=true})}
+   if(t<0){idle+=dt;if(P.n&&P.list.length>P.n*.4&&B[first]&&img.complete)t=Math.max(0,from);else if(idle>3)return end(false);return requestAnimationFrame(tick)}
+   const want=Math.floor((t+dt)*P.fps);if(want>=P.n)return end(true);if(B[want]){t+=dt;pos=t;idle=0;if(want!==shown){for(let i=Math.max(0,shown);i<want;i++){B[i]?.close?.();B[i]=null}shown=want;
+     const k=Math.min(1,(want+1)/12);g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,600,800);g.globalAlpha=k;if(want<14)for(let y=0;y<800;y+=20){const o=(1-want/14)*46*Math.sin(y*12.9+want*7.3);g.drawImage(B[want],0,y*B[want].height/800,B[want].width,20*B[want].height/800,o,y,600,20)}else g.drawImage(B[want],0,0,600,800)}}
+   else if((idle+=dt)>1.5)return end(true);requestAnimationFrame(tick)};requestAnimationFrame(tick)};
+ return m=>{if(done||!m.hello||!window.createImageBitmap||matchMedia('(prefers-reduced-motion:reduce)').matches||navigator.connection?.saveData)return;play(m,$('#stage .fig'),pos)}})();
 function show(play){
- const m=MODS.find(x=>x.id===star);paint(m);queueMicrotask(FX.scan);$('#stage').innerHTML=stage(m,0,play);
+ const m=MODS.find(x=>x.id===star);paint(m);queueMicrotask(FX.scan);$('#stage').innerHTML=stage(m,0,play);hello(m);
  if(!$('#pick').children.length)$('#pick').innerHTML=[0,1,2].map(n=>STRIP.map(x=>`<button type="button" ${n?'tabindex="-1" aria-hidden="true" ':''}data-star="${x.id}" ${css(x)}><img src="art/${x.id}-icon.webp" alt=""><span>${x.name}${x.beta?'<i class="tag" style="font-style:normal">BETA</i>':''}</span></button>`).join('')).join('');
  for(const b of $('#pick').children)b.setAttribute('aria-pressed',b.dataset.star===star);
 }
