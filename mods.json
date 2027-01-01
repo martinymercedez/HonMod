@@ -179,11 +179,11 @@
     },
     "phoenix-dancer": {
       "name": "Phoenix Flame Dancer (Moon Queen)",
-      "version": "0.0.10",
-      "releaseTag": "phoenix-dancer-0.0.10",
+      "version": "0.0.11",
+      "releaseTag": "phoenix-dancer-0.0.11",
       "asset": "PhoenixDancer-MoonQueen.honmod",
-      "sha256": "e52b16cb2fea3d1e854174b32e823140a59204cbf1aa528aef43447b26d9ab22",
-      "size": 38560067
+      "sha256": "543865023c1903a938acffeb2f35749ae2bda4bf2b1d6d7d9ea592c5e9182efa",
+      "size": 42991593
     },
     "rimuru": {
       "name": "Rimuru Tempest (Zephyr)",
