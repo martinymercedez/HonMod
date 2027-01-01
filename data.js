@@ -88,7 +88,7 @@ const MODS=[
 {id:'keroro',game:'hon',type:'hero',series:'Keroro Gunso',name:'Keroro',for:'Chipper',tag:'keroro-1.0.1',file:'Keroro-Chipper.honmod',version:'1.0.1',date:'2027-01-01',c:'#5cc24a',d:'#12351a',t:'#06240a',
  say:'เคโรโระขี่หุ่นยักษ์ลอยด้วยไอพ่น พร้อมเอฟเฟกต์สกิลชุดหมวดเคโรโระและหน้าเลือกตัวใหม่',
  skills:[['Rocket Barrage','ยิงจรวดหัวเคโรโระ โดนศัตรูตัวแรกแล้วระเบิด'],['Tar Toss','ปาหม้อแกงกะหรี่ แกงหกเต็มพื้น ศัตรูที่โดนเดินช้าลง'],['Focus Buffer','กางบาเรียกันเวทให้เพื่อน มีหัวสมาชิกหมวดทั้ง 5 หมุนรอบ'],['Sawblade Showdown','ฝูง UFO ฉายลำแสงลงมา แล้วใบเลื่อยยักษ์ผุดขึ้นเป็นแถว สะเก็ดไฟกระจาย พร้อมเพลงประจำท่า']]},
-{id:'brook',special:1,game:'hon',type:'hero',series:'One Piece',name:'Brook',for:'Ravenor',tag:'brook-1.0.6',file:'Brook-Ravenor.honmod',version:'1.0.6',date:'2027-01-01',c:'#3fd69a',d:'#241040',t:'#04261a',
+{id:'brook',special:1,video:'dBFd_HLBOg8',game:'hon',type:'hero',series:'One Piece',name:'Brook',for:'Ravenor',tag:'brook-1.0.6',file:'Brook-Ravenor.honmod',version:'1.0.6',date:'2027-01-01',c:'#3fd69a',d:'#241040',t:'#04261a',
  say:'มี 2 ร่างในตัวเดียว เริ่มด้วยนักดาบน้ำแข็ง แล้วเป็น Soul King เมื่ออัป R ขั้น 2 พร้อมเอฟเฟกต์สกิลชุดใหม่และเสียงเพลง New World',
  skills:[['Ball Lightning','ส่งวิญญาณพุ่งออกไป กดอีกครั้งแล้วร่างจะตามไปหาศัตรูที่โดน'],['Storm Blades','ชุบน้ำแข็งที่ดาบ ฟัน 2 ครั้งถัดไปแรงขึ้นและชิ่งใส่ศัตรูใกล้ๆ'],['Static Shock','ทุกการฟัน 2 ครั้ง เสียงเพลงจะดูดเลือดศัตรูกลับมาให้'],['Power Overwhelming','สะสมไฟวิญญาณเมื่อโจมตีโดนฮีโร่ ยิ่งสะสมมากยิ่งเร็วและแรง']]},
 {id:'luffy',game:'hon',type:'hero',series:'One Piece',name:'Monkey D. Luffy',for:'Gauntlet',tag:'luffy-1.0.6',file:'Luffy-Gauntlet.honmod',version:'1.0.6',date:'2027-01-01',c:'#e23b36',d:'#3a0a12',t:'#2a0406',
