@@ -107,11 +107,11 @@
     },
     "brook": {
       "name": "Brook (Ravenor)",
-      "version": "1.0.5",
-      "releaseTag": "brook-1.0.5",
+      "version": "1.0.6",
+      "releaseTag": "brook-1.0.6",
       "asset": "Brook-Ravenor.honmod",
-      "sha256": "a7c57a60446611fc6985d6d8bb0a695f5b65aa9d07616cb2cd5f7b40c5a87789",
-      "size": 46866154
+      "sha256": "891f0acddb78e1e2ccc03a62e4f32f247538c93b585b5232c1cc44aacb23180d",
+      "size": 47117586
     },
     "keroro": {
       "name": "Keroro (Chipper)",
@@ -203,11 +203,11 @@
     },
     "uta": {
       "name": "Uta (Rhapsody)",
-      "version": "0.0.4",
-      "releaseTag": "uta-0.0.4",
+      "version": "0.0.5",
+      "releaseTag": "uta-0.0.5",
       "asset": "Uta-Rhapsody.honmod",
-      "sha256": "12f7eb692f21873e85693c98b2ef90ffcb6d9ad7a02034d90eacd8444e860f99",
-      "size": 14252537
+      "sha256": "e946be8c5aadf1f010b08c4f95ee3e1ce03289fd49d2b06e122067f27af603ee",
+      "size": 14251831
     }
   }
 }
