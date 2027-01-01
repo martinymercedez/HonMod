@@ -20,6 +20,10 @@ const TYPES={hero:'เปลี่ยนตัวละคร',thai:'ภาษ�
 // closed:'ข้อความ' = ปิดปุ่มโหลดเฉพาะตัวนี้ (ลบออกเมื่อจะเปิดให้โหลด หลังลงไฟล์ใน Release แล้ว)
 // id = ชื่อรูปใน art/ (และ id ใน mods.json สำหรับ Heroes of Newerth), tag/file = Release กับชื่อไฟล์, c/d/t = สีพื้น/สีเข้ม/สีตัวอักษร
 const MODS=[
+{id:'boa-hancock',game:'hon',type:'hero',series:'One Piece',name:'Boa Hancock',for:'Midas',tag:'boa-hancock-0.0.3',file:'BoaHancock-Midas.honmod',version:'0.0.3',date:'2027-01-01',c:'#ff5fa2',d:'#3a0c22',t:'#2b0616',
+ beta:'รุ่นทดลอง ยังทำไม่เสร็จ มีท่าทาง เอฟเฟกต์ ไอคอน และหน้าเลือกตัวแล้ว ชื่อสกิลกับเสียงยังเป็นของฮีโร่เดิม และอาจเจอจุดที่เพี้ยนได้',
+ say:'โบอา แฮนค็อก จักรพรรดินีโจรสลัด ตีปกติด้วยการปาหัวใจ มีงูซาโลเม่ช่วยสู้ และสาปศัตรูให้กลายเป็นหิน',
+ skills:[['Golden Salvo','ยิงลูกศรหัวใจคริสตัล 5 ดอกเรียงเป็นแนว ศัตรูที่โดนเดินช้าลง'],["Lion's Pride",'ส่งงูซาโลเม่พุ่งออกไป ฮีลเพื่อนตามทาง แล้วระเบิดเป็นหัวใจ'],['Elemental Warp','กลายเป็นหัวใจหายตัวไปโผล่อีกที่ ระเบิดทั้งจุดที่ไปและจุดที่ถึง'],['Transmute','ศัตรูที่โดนสกิลต่างกันสองท่า จะกลายเป็นหินชั่วครู่']]},
 {id:'franky',game:'hon',type:'hero',series:'One Piece',name:'Franky',for:'Lodestone',tag:'franky-1.0.0',file:'Franky-Lodestone.honmod',version:'1.0.0',date:'2027-01-01',c:'#35c4d6',d:'#3a1016',t:'#04222a',
  say:'มี 3 ร่างในตัวเดียว เริ่มด้วยร่างก่อน 2 ปี เป็นร่าง BF-37 เมื่ออัป R ขั้นแรก และเป็นหุ่น General Franky เมื่อมีคทาฟ้า',
  skills:[['Rocket Drill','ยิงแขนออกไป กดอีกครั้งเพื่อพุ่งตามไปหา'],['Headsmash','โขกหัวใส่ศัตรู ตัวเองก็เจ็บด้วย'],['Lodestone Plates','ลดความเสียหายที่ได้รับ และกดโขกศัตรูที่ใกล้ที่สุดได้'],['Shatterstorm','สะสมพลังรอบตัว แล้วระเบิดออก']]},
@@ -98,6 +102,7 @@ const MODS=[
 ];
 // คิวตัวต่อไป เรียงจากบนลงล่าง: ทำเสร็จแล้วลบบรรทัดนั้นออก อยากสลับลำดับก็ย้ายบรรทัด (c = สีประจำตัว, doing:1 = ป้าย "กำลังทำ", ป้าย BETA ขึ้นเองถ้าชื่อตรงกับม็อดบนเว็บที่ยังเป็น beta)
 const QUEUE=[
+{name:'Boa Hancock',for:'Midas',series:'One Piece',c:'#ff5fa2',doing:1},
 {name:'Rimuru Tempest',for:'Zephyr',series:'Request',c:'#3f9fe8',doing:1},
 {name:'Phoenix Flame Dancer',for:'Moon Queen',series:'Request',c:'#e8542a',doing:1},
 {name:'Marshall D. Teach',for:'Devourer',series:'One Piece',c:'#7b45d8',doing:1},

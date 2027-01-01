@@ -192,6 +192,14 @@
       "asset": "Rimuru-Zephyr.honmod",
       "sha256": "6523ebc80e8655ab63236f358688d9149f8eb9742459dc896ad5a278dca8756f",
       "size": 23015368
+    },
+    "boa-hancock": {
+      "name": "Boa Hancock (Midas)",
+      "version": "0.0.3",
+      "releaseTag": "boa-hancock-0.0.3",
+      "asset": "BoaHancock-Midas.honmod",
+      "sha256": "d55dd84749f6fb86aae6f13db15025b303e804b17a58a712a82c2eb8783ea25c",
+      "size": 18329600
     }
   }
 }
