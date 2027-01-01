@@ -43,11 +43,11 @@
     },
     "garp": {
       "name": "Garp (Behemoth)",
-      "version": "1.1.2",
-      "releaseTag": "garp-1.1.2",
+      "version": "1.2.0",
+      "releaseTag": "garp-1.2.0",
       "asset": "Garp-Behemoth.honmod",
-      "sha256": "28046aa057458e84f2eb6e178bcd78ff8241d86ecf3aff0c2b6e05a71fe73c1e",
-      "size": 23943346
+      "sha256": "042fc39e85495e49906aca75bc3688cf8d249d11b6a5db5ca847cbefdcbcf8e5",
+      "size": 23943344
     },
     "robin": {
       "name": "Nico Robin (Pharaoh)",
