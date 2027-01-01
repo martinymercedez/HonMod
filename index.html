@@ -462,5 +462,6 @@ fetch('mods.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{for(const m of 
 fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`).then(r=>r.ok?r.json():[]).then(l=>{for(const m of MODS){let n=0,d='';for(const r of l)for(const a of r.assets)if(a.name===m.file){n+=a.download_count;if(a.created_at>d)d=a.created_at}if(d)Object.assign(info[m.id]??={},{n,date:d})}draw()}).catch(()=>{});
 }
 </script>
+<script src="newyear.js" defer></script>
 </body>
 </html>

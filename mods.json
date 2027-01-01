@@ -67,11 +67,11 @@
     },
     "sanji": {
       "name": "Sanji (Drunken Master)",
-      "version": "1.0.1",
-      "releaseTag": "sanji-1.0.1",
+      "version": "1.0.2",
+      "releaseTag": "sanji-1.0.2",
       "asset": "Sanji-DrunkenMaster.honmod",
-      "sha256": "7e44ee13c575093664004a4ab80815b231ddef68fd8404c50303de5f0c83cd22",
-      "size": 34586538
+      "sha256": "cc7f95010aef5d679d8683929fe0e3d3b6d944f9ca5ca75064e209e6eca60814",
+      "size": 34586430
     },
     "ace": {
       "name": "Ace (Pyromancer)",
@@ -163,11 +163,11 @@
     },
     "roger": {
       "name": "Gol D. Roger (Solstice)",
-      "version": "0.0.5",
-      "releaseTag": "roger-0.0.5",
+      "version": "0.0.7",
+      "releaseTag": "roger-0.0.7",
       "asset": "Roger-Solstice.honmod",
-      "sha256": "369e1e74511e7dd87b8d9ec5e96a103f5cfa1f0e94ad4c304cec8aa67dc7931d",
-      "size": 21414057
+      "sha256": "b958a13efd4ba020b8f0fb77fbb97115893da695ba4fcdf6cb9e144192cb96da",
+      "size": 31264232
     },
     "blackbeard": {
       "name": "Marshall D. Teach (Devourer)",
@@ -179,11 +179,11 @@
     },
     "phoenix-dancer": {
       "name": "Phoenix Flame Dancer (Moon Queen)",
-      "version": "0.0.9",
-      "releaseTag": "phoenix-dancer-0.0.9",
+      "version": "0.0.10",
+      "releaseTag": "phoenix-dancer-0.0.10",
       "asset": "PhoenixDancer-MoonQueen.honmod",
-      "sha256": "311e468fc2d036bc4141877d347529a3e0ae7af7e063bc138fa03d70bea901e6",
-      "size": 38560459
+      "sha256": "e52b16cb2fea3d1e854174b32e823140a59204cbf1aa528aef43447b26d9ab22",
+      "size": 38560067
     },
     "rimuru": {
       "name": "Rimuru Tempest (Zephyr)",
