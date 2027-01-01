@@ -20,7 +20,7 @@ const TYPES={hero:'เปลี่ยนตัวละคร',thai:'ภาษ�
 // closed:'ข้อความ' = ปิดปุ่มโหลดเฉพาะตัวนี้ (ลบออกเมื่อจะเปิดให้โหลด หลังลงไฟล์ใน Release แล้ว)
 // id = ชื่อรูปใน art/ (และ id ใน mods.json สำหรับ Heroes of Newerth), tag/file = Release กับชื่อไฟล์, c/d/t = สีพื้น/สีเข้ม/สีตัวอักษร
 const MODS=[
-{id:'uta',game:'hon',type:'hero',series:'One Piece',name:'Uta',for:'Rhapsody',tag:'uta-1.0.0',file:'Uta-Rhapsody.honmod',version:'1.0.0',date:'2027-01-02',c:'#ff6fb0',d:'#2a1046',t:'#2b0618',
+{id:'uta',video:'ayLbqsvA_NM',game:'hon',type:'hero',series:'One Piece',name:'Uta',for:'Rhapsody',tag:'uta-1.0.0',file:'Uta-Rhapsody.honmod',version:'1.0.0',date:'2027-01-02',c:'#ff6fb0',d:'#2a1046',t:'#2b0618',
  say:'อูตะ นักร้องสาวผมแดงขาวกับไมค์ทอง ตีปกติด้วยตัวโน้ตแก้ว และเปิดคอนเสิร์ตกลางสนามรบ มีเสียงร้อง และสุ่มเพลงจาก 4 เพลง',
  skills:[['Staccato','ร้องเสียงแหลมเป็นวงคลื่นใส่ศัตรู ทำให้มึน กดซ้ำได้ตามจำนวนที่สะสม'],['Disco Inferno','เสกฟลอร์เต้นรำ ศัตรูบนฟลอร์เจ็บ เพื่อนบนฟลอร์ฟื้นเลือด'],['Arcane Hymn','บทเพลงรอบตัว ช่วยให้เพื่อนร่ายสกิลไวและแรงขึ้น'],['Protective Melody','เปิดคอนเสิร์ตบนเวทีแสง เพื่อนรอบๆ ไม่เจ็บระหว่างที่เธอร้อง มีคทาฟ้าแล้วเดินไปร้องไปได้']]},
 {id:'sengoku',game:'hon',type:'hero',series:'One Piece',name:'Sengoku',for:'Pebbles',tag:'sengoku-0.0.5',file:'Sengoku-Pebbles.honmod',version:'0.0.5',date:'2027-01-02',c:'#e8b32a',d:'#3a2608',t:'#2b1c02',
