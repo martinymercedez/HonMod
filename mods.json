@@ -67,19 +67,19 @@
     },
     "sanji": {
       "name": "Sanji (Drunken Master)",
-      "version": "1.0.2",
-      "releaseTag": "sanji-1.0.2",
+      "version": "1.0.3",
+      "releaseTag": "sanji-1.0.3",
       "asset": "Sanji-DrunkenMaster.honmod",
-      "sha256": "cc7f95010aef5d679d8683929fe0e3d3b6d944f9ca5ca75064e209e6eca60814",
-      "size": 34586430
+      "sha256": "03f7428645940ea164cce149ff4690d5b337c591e49c3b37643e787b18b2d934",
+      "size": 34586505
     },
     "ace": {
       "name": "Ace (Pyromancer)",
-      "version": "1.2.0",
-      "releaseTag": "ace-1.2.0",
+      "version": "1.2.1",
+      "releaseTag": "ace-1.2.1",
       "asset": "Ace-Pyromancer.honmod",
-      "sha256": "5058c8c5e18e10d78a1e1008b63403504a2433facfa99ddc3ab790f078e976d2",
-      "size": 18589840
+      "sha256": "68483883c2a9c02cc2a9b9ff889f7dc79b9629f6d8df9e97cf6e5f953d1ffe5d",
+      "size": 18590052
     },
     "osskaroth": {
       "name": "Osskaroth (Revenant)",
@@ -91,11 +91,11 @@
     },
     "luffy": {
       "name": "Luffy (Gauntlet)",
-      "version": "1.0.4",
-      "releaseTag": "luffy-1.0.4",
+      "version": "1.0.5",
+      "releaseTag": "luffy-1.0.5",
       "asset": "Luffy-Gauntlet.honmod",
-      "sha256": "ae47818a63bfa45fb0083d4ade3857fcc81c5318ee68f50c68580f927ef39638",
-      "size": 30813025
+      "sha256": "b6613366d157acab32eacf583736da01fa0be89914b1e229e861d80e7ccb0473",
+      "size": 30813097
     },
     "franky": {
       "name": "Franky (Lodestone)",
@@ -107,11 +107,11 @@
     },
     "brook": {
       "name": "Brook (Ravenor)",
-      "version": "1.0.4",
-      "releaseTag": "brook-1.0.4",
+      "version": "1.0.5",
+      "releaseTag": "brook-1.0.5",
       "asset": "Brook-Ravenor.honmod",
-      "sha256": "dd9a3f40a530b2d848ccbd535fa2e6a64aa22fa58dc381a07875c90aa0ab4423",
-      "size": 46866072
+      "sha256": "a7c57a60446611fc6985d6d8bb0a695f5b65aa9d07616cb2cd5f7b40c5a87789",
+      "size": 46866154
     },
     "keroro": {
       "name": "Keroro (Chipper)",
@@ -155,11 +155,11 @@
     },
     "akainu": {
       "name": "Akainu (Magmus)",
-      "version": "0.0.9",
-      "releaseTag": "akainu-0.0.9",
+      "version": "0.0.10",
+      "releaseTag": "akainu-0.0.10",
       "asset": "Akainu-Magmus.honmod",
-      "sha256": "e8f7e9bdaa45aef88abda349a40ae64f8da247e7cbada67c0893a362ff8656e3",
-      "size": 27321291
+      "sha256": "1cc1e66c3648caca45fa86665fe750a8f0e2ab9bc96e2d27b7928d946a21d048",
+      "size": 27321344
     },
     "roger": {
       "name": "Gol D. Roger (Solstice)",
@@ -171,11 +171,11 @@
     },
     "blackbeard": {
       "name": "Marshall D. Teach (Devourer)",
-      "version": "0.0.5",
-      "releaseTag": "blackbeard-0.0.5",
+      "version": "0.0.6",
+      "releaseTag": "blackbeard-0.0.6",
       "asset": "Blackbeard-Devourer.honmod",
-      "sha256": "eedbccb274bd86d4cc9f6e6971d22e04c834fa09ac1c384a92891090194b397f",
-      "size": 30131936
+      "sha256": "544b421bc89a4312aad64f00c65fe0479682a89fc6274d4ca92e2da7685aec7b",
+      "size": 30132014
     },
     "phoenix-dancer": {
       "name": "Phoenix Flame Dancer (Moon Queen)",
