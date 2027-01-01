@@ -163,11 +163,11 @@
     },
     "roger": {
       "name": "Gol D. Roger (Solstice)",
-      "version": "0.0.7",
-      "releaseTag": "roger-0.0.7",
+      "version": "0.0.8",
+      "releaseTag": "roger-0.0.8",
       "asset": "Roger-Solstice.honmod",
-      "sha256": "b958a13efd4ba020b8f0fb77fbb97115893da695ba4fcdf6cb9e144192cb96da",
-      "size": 31264232
+      "sha256": "2ec258f95368e40048de4e57de6e90afd0e539f7c3a3f6c1f996b9d28c4264de",
+      "size": 31362840
     },
     "blackbeard": {
       "name": "Marshall D. Teach (Devourer)",
