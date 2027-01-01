@@ -131,11 +131,11 @@
     },
     "loki": {
       "name": "Loki (Hammerstorm)",
-      "version": "0.0.5",
-      "releaseTag": "loki-0.0.5",
+      "version": "0.0.6",
+      "releaseTag": "loki-0.0.6",
       "asset": "Loki-Hammerstorm.honmod",
-      "sha256": "46bd219b7c420ee8e995bdf1712fc3b56b7ff58757b4392dca33424d5a931a26",
-      "size": 26961460
+      "sha256": "2189cbe9593e539481f8775474dddcae43cc322d38a85c620d007658f8d17675",
+      "size": 26960527
     },
     "bigmom": {
       "name": "Big Mom (King Klout)",
