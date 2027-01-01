@@ -43,11 +43,11 @@
     },
     "garp": {
       "name": "Garp (Behemoth)",
-      "version": "1.0.2",
-      "releaseTag": "garp-1.0.2",
+      "version": "1.1.2",
+      "releaseTag": "garp-1.1.2",
       "asset": "Garp-Behemoth.honmod",
-      "sha256": "450558d8355e4f871eac253b8abc7f0ac56d52ca5f7ad1efdb9e1e4e210a65f0",
-      "size": 17626626
+      "sha256": "28046aa057458e84f2eb6e178bcd78ff8241d86ecf3aff0c2b6e05a71fe73c1e",
+      "size": 23943346
     },
     "robin": {
       "name": "Nico Robin (Pharaoh)",
@@ -200,6 +200,14 @@
       "asset": "BoaHancock-Midas.honmod",
       "sha256": "d55dd84749f6fb86aae6f13db15025b303e804b17a58a712a82c2eb8783ea25c",
       "size": 18329600
+    },
+    "uta": {
+      "name": "Uta (Rhapsody)",
+      "version": "0.0.4",
+      "releaseTag": "uta-0.0.4",
+      "asset": "Uta-Rhapsody.honmod",
+      "sha256": "12f7eb692f21873e85693c98b2ef90ffcb6d9ad7a02034d90eacd8444e860f99",
+      "size": 14252537
     }
   }
 }
