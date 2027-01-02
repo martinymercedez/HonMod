@@ -219,11 +219,11 @@
     },
     "rebecca": {
       "name": "Rebecca (Flint Beastwood)",
-      "version": "0.0.11",
-      "releaseTag": "rebecca-0.0.11",
+      "version": "1.0.0",
+      "releaseTag": "rebecca-1.0.0",
       "asset": "Rebecca-Flint.honmod",
-      "sha256": "047053e5100c9ed58498265f9504a770202358f30205d019113747c22c86b741",
-      "size": 29611913
+      "sha256": "58f116d5a7d6843e90ba10ed4804e11b5ed0be489b89b38048d577749257ec0d",
+      "size": 29611907
     }
   }
 }
