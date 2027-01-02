@@ -24,7 +24,7 @@ const TYPES={hero:'เปลี่ยนตัวละคร',thai:'ภาษ�
 // closed:'ข้อความ' = ปิดปุ่มโหลดเฉพาะตัวนี้ (ลบออกเมื่อจะเปิดให้โหลด หลังลงไฟล์ใน Release แล้ว)
 // id = ชื่อรูปใน art/ (และ id ใน mods.json สำหรับ Heroes of Newerth), tag/file = Release กับชื่อไฟล์, c/d/t = สีพื้น/สีเข้ม/สีตัวอักษร
 const MODS=[
-{id:'rebecca',special:1,promo:1,hello:1,game:'hon',type:'hero',series:'Cyberpunk',name:'Rebecca',for:'Flint Beastwood',tag:'rebecca-0.0.8',file:'Rebecca-Flint.honmod',version:'0.0.8',date:'2027-01-02',c:'#d81b86',d:'#1a0730',t:'#fff',closed:'เร็ว ๆ นี้',scene:'rebecca-city',
+{id:'rebecca',special:1,promo:1,hello:1,game:'hon',type:'hero',series:'Cyberpunk',name:'Rebecca',for:'Flint Beastwood',tag:'rebecca-0.0.9',file:'Rebecca-Flint.honmod',version:'0.0.9',date:'2027-01-02',c:'#d81b86',d:'#1a0730',t:'#fff',closed:'เร็ว ๆ นี้',scene:'rebecca-city',
  voice:'ใส่เสียงแล้ว กำลังทดสอบ',beta:'ยังไม่เปิดให้โหลด มีโมเดล ท่าทาง เอฟเฟกต์ ไอคอนสกิล หน้าเลือกตัว และเสียงครบแล้ว',
  say:'รีเบคก้า มือปืนสาวจาก Night City ยิงปืนพกคู่ สะพายปืนกลยักษ์ไว้ข้างหลัง ทุกสกิลเป็นก้อนเวทสไตล์อนิเมะ สีนีออน Cyberpunk',
  skills:[['Explosive Flare','ยิงก้อนเวทระเบิดใส่พื้นที่ ทิ้งวงไฟนีออนไว้ ศัตรูในวงเจ็บและเดินช้าลง'],['Hollowpoint Shells','ตีปกติมีโอกาสยิงกระสุนพิเศษ แรงขึ้นและทำให้มึนชั่วครู่'],['Dead Eye','ยิงได้ไกลขึ้น และช่วยให้เพื่อนที่อยู่ใกล้ มีโอกาสตีไม่พลาดเป้า'],['Money Shot','เก็บปืนพก หยิบปืนกลยักษ์จากหลังมาเล็ง แล้วยิงนัดเดียวแรงๆ จากระยะไกล']]},
