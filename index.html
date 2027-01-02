@@ -495,7 +495,7 @@ const uniq=(l,k)=>[...new Set(l.map(m=>m[k]))];
 const inf=m=>info[m.id]||{};
 const url=m=>inf(m).url||m.url||`https://github.com/${REPO}/releases/download/${encodeURIComponent(m.tag)}/${encodeURIComponent(m.file)}`;
 const css=m=>`style="--c:${m.c};--d:${m.d};--t:${m.t}"`;
-const facts=m=>['เวอร์ชัน '+(inf(m).v||m.version).replace(/^(\d+\.\d+)$/,'$1.0')+(m.beta?' BETA':''),inf(m).n>0&&'โหลด\u00a0'+inf(m).n.toLocaleString('th-TH')+'\u00a0ครั้ง'].filter(Boolean).map(esc).join(' · ');
+const facts=m=>['เวอร์ชัน '+(inf(m).v||m.version).replace(/^(\d+\.\d+)$/,'$1.0')+(m.beta?' BETA':''),!m.exclusive&&inf(m).n>0&&'โหลด\u00a0'+inf(m).n.toLocaleString('th-TH')+'\u00a0ครั้ง'].filter(Boolean).map(esc).join(' · ');
 const day=m=>new Date(inf(m).date||m.date).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});
 const svg=(d,c)=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path class="${c}" d="${d}"/></svg>`;
 const DOWN=`<svg viewBox="0 0 24 24" aria-hidden="true"><path class="arw" d="M12 3v12M6.5 10 12 15.5 17.5 10"/><path d="M4 20.5h16"/></svg>`,GO=svg('M5 12h14M13 6l6 6-6 6','go'),PLUS=svg('M12 4v16M4 12h16','');
@@ -541,7 +541,7 @@ function show(play){
 const btn=(k,v,t,n)=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${st[k]===v}">${t} ${n}</button>`;
 /* newest mod first = the order of data.js (first time on the site). An update never moves a card */const order={new:()=>0,top:(a,b)=>(inf(b).n||0)-(inf(a).n||0),name:(a,b)=>a.name.localeCompare(b.name,'th')};
 function home(){
- const all=MODS.reduce((a,m)=>a+(inf(m).n||0),0);$('#sum').textContent=REL.length+' ม็อด'+(REQ.length?' · Request '+REQ.length+' ตัว':'')+(BETA.length?' · BETA '+BETA.length+' ตัว':'')+(all?' · โหลดไปแล้ว '+all.toLocaleString('th-TH')+' ครั้ง':'');
+ const all=MODS.reduce((a,m)=>a+(!m.exclusive&&inf(m).n||0),0);$('#sum').textContent=REL.length+' ม็อด'+(REQ.length?' · Request '+REQ.length+' ตัว':'')+(BETA.length?' · BETA '+BETA.length+' ตัว':'')+(all?' · โหลดไปแล้ว '+all.toLocaleString('th-TH')+' ครั้ง':'');
  const inGame=REL.filter(m=>!st.game||m.game===st.game),inType=inGame.filter(m=>!st.type||m.type===st.type),n=(l,k,v)=>l.filter(m=>m[k]===v).length;
  $('#games').innerHTML=btn('game','','ทุกเกม',REL.length)+uniq(REL,'game').map(g=>btn('game',g,GAMES[g].name,n(REL,'game',g))).join('');
  $('#types').innerHTML=btn('type','','ทุกประเภท',inGame.length)+Object.keys(TYPES).filter(t=>n(inGame,'type',t)).map(t=>btn('type',t,TYPES[t],n(inGame,'type',t))).join('');
