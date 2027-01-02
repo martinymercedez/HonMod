@@ -24,8 +24,8 @@ const TYPES={hero:'เปลี่ยนตัวละคร',thai:'ภาษ�
 // closed:'ข้อความ' = ปิดปุ่มโหลดเฉพาะตัวนี้ (ลบออกเมื่อจะเปิดให้โหลด หลังลงไฟล์ใน Release แล้ว)
 // id = ชื่อรูปใน art/ (และ id ใน mods.json สำหรับ Heroes of Newerth), tag/file = Release กับชื่อไฟล์, c/d/t = สีพื้น/สีเข้ม/สีตัวอักษร
 const MODS=[
-{id:'goku',game:'hon',type:'hero',series:'Dragon Ball',name:'Goku',for:'Monkey King',tag:'goku-0.0.2',file:'Goku-MonkeyKing.honmod',version:'0.0.2',date:'2027-01-02',c:'#3d9bff',d:'#0a1a38',t:'#04122a',
- beta:'รุ่นทดลอง ยังทำไม่เสร็จ มีโมเดล ท่าทาง และเอฟเฟกต์สกิลแล้ว ไอคอนสกิล ชื่อสกิล หน้าเลือกตัว และเสียง ยังเป็นของฮีโร่เดิม และอาจเจอจุดที่เพี้ยนได้',
+{id:'goku',game:'hon',type:'hero',series:'Dragon Ball',name:'Goku',for:'Monkey King',tag:'goku-0.0.3',file:'Goku-MonkeyKing.honmod',version:'0.0.3',date:'2027-01-02',c:'#3d9bff',d:'#0a1a38',t:'#04122a',
+ beta:'รุ่นทดลอง ยังทำไม่เสร็จ มีโมเดล ท่าทาง เอฟเฟกต์สกิล และหน้าเลือกตัวแล้ว ไอคอนสกิล ชื่อสกิล และเสียง ยังเป็นของฮีโร่เดิม และอาจเจอจุดที่เพี้ยนได้',
  say:'มี 3 ร่างในตัวเดียว เริ่มด้วยผมดำ เป็นผมทองเมื่ออัป R ขั้น 2 และผมทองยาวเมื่อมีคทาฟ้า ทุกสกิลเป็นพลังลมสีฟ้า',
  skills:[['Illusive Dash','พุ่งไปข้างหน้าพร้อมเงา ถ้าโดนศัตรูจะพุ่งซ้ำได้ มีคทาฟ้าแล้วพุ่งได้ 3 ครั้ง'],['Heavenly Vault','ตีลังกาข้ามตัวที่เลือก ลงพื้นเป็นลมหมุนใส่ศัตรูรอบๆ'],['Wan Jin Slam','ทุบพื้นข้างหน้าให้แตก ศัตรูลอยขึ้น แล้วอีก 2 วินาทีระเบิดซ้ำ'],['Flying Nimbus','ยืนบนลมหมุน เดินเร็วขึ้นและฟื้นมานา หายไปเมื่อโดนฮีโร่ศัตรูตี']]},
 {id:'rebecca',special:1,promo:1,hello:1,game:'hon',type:'hero',series:'Cyberpunk',name:'Rebecca',for:'Flint Beastwood',tag:'rebecca-1.0.0',file:'Rebecca-Flint.honmod',version:'1.0.0',date:'2027-01-02',c:'#d81b86',d:'#1a0730',t:'#fff',closed:'เร็ว ๆ นี้',scene:'rebecca-city',

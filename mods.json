@@ -227,11 +227,11 @@
     },
     "goku": {
       "name": "Goku (Monkey King)",
-      "version": "0.0.2",
-      "releaseTag": "goku-0.0.2",
+      "version": "0.0.3",
+      "releaseTag": "goku-0.0.3",
       "asset": "Goku-MonkeyKing.honmod",
-      "sha256": "2e57b2d016fc043a4cb7e709f8668e04b37458d063cff3cccfde18f49546cd87",
-      "size": 5407686
+      "sha256": "c1926e85479e0a2103bc041331cacb487de5d38a656f94f2fd4bdb577e620421",
+      "size": 10959187
     }
   }
 }
