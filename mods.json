@@ -217,14 +217,6 @@
       "sha256": "2553bf35d337110b4dce2b529fde02c465df3a356f7ebc11872f4ed28a392caf",
       "size": 23682729
     },
-    "rebecca": {
-      "name": "Rebecca (Flint Beastwood)",
-      "version": "1.0.0",
-      "releaseTag": "rebecca-1.0.0",
-      "asset": "Rebecca-Flint.honmod",
-      "sha256": "58f116d5a7d6843e90ba10ed4804e11b5ed0be489b89b38048d577749257ec0d",
-      "size": 29611907
-    },
     "goku": {
       "name": "Goku (Monkey King)",
       "version": "0.0.3",
