@@ -224,6 +224,14 @@
       "asset": "Rebecca-Flint.honmod",
       "sha256": "58f116d5a7d6843e90ba10ed4804e11b5ed0be489b89b38048d577749257ec0d",
       "size": 29611907
+    },
+    "goku": {
+      "name": "Goku (Monkey King)",
+      "version": "0.0.2",
+      "releaseTag": "goku-0.0.2",
+      "asset": "Goku-MonkeyKing.honmod",
+      "sha256": "2e57b2d016fc043a4cb7e709f8668e04b37458d063cff3cccfde18f49546cd87",
+      "size": 5407686
     }
   }
 }
